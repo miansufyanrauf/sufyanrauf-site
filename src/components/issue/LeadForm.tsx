@@ -6,7 +6,7 @@ const spend = ["Not running ads yet", "Under $1,000 a month", "$1,000 to $5,000 
 
 type State = "idle" | "sending" | "done" | "fallback" | "error";
 
-// The enquiry form: it goes straight into GoHighLevel, which replies within seconds.
+// The enquiry form: posts to /api/lead, which forwards it to the CRM webhook.
 export function LeadForm() {
   const [state, setState] = useState<State>("idle");
   const [mailto, setMailto] = useState("");

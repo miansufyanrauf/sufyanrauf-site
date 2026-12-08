@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-// Receives the enquiry form and forwards it to GoHighLevel (an inbound webhook trigger).
-// Set GHL_WEBHOOK_URL in Vercel's environment variables. Without it the form tells the visitor to email instead.
+// Receives the enquiry form and forwards it to the CRM webhook.
+// Set LEAD_WEBHOOK_URL (any URL that accepts a JSON POST) in Vercel's environment variables. Without it the form tells the visitor to email instead.
 const fields = ["name", "email", "phone", "business", "website", "spend", "message"] as const;
 
 export async function POST(req: Request) {
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 422 });
   }
 
-  const url = process.env.GHL_WEBHOOK_URL;
+  const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
 
   const [first, ...rest] = lead.name.split(/\s+/);

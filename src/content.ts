@@ -107,6 +107,24 @@ export const projects: Project[] = [
     tags: ["Google Ads", "Meta Ads", "GoHighLevel", "Webhooks", "Reporting"],
   },
   {
+    slug: "forged-demolition",
+    name: "Forged Demolition",
+    sector: "Demolition",
+    where: "Australia",
+    accent: "#FF7A59",
+    dek: "Full lead system: ads, CRM pipeline, automated follow-up",
+    summary:
+      "The same lead system as Monash: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold.",
+    work: [
+      "Ran the ads that bring in enquiries",
+      "Built the GoHighLevel pipeline",
+      "Set up automated follow-up for every new lead",
+    ],
+    result: { big: "~60", small: "leads a month" },
+    after: [{ label: "Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
+    tags: ["Ads", "GoHighLevel", "Automation"],
+  },
+  {
     slug: "smog-king",
     name: "Smog King",
     where: "United States",
@@ -195,7 +213,7 @@ export const projects: Project[] = [
     summary:
       "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
     work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
-    result: { big: "$70K+", small: "in revenue, 150+ clients and 60%+ repeat clients for the business" },
+    result: { big: "$70K+", small: "in revenue in 2 months, with 150+ clients and 60%+ repeat clients" },
     after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
     tags: ["Branding", "Funnels", "CRM", "Automation"],
   },
