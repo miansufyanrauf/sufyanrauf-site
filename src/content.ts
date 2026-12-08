@@ -1,0 +1,239 @@
+// All site copy and data in one place. Only real, confirmed facts go here.
+// Fields marked TODO are waiting on Sufyan.
+
+export const site = {
+  name: "Sufyan Rauf",
+  fullName: "Mian Sufyan Rauf",
+  role: "Lead generation specialist for service businesses",
+  url: "https://sufyanrauf.com",
+  title: "Sufyan Rauf | Lead Generation, GoHighLevel CRM & Google Ads Specialist",
+  description:
+    "Sufyan Rauf builds the system that turns ad clicks into booked jobs for service businesses: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. Clients in Australia, the US, the UK and Canada.",
+  pitch: "I build the system that turns your ad clicks into booked jobs.",
+  email: "sufyan@getsufyanrauf.com",
+  // TODO(Sufyan): paste the Calendly link, for example "https://calendly.com/your-name/30min".
+  // While empty, every "Book a free call" button opens an email instead.
+  calendlyUrl: "",
+  city: "Islamabad",
+  country: "Pakistan",
+  timeZone: "Asia/Karachi",
+  // TODO(Sufyan): add profile links (LinkedIn, Upwork, ...). Empty entries are hidden.
+  socials: [] as { label: string; href: string }[],
+};
+
+export const bookingHref = site.calendlyUrl || `mailto:${site.email}?subject=Free%20call`;
+
+export const proof = {
+  // Rendered as one sentence; numbers are highlighted.
+  parts: [
+    { t: "Around " },
+    { n: "34" },
+    { t: " quote requests and calls a month for Monash Demolition. " },
+    { t: "Work for ", dim: true },
+    { n: "17+" },
+    { t: " US companies. " },
+    { t: "Clients in ", dim: true },
+    { n: "5" },
+    { t: " countries." },
+  ],
+  countries: ["Australia", "United States", "United Kingdom", "Canada", "Pakistan"],
+};
+
+export const credentials = [
+  "HubSpot Digital Marketing certified",
+  "HubSpot Social Media Marketing certified",
+  "Upwork Rising Talent",
+  "100% Job Success on Upwork",
+];
+
+export type Flow = { label: string; bad?: boolean }[];
+
+export type Project = {
+  slug: string;
+  name: string;
+  sector?: string;
+  where?: string;
+  graydots?: boolean;
+  accent: string;
+  summary: string;
+  problem?: string;
+  work: string[];
+  result: { big: string; small: string } | null;
+  before?: Flow;
+  after: Flow;
+  tags: string[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "monash-demolition",
+    name: "Monash Demolition",
+    sector: "Demolition",
+    where: "Australia",
+    accent: "#FFB238",
+    summary:
+      "The website form had silently stopped sending enquiries. I fixed it, wired it straight into GoHighLevel, relaunched Google Ads, added Meta Ads and set up a Monday lead report.",
+    problem:
+      "A broken reCAPTCHA meant the website form looked fine but never delivered. Enquiries were being lost and nobody knew.",
+    work: [
+      "Found and fixed the broken reCAPTCHA on the website form",
+      "Connected the form straight into GoHighLevel by webhook",
+      "Relaunched Google Ads",
+      "Added Meta Ads",
+      "Set up a Monday lead report",
+    ],
+    result: { big: "~34", small: "quote requests and calls a month" },
+    before: [{ label: "Website form" }, { label: "Broken reCAPTCHA", bad: true }, { label: "Enquiries lost", bad: true }],
+    after: [
+      { label: "Google + Meta ads" },
+      { label: "Form" },
+      { label: "Webhook" },
+      { label: "GoHighLevel" },
+      { label: "Monday lead report" },
+    ],
+    tags: ["Google Ads", "Meta Ads", "GoHighLevel", "Webhooks", "Reporting"],
+  },
+  {
+    slug: "smog-king",
+    name: "Smog King",
+    where: "United States",
+    accent: "#7AA2FF",
+    summary:
+      "Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
+    work: [
+      "Audited and mapped every workflow in the account",
+      "Rebuilt the workflows into a clean structure",
+      "Rewrote SMS and email copy for the phone setter, DM setter and closer",
+    ],
+    result: null,
+    before: [{ label: "Unmapped workflows", bad: true }],
+    after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
+    tags: ["GoHighLevel", "Workflows", "SMS and email copy"],
+  },
+  {
+    slug: "rouge-ink-ora-studios",
+    name: "Rouge Ink / Ora Studios",
+    where: "United States",
+    accent: "#E58BB0",
+    summary: "GoHighLevel setup with an automation that passes contacts into Flodesk.",
+    work: ["Set up GoHighLevel", "Built a flow that passes contacts into Flodesk"],
+    result: null,
+    after: [{ label: "GoHighLevel" }, { label: "Automation" }, { label: "Flodesk" }],
+    tags: ["GoHighLevel", "Flodesk", "Automation"],
+  },
+  {
+    slug: "next-lvl-peptides",
+    name: "Next LVL Peptides",
+    sector: "E-commerce",
+    accent: "#6FD3C1",
+    summary: "Homepage built in GoHighLevel from a Figma design, with Stripe payments.",
+    work: ["Built the homepage in GoHighLevel from the Figma design", "Connected Stripe payments"],
+    result: null,
+    after: [{ label: "Figma design" }, { label: "GoHighLevel page" }, { label: "Stripe" }],
+    tags: ["GoHighLevel", "Figma", "Stripe"],
+  },
+  {
+    slug: "pro-elite-service",
+    name: "Pro Elite Service",
+    sector: "Legal document services",
+    accent: "#B9C4F5",
+    summary: "Case studies page built in GoHighLevel.",
+    work: ["Built a case studies page in GoHighLevel"],
+    result: null,
+    after: [{ label: "Case studies" }, { label: "GoHighLevel page" }],
+    tags: ["GoHighLevel", "Web design"],
+  },
+  {
+    slug: "cabinets-liquidators",
+    name: "Cabinets Liquidators",
+    graydots: true,
+    accent: "#F2C14E",
+    // TODO(Sufyan): confirm currency and whose earnings these are.
+    summary:
+      "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
+    work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
+    result: { big: "80K+", small: "total earnings in 90 days" },
+    after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
+    tags: ["Paid ads", "Web design", "CRO", "CRM"],
+  },
+  {
+    slug: "accelerate-you",
+    name: "Accelerate You",
+    graydots: true,
+    accent: "#9B8CFF",
+    summary:
+      "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
+    work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
+    result: { big: "110K+", small: "total earnings, 200+ clients in 120 days" },
+    after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
+    tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
+  },
+  {
+    slug: "done-by-one",
+    name: "Done By One",
+    graydots: true,
+    accent: "#5FD38D",
+    summary:
+      "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
+    work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
+    result: { big: "70K+", small: "total earnings, 150+ clients, 60%+ repeat clients" },
+    after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
+    tags: ["Branding", "Funnels", "CRM", "Automation"],
+  },
+];
+
+export const services = [
+  {
+    name: "Ads that bring calls",
+    body: "Google Ads and Meta Ads aimed at people who want the job done now, not window shoppers. Organic lead generation where it pays off.",
+    items: ["Google Ads", "Meta Ads", "Organic lead generation"],
+  },
+  {
+    name: "Websites and funnels",
+    body: "Pages and funnels that load fast, say one thing clearly and have a form that actually delivers. Webinar and course funnels too.",
+    items: ["Websites", "Landing pages and funnels", "Webinar and course funnels", "Conversion rate optimisation"],
+  },
+  {
+    name: "CRM and automation",
+    body: "GoHighLevel set up properly: every lead in one pipeline, an instant SMS and email reply, and follow-up that runs on its own.",
+    items: ["GoHighLevel setup and clean-up", "SMS and email follow-up", "AI agents and chat", "ManyChat DM automation", "Email marketing"],
+  },
+  {
+    name: "Strategy and reporting",
+    body: "A plan for where your leads come from, and a weekly report that tells you what each one cost and where it went.",
+    items: ["Marketing strategy", "KPI tracking", "Weekly lead reports"],
+  },
+];
+
+// A real sequence, so it is numbered on the page.
+// TODO(Sufyan): review the wording of these steps.
+export const process = [
+  { name: "Free call", body: "We look at where your leads come from today and where they leak." },
+  { name: "Audit and plan", body: "I check your ads, website, forms, CRM and follow-up, then show you what to fix first." },
+  { name: "Build and launch", body: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end." },
+  { name: "Report and improve", body: "A weekly lead report, and changes based on what actually turned into jobs." },
+];
+
+// TODO(Sufyan): review these answers.
+export const faq = [
+  {
+    q: "Who do you work with?",
+    a: "Service businesses that get their work from enquiries and calls, like demolition and trades. Clients so far are in Australia, the US, the UK, Canada and Pakistan.",
+  },
+  {
+    q: "I'm in Australia or the US. Is the time difference a problem?",
+    a: `I work from ${site.city}. The clock at the bottom of this page shows my time next to yours. We agree on when you get updates on the first call, and the automations reply to your leads around the clock anyway.`,
+  },
+  {
+    q: "Can you fix a GoHighLevel account that's already a mess?",
+    a: "Yes. For Smog King I audited and mapped every workflow in the account, rebuilt them into a clean structure and rewrote the setter and closer copy.",
+  },
+  {
+    q: "Do you run the ads yourself?",
+    a: "Yes. I set up and run Google Ads and Meta Ads, and connect them to the website, the form and the CRM so every lead is tracked.",
+  },
+  {
+    q: "What happens on the free call?",
+    a: "We look at how leads reach you now and where they drop off. You leave with a clear idea of what to fix first, whether or not we work together.",
+  },
+];
