@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { site } from "@/content";
+import { track } from "@/lib/track";
 
 // Cal.com booking. The embed script is heavy, so it loads only when it is needed:
 // on the first interaction with the page, or when the inline calendar comes near the screen.
@@ -60,6 +61,17 @@ function load(): Promise<void> {
   state = "loading";
   stub();
   window.Cal!("init", namespace, { origin: "https://app.cal.com" });
+  // Booking finished inside the Cal.com popup or inline calendar. Cal.com has sent both the
+  // older and the V2 event name, so listen to both and count each booking once.
+  let lastBooking = 0;
+  const booked = () => {
+    if (Date.now() - lastBooking < 5000) return;
+    lastBooking = Date.now();
+    track("cal_booking", { cal_link: link });
+  };
+  ["bookingSuccessfulV2", "bookingSuccessful"].forEach((action) =>
+    window.Cal!.ns[namespace]("on", { action, callback: booked }),
+  );
   const script = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
   waiting = new Promise((resolve) => {
     const done = (ok: boolean) => {
@@ -89,6 +101,7 @@ export function CalBooking() {
       const el = (e.target as Element | null)?.closest?.("[data-book]");
       if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      track("book_call_click", { button_location: el.getAttribute("data-book") || "unknown", page_path: location.pathname });
       if (state === "failed") return void window.open(url, "_blank", "noopener");
       // After an async wait a new tab would be popup-blocked, so fall back in the same tab.
       load().then(() => (state === "ready" ? openModal() : location.assign(url)));

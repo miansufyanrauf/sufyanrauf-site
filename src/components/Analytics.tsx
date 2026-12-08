@@ -1,17 +1,18 @@
 import Script from "next/script";
 
-// Google Analytics 4 and the Meta pixel. Both stay off until their IDs are set
-// in Vercel: NEXT_PUBLIC_GA_ID (G-XXXX) and NEXT_PUBLIC_META_PIXEL_ID.
-// The lead form fires "generate_lead" (GA4) and "Lead" (Meta) when it sends.
+// Google Analytics 4 (on every page) and the Meta pixel (off until NEXT_PUBLIC_META_PIXEL_ID is set).
+// NEXT_PUBLIC_GA_ID can override the GA4 ID. Events fired on the site:
+// "generate_lead" (lead form sent), "book_call_click" (any booking button), "cal_booking" (Cal.com booking made).
+const GA_ID = "G-J4J000JY9Q";
 export function Analytics() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID;
+  const ga = process.env.NEXT_PUBLIC_GA_ID || GA_ID;
   const px = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   return (
     <>
       {ga && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="lazyOnload" />
-          <Script id="ga" strategy="lazyOnload">
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
+          <Script id="ga" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}');`}
           </Script>
         </>

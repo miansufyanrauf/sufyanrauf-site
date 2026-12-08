@@ -1,4 +1,6 @@
 "use client";
+
+import { track } from "@/lib/track";
 import { useState } from "react";
 import { offer, site } from "@/content";
 
@@ -26,7 +28,7 @@ export function LeadForm() {
       if (r.ok) {
         setState("done");
         form.reset();
-        (window as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead");
+        track("generate_lead");
         (window as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead");
         return;
       }
