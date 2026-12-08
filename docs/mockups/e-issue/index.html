@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup E: The Issue | Sufyan Rauf</title>
+<style>
+@font-face{font-family:Bodoni;src:url(bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(bodoni-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Mono;src:url(mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#efe9dd;--paper2:#e7dfcf;--ink:#121110;--soft:#5b5650;--red:#7d1426;--pad:clamp(18px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1b1918;color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+.page{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Bodoni,serif}
+.mono{font-family:Mono,ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* paper grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.38;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* pages: each one slides over the last */
+.page{position:relative;background:var(--paper);box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);padding:var(--pad)}
+.page.sticky{position:sticky;top:0;min-height:100svh}
+.folio{display:flex;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(20px,3vw,40px)}
+
+/* assembling pieces: offset by --x/--y/--r, settle as the page's --p goes 0 to 1 */
+.pc{--x:0px;--y:0px;--r:0deg;--q:var(--p,1);transform:translate(calc(var(--x) * (1 - var(--q))),calc(var(--y) * (1 - var(--q)))) rotate(calc(var(--r) * (1 - var(--q))));opacity:calc(.15 + var(--q) * .85);will-change:transform}
+
+/* nav */
+.nav{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:40;display:flex;gap:6px;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px;transition:opacity .4s,translate .6s cubic-bezier(.16,1,.3,1)}
+.nav a{padding:9px 14px;border-radius:99px}
+.nav a:hover{background:#2c2a28}
+.nav a.b{background:var(--red)}
+.nav.hide{opacity:0;translate:-50% -80px;pointer-events:none}
+
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;overflow:hidden}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mast{font-family:Bodoni,serif;font-weight:900;line-height:.78;letter-spacing:-.035em;white-space:nowrap;margin-top:8px;position:relative;z-index:2}
+.mast .reg{position:absolute;left:0;top:0;color:var(--red);z-index:-1;mix-blend-mode:multiply;animation:register 1.6s cubic-bezier(.16,1,.3,1) .3s both}
+@keyframes register{from{transform:translate(14px,-9px);opacity:.9}to{transform:translate(0,0);opacity:0}}
+.coverbody{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--pad);margin-top:-1.2vw}
+.lines{position:relative;z-index:3;display:flex;flex-direction:column;gap:clamp(16px,2.4vh,30px);padding-top:clamp(20px,3vw,44px)}
+.cl b{display:block;font-family:Bodoni,serif;font-style:italic;font-weight:800;font-size:clamp(26px,2.6vw,42px);line-height:.95;letter-spacing:-.02em}
+.cl span{display:block;margin-top:6px;font-size:15px;line-height:1.35;max-width:30ch}
+.cl em{font-style:normal;color:var(--red);font-weight:700}
+.photo{position:relative;min-height:56vh}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%}
+.sticker{position:absolute;z-index:4;display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--red);color:var(--paper);font-weight:800;line-height:1;font-stretch:80%;text-transform:uppercase}
+.st1{width:clamp(110px,11vw,160px);aspect-ratio:1;right:6%;top:8%;font-size:clamp(17px,1.6vw,23px);rotate:12deg}
+.slap{animation:slap .6s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes slap{from{transform:scale(2.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.coverfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1.5px solid var(--ink);padding-top:12px;margin-top:12px}
+.barcode{display:flex;align-items:flex-end;gap:10px}
+.barcode svg{height:46px;width:auto}
+
+/* ---------- contents ---------- */
+.contents h2{font-family:Bodoni,serif;font-style:italic;font-weight:700;font-size:clamp(70px,13vw,220px);line-height:.8;letter-spacing:-.04em}
+.toc{margin-top:clamp(24px,4vw,60px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--pad);border-top:1.5px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid #bfb6a5;transition:background .3s,padding .5s}
+.toc a:hover{background:var(--paper2);padding-left:10px}
+.toc .num{font-family:Bodoni,serif;font-weight:900;font-size:clamp(46px,5vw,78px);line-height:.8;color:var(--red)}
+.toc b{font-size:clamp(19px,1.6vw,24px);font-weight:700;font-stretch:85%;display:block}
+.toc span{font-size:15px;color:var(--soft)}
+
+/* ---------- feature ---------- */
+.kicker{display:inline-block;background:var(--ink);color:var(--paper);padding:6px 10px}
+.feature h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(54px,9.5vw,170px);line-height:.84;letter-spacing:-.045em;margin-top:18px;max-width:12ch}
+.feature h2 i{color:var(--red)}
+.stand{font-family:Bodoni,serif;font-style:italic;font-size:clamp(21px,2vw,30px);line-height:1.25;max-width:36ch;margin-top:26px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:var(--pad);margin-top:clamp(30px,5vw,70px);align-items:start}
+.body p{font-size:16.5px;line-height:1.6;margin-bottom:14px}
+.drop::first-letter{float:left;font-family:Bodoni,serif;font-weight:900;font-size:86px;line-height:.78;margin:6px 10px 0 0;color:var(--red)}
+.bigstat{border-top:6px solid var(--ink);padding-top:14px}
+.bigstat b{display:block;font-family:Bodoni,serif;font-weight:900;font-size:clamp(110px,13vw,220px);line-height:.8;letter-spacing:-.05em;color:var(--red)}
+.bigstat span{display:block;margin-top:10px;font-size:20px;font-weight:700;font-stretch:85%;line-height:1.15}
+.box{border:1.5px solid var(--ink);padding:18px;margin-top:24px;background:var(--paper)}
+.box ol{margin-top:10px;padding-left:20px;font-size:15.5px;line-height:1.55}
+.evidence{position:relative;margin-top:24px}
+.evidence svg{width:100%;height:auto;display:block}
+
+/* ---------- comic: one lead ---------- */
+.comic{height:260svh;padding:0;background:var(--paper)}
+.comic .in{position:sticky;top:0;height:100svh;padding:var(--pad);display:flex;flex-direction:column}
+.comic h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(40px,5.4vw,92px);line-height:.86;letter-spacing:-.04em}
+.panels{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;min-height:0}
+.pan{position:relative;border:2.5px solid var(--ink);background:#f6f1e6;overflow:hidden;opacity:0;transform:scale(.9) rotate(var(--rot,0deg));transition:opacity .35s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.pan.on{opacity:1;transform:rotate(var(--rot,0deg))}
+.pan svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:8px;top:8px;z-index:2;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;line-height:1.25;padding:7px 9px;max-width:80%}
+.pan .n{position:absolute;right:8px;bottom:6px;font-family:Bodoni,serif;font-weight:900;font-size:30px;color:var(--red)}
+
+/* ---------- index of work ---------- */
+.index h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(54px,9vw,160px);line-height:.84;letter-spacing:-.045em}
+.rows{margin-top:clamp(24px,4vw,56px)}
+.row{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid #bfb6a5;transition:color .3s}
+.row .t{font-size:clamp(24px,3vw,46px);font-weight:800;font-stretch:72%;letter-spacing:-.01em;white-space:nowrap}
+.row .dots{flex:1;border-bottom:2px dotted #8a8274;translate:0 -8px;min-width:20px}
+.row .d{font-size:15px;color:var(--soft);text-align:right;max-width:36ch}
+.row .d b{color:var(--ink)}
+.row:hover{color:var(--red)}
+.row:hover .t{text-shadow:3px 2px 0 rgba(125,20,38,.25)}
+
+/* ---------- classifieds ---------- */
+.classifieds{background:var(--paper2)}
+.classifieds h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(54px,9vw,160px);line-height:.84;letter-spacing:-.045em;text-align:center;border-block:3px double var(--ink);padding-block:10px}
+.ads{columns:4 240px;column-gap:14px;margin-top:24px}
+.ad{break-inside:avoid;margin-bottom:14px;border:1.5px solid var(--ink);padding:16px;background:var(--paper)}
+.ad h3{font-size:24px;font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.95}
+.ad p{font-size:15px;line-height:1.45;margin-top:10px}
+.ad ul{list-style:none;margin-top:12px;font-family:Mono,monospace;font-size:12px;line-height:1.7;text-transform:uppercase}
+.ad ul li::before{content:"■ ";color:var(--red)}
+.ad .call{margin-top:12px;border-top:1px dashed var(--ink);padding-top:8px;font-weight:700;font-size:13px}
+.ad.inv{background:var(--ink);color:var(--paper)}
+.ad.inv .call{border-color:var(--paper)}
+.ad.dbl{border:5px double var(--red)}
+.ad.big h3{font-family:Bodoni,serif;font-style:italic;text-transform:none;font-size:38px;font-stretch:100%;letter-spacing:-.03em}
+
+/* ---------- editor ---------- */
+.editor .eg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--pad);align-items:start}
+.editor h2{font-family:Bodoni,serif;font-style:italic;font-weight:700;font-size:clamp(44px,6vw,100px);line-height:.88;letter-spacing:-.04em}
+.portrait{position:relative;aspect-ratio:1;border:1.5px solid var(--ink)}
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%}
+.letter p{font-family:Bodoni,serif;font-size:clamp(19px,1.5vw,23px);line-height:1.45;margin-top:18px;max-width:40ch}
+.sig{font-family:Bodoni,serif;font-style:italic;font-weight:600;font-size:44px;color:var(--red);margin-top:18px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.creds span{border:1.5px solid var(--ink);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+
+/* ---------- ask ---------- */
+.ask h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(54px,8vw,140px);line-height:.84;letter-spacing:-.045em}
+.qa{columns:2 320px;column-gap:var(--pad);column-rule:1px solid #bfb6a5;margin-top:28px}
+.qa div{break-inside:avoid;margin-bottom:24px}
+.qa b{display:block;font-family:Bodoni,serif;font-style:italic;font-weight:800;font-size:24px;line-height:1.1}
+.qa p{margin-top:8px;font-size:16px;line-height:1.55}
+
+/* ---------- back cover ---------- */
+.back{background:var(--ink);color:var(--paper);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.back h2{font-family:Bodoni,serif;font-weight:900;font-size:clamp(64px,12vw,210px);line-height:.8;letter-spacing:-.05em}
+.back h2 i{color:#d0455d}
+.coupon{margin-top:clamp(30px,5vw,60px);border:3px dashed var(--paper);padding:clamp(18px,3vw,34px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;max-width:900px;position:relative}
+.coupon::before{content:"✂";position:absolute;top:-19px;left:24px;font-size:24px;background:var(--ink);padding:0 6px}
+.coupon b{font-size:clamp(22px,2.4vw,34px);font-weight:900;font-stretch:75%;text-transform:uppercase;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--paper);height:56px;padding:0 26px;font-weight:800;font-size:17px;transition:transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;box-shadow:5px 5px 0 var(--paper)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--paper)}
+.colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:40px;color:#9d968a}
+
+@media (max-width:899px){
+  .coverbody,.fgrid,.editor .eg{grid-template-columns:1fr}
+  .photo{min-height:48vh;order:-1}
+  .toc{grid-template-columns:1fr}
+  .panels{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+  .cap{font-size:11px}
+  .row{flex-wrap:wrap}.row .dots{display:none}.row .d{text-align:left;width:100%}
+  .st1{right:4%;top:4%}
+  .nav a.hm{display:none}
+  .page.sticky.cover{position:relative}
+  .coverbody{margin-top:10px}
+  .nav{top:auto;bottom:14px}
+  .nav.hide{translate:-50% 80px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pc{transform:none!important;opacity:1!important}.pan{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav mono hide" id="nav">
+  <a href="#contents">Contents</a><a class="hm" href="#feature">Feature</a><a class="hm" href="#index">Work</a><a class="b" href="#back">Book a call</a>
+</nav>
+
+<!-- COVER -->
+<section class="page sticky cover" aria-label="Cover">
+  <div class="topline mono"><span>Issue No. 01 · 2027</span><span>The lead generation issue</span><span>Islamabad · AU · US · UK · CA</span></div>
+  <h1 class="mast" id="mast" aria-label="Sufyan Rauf, lead generation specialist"><span class="reg" aria-hidden="true">SUFYAN RAUF</span>SUFYAN RAUF</h1>
+  <div class="coverbody">
+    <div class="lines">
+      <a class="cl" href="#feature"><b>The form that stopped talking</b><span>How a broken reCAPTCHA was quietly losing a demolition company its enquiries. <em>p.04</em></span></a>
+      <a class="cl" href="#comic"><b>One lead, followed</b><span>From ad click to booked job, panel by panel. <em>p.08</em></span></a>
+      <a class="cl" href="#index"><b>17+ US companies</b><span>Clients in five countries. The work, indexed. <em>p.12</em></span></a>
+      <a class="cl" href="#ask"><b>Ask Sufyan</b><span>GoHighLevel, ads, and the time difference. <em>p.20</em></span></a>
+    </div>
+    <div class="photo" id="coverPhoto">
+      <div class="sticker st1 slap" style="animation-delay:1.1s">Free<br>call<br>inside</div>
+    </div>
+  </div>
+  <div class="coverfoot">
+    <p class="mono">I build the system that turns ad clicks into booked jobs.</p>
+    <div class="barcode"><svg id="bc" viewBox="0 0 120 46" aria-hidden="true"></svg><span class="mono">sufyanrauf.com</span></div>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="page sticky contents" id="contents" data-build aria-labelledby="ct">
+  <div class="folio mono"><span>Contents</span><span>p.02</span></div>
+  <h2 id="ct" class="pc" style="--x:-120px;--r:-4deg">In this issue</h2>
+  <nav class="toc" aria-label="Sections">
+    <a href="#feature" class="pc" style="--y:120px;--r:3deg"><span class="num">04</span><span><b>The form that stopped talking</b><span>Monash Demolition, Australia</span></span></a>
+    <a href="#comic" class="pc" style="--y:180px;--r:-3deg"><span class="num">08</span><span><b>One lead, followed</b><span>Ad, form, CRM, text, call, job</span></span></a>
+    <a href="#index" class="pc" style="--y:240px;--r:2deg"><span class="num">12</span><span><b>The work, indexed</b><span>Eight projects</span></span></a>
+    <a href="#classifieds" class="pc" style="--y:300px;--r:-2deg"><span class="num">16</span><span><b>Classifieds</b><span>What I do, in four ads</span></span></a>
+    <a href="#editor" class="pc" style="--y:360px;--r:3deg"><span class="num">18</span><span><b>From the editor</b><span>Who I am</span></span></a>
+    <a href="#back" class="pc" style="--y:420px;--r:-3deg"><span class="num">24</span><span><b>Back cover</b><span>Book a free call</span></span></a>
+  </nav>
+</section>
+
+<!-- FEATURE -->
+<section class="page feature" id="feature" data-build aria-labelledby="ft">
+  <div class="folio mono"><span>Feature · Case study</span><span>p.04</span></div>
+  <span class="mono kicker pc" style="--x:-80px">Monash Demolition · Australia</span>
+  <h2 id="ft" class="pc" style="--y:140px;--r:-2deg">The form that <i>stopped</i> talking.</h2>
+  <p class="stand pc" style="--x:120px">The website looked fine. The form looked fine. Nobody knew the enquiries had stopped arriving.</p>
+  <div class="fgrid">
+    <div class="body pc" style="--y:160px">
+      <p class="drop">A broken reCAPTCHA meant the form on Monash Demolition's website never delivered. People filled it in, pressed send, and their enquiry went nowhere.</p>
+      <p>I found it, fixed it, and connected the form straight into GoHighLevel by webhook, so every enquiry lands in the pipeline the moment it's sent.</p>
+    </div>
+    <div class="body pc" style="--y:220px">
+      <p>Then the ads: I relaunched Google Ads and added Meta Ads, so there was traffic worth catching.</p>
+      <p>And every Monday, a lead report: what came in, from where, and what happened to it.</p>
+      <div class="box"><span class="mono">What I did</span><ol><li>Fixed the broken reCAPTCHA</li><li>Form into GoHighLevel by webhook</li><li>Relaunched Google Ads</li><li>Added Meta Ads</li><li>Monday lead report</li></ol></div>
+    </div>
+    <div class="pc" style="--x:160px;--r:5deg">
+      <div class="bigstat"><b>~34</b><span>quote requests and calls a month</span></div>
+      <div class="evidence">
+        <svg viewBox="0 0 300 200" aria-hidden="true">
+          <defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#121110"/></pattern></defs>
+          <rect x="8" y="8" width="284" height="184" fill="#f6f1e6" stroke="#121110" stroke-width="2.5"/>
+          <rect x="24" y="26" width="252" height="26" fill="none" stroke="#121110" stroke-width="2"/>
+          <rect x="24" y="62" width="252" height="26" fill="none" stroke="#121110" stroke-width="2"/>
+          <rect x="24" y="100" width="130" height="38" fill="url(#ht)" stroke="#121110" stroke-width="2"/>
+          <text x="34" y="124" font-family="Mono" font-size="11" font-weight="700" fill="#121110">reCAPTCHA</text>
+          <rect x="24" y="150" width="252" height="28" fill="#121110"/>
+          <text x="150" y="169" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#efe9dd">SEND ENQUIRY</text>
+          <path d="M18 96 L170 146 M170 96 L18 146" stroke="#7d1426" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <p class="mono" style="margin-top:8px">Fig. 1: the form, before. Every enquiry stopped here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMIC -->
+<section class="page comic" id="comic" aria-labelledby="cm">
+  <div class="in">
+    <div class="folio mono"><span>Illustrated · Names and times are examples</span><span>p.08</span></div>
+    <h2 id="cm">One lead, followed.</h2>
+    <div class="panels" id="panels">
+      <div class="pan" style="--rot:-1deg"><span class="cap">10:02. Jason searches "demolition quote".</span>
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><rect x="40" y="70" width="220" height="24" rx="12" fill="none" stroke="#121110" stroke-width="2.5"/><circle cx="58" cy="82" r="6" fill="none" stroke="#121110" stroke-width="2.5"/><rect x="40" y="104" width="220" height="62" fill="url(#ht)" stroke="#121110" stroke-width="2.5"/><rect x="52" y="116" width="120" height="10" fill="#7d1426"/><rect x="52" y="134" width="170" height="7" fill="#121110"/><rect x="52" y="148" width="140" height="7" fill="#121110"/><path d="M210 128 l0 40 l10 -10 l8 16 l7 -3 l-8 -16 l14 0z" fill="#efe9dd" stroke="#121110" stroke-width="2.5"/></svg><span class="n">1</span></div>
+      <div class="pan" style="--rot:1deg"><span class="cap">10:02. He fills in the form.</span>
+        <svg viewBox="0 0 300 200"><rect x="70" y="56" width="160" height="22" fill="none" stroke="#121110" stroke-width="2.5"/><rect x="70" y="86" width="160" height="22" fill="none" stroke="#121110" stroke-width="2.5"/><rect x="70" y="116" width="160" height="22" fill="none" stroke="#121110" stroke-width="2.5"/><rect x="70" y="148" width="160" height="26" fill="#7d1426"/><text x="80" y="72" font-family="Archivo" font-size="12" fill="#121110">Jason</text><text x="80" y="102" font-family="Archivo" font-size="12" fill="#121110">04•• ••• 218</text><text x="80" y="132" font-family="Archivo" font-size="12" fill="#121110">House demolition</text></svg><span class="n">2</span></div>
+      <div class="pan" style="--rot:-.5deg"><span class="cap">Same second. He's in the CRM.</span>
+        <svg viewBox="0 0 300 200"><g fill="none" stroke="#121110" stroke-width="2.5"><rect x="30" y="56" width="54" height="124"/><rect x="94" y="56" width="54" height="124"/><rect x="158" y="56" width="54" height="124"/><rect x="222" y="56" width="54" height="124"/></g><rect x="36" y="66" width="42" height="30" fill="#7d1426"/><g fill="url(#ht)" stroke="#121110" stroke-width="2"><rect x="100" y="66" width="42" height="30"/><rect x="164" y="66" width="42" height="30"/><rect x="164" y="104" width="42" height="30"/><rect x="228" y="66" width="42" height="30"/></g></svg><span class="n">3</span></div>
+      <div class="pan" style="--rot:1.2deg"><span class="cap">47 seconds later.</span>
+        <svg viewBox="0 0 300 200"><path d="M40 60 h190 a14 14 0 0 1 14 14 v46 a14 14 0 0 1 -14 14 h-150 l-24 22 v-22 h-16 a14 14 0 0 1 -14 -14 v-46 a14 14 0 0 1 14 -14z" fill="#f6f1e6" stroke="#121110" stroke-width="2.5"/><text x="46" y="88" font-family="Archivo" font-size="13" font-weight="600" fill="#121110">Hi Jason, thanks for your quote</text><text x="46" y="106" font-family="Archivo" font-size="13" font-weight="600" fill="#121110">request. Quick call today?</text><rect x="170" y="150" width="96" height="30" rx="15" fill="#7d1426"/><text x="218" y="170" text-anchor="middle" font-family="Archivo" font-size="13" font-weight="700" fill="#efe9dd">After 2 works</text></svg><span class="n">4</span></div>
+      <div class="pan" style="--rot:-1.4deg"><span class="cap">He picks Thursday, 10:30.</span>
+        <svg viewBox="0 0 300 200"><g fill="none" stroke="#121110" stroke-width="2"><rect x="45" y="56" width="38" height="30"/><rect x="89" y="56" width="38" height="30"/><rect x="133" y="56" width="38" height="30"/><rect x="221" y="56" width="38" height="30"/><rect x="45" y="92" width="38" height="30"/><rect x="89" y="92" width="38" height="30"/><rect x="133" y="92" width="38" height="30"/><rect x="221" y="92" width="38" height="30"/><rect x="45" y="128" width="38" height="30"/><rect x="89" y="128" width="38" height="30"/><rect x="133" y="128" width="38" height="30"/><rect x="177" y="56" width="38" height="30"/><rect x="177" y="128" width="38" height="30"/><rect x="221" y="128" width="38" height="30"/></g><rect x="177" y="92" width="38" height="30" fill="#7d1426"/><text x="196" y="112" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="11" fill="#efe9dd">10:30</text></svg><span class="n">5</span></div>
+      <div class="pan" style="--rot:1deg"><span class="cap">Job won.</span>
+        <svg viewBox="0 0 300 200"><g transform="rotate(-10 150 112)"><rect x="56" y="78" width="188" height="66" fill="none" stroke="#7d1426" stroke-width="7"/><text x="150" y="128" text-anchor="middle" font-family="Archivo" font-weight="900" font-stretch="70%" font-size="48" fill="#7d1426">BOOKED</text></g></svg><span class="n">6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section class="page index" id="index" data-build aria-labelledby="ix">
+  <div class="folio mono"><span>The work, indexed</span><span>p.12</span></div>
+  <h2 id="ix" class="pc" style="--x:-140px">The work.</h2>
+  <div class="rows">
+    <a class="row pc" href="#feature" style="--x:200px"><span class="t">Monash Demolition</span><span class="dots"></span><span class="d"><b>~34 quote requests and calls a month</b> · Australia</span></a>
+    <a class="row pc" href="#" style="--x:240px"><span class="t">Smog King</span><span class="dots"></span><span class="d">Whole GoHighLevel account audited and rebuilt · US</span></a>
+    <a class="row pc" href="#" style="--x:280px"><span class="t">Rouge Ink / Ora Studios</span><span class="dots"></span><span class="d">GoHighLevel into Flodesk · US</span></a>
+    <a class="row pc" href="#" style="--x:320px"><span class="t">Next LVL Peptides</span><span class="dots"></span><span class="d">Homepage from Figma, Stripe payments</span></a>
+    <a class="row pc" href="#" style="--x:360px"><span class="t">Pro Elite Service</span><span class="dots"></span><span class="d">Case studies page in GoHighLevel</span></a>
+    <a class="row pc" href="#" style="--x:400px"><span class="t">Cabinets Liquidators</span><span class="dots"></span><span class="d"><b>80K+ total earnings in 90 days</b> · Graydots</span></a>
+    <a class="row pc" href="#" style="--x:440px"><span class="t">Accelerate You</span><span class="dots"></span><span class="d"><b>110K+ total earnings, 200+ clients</b> · Graydots</span></a>
+    <a class="row pc" href="#" style="--x:480px"><span class="t">Done By One</span><span class="dots"></span><span class="d"><b>70K+ total earnings, 150+ clients</b> · Graydots</span></a>
+  </div>
+  <p class="mono" style="margin-top:16px;color:var(--soft)">Graydots projects delivered as part of the Graydots team, shown with permission.</p>
+</section>
+
+<!-- CLASSIFIEDS -->
+<section class="page classifieds" id="classifieds" data-build aria-labelledby="cf">
+  <div class="folio mono"><span>Classifieds · Services</span><span>p.16</span></div>
+  <h2 id="cf" class="pc" style="--y:-60px">Classifieds</h2>
+  <div class="ads">
+    <div class="ad pc" style="--y:200px;--r:-4deg"><h3>Wanted: calls, not clicks</h3><p>Google Ads and Meta Ads aimed at people who want the job done now. Organic lead generation where it pays off.</p><ul><li>Google Ads</li><li>Meta Ads</li><li>Organic leads</li></ul><p class="call">Ask for Sufyan.</p></div>
+    <div class="ad inv pc" style="--y:260px;--r:3deg"><h3>Websites &amp; funnels that deliver</h3><p>Fast pages that say one thing clearly, with a form that actually sends. Webinar and course funnels too.</p><ul><li>Websites</li><li>Funnels</li><li>CRO</li></ul><p class="call">Ask for Sufyan.</p></div>
+    <div class="ad dbl big pc" style="--y:320px;--r:-2deg"><h3>GoHighLevel, set up properly.</h3><p>Every lead in one pipeline. An instant text and email. Follow-up that runs on its own. AI agents and ManyChat for the DMs.</p><ul><li>GHL setup &amp; clean-up</li><li>SMS &amp; email</li><li>AI agents</li></ul><p class="call">Ask for Sufyan.</p></div>
+    <div class="ad pc" style="--y:380px;--r:4deg"><h3>Know what every lead cost</h3><p>A plan for where leads come from, and a weekly report on what each one cost and where it went.</p><ul><li>Strategy</li><li>KPI tracking</li><li>Weekly reports</li></ul><p class="call">Ask for Sufyan.</p></div>
+  </div>
+</section>
+
+<!-- EDITOR -->
+<section class="page editor" id="editor" data-build aria-labelledby="ed">
+  <div class="folio mono"><span>From the editor</span><span>p.18</span></div>
+  <div class="eg">
+    <div class="portrait pc" id="portrait" style="--x:-160px;--r:-6deg"></div>
+    <div class="letter pc" style="--x:160px">
+      <h2 id="ed">A note from the editor.</h2>
+      <p>I'm Mian Sufyan Rauf. I work from Islamabad with service businesses in Australia, the US, the UK and Canada.</p>
+      <p>I build the whole path a lead takes: the ad, the page, the form, the CRM and the follow-up. When something breaks between those pieces, I'm the one who finds it.</p>
+      <p class="sig">Sufyan</p>
+      <div class="creds"><span>HubSpot Digital Marketing</span><span>HubSpot Social Media Marketing</span><span>Upwork Rising Talent</span><span>100% Job Success</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK -->
+<section class="page ask" id="ask" data-build aria-labelledby="ak">
+  <div class="folio mono"><span>Ask Sufyan</span><span>p.20</span></div>
+  <h2 id="ak" class="pc" style="--x:-120px">Ask Sufyan.</h2>
+  <div class="qa pc" style="--y:160px">
+    <div><b>Who do you work with?</b><p>Service businesses that live on enquiries and calls, like demolition and trades. Clients so far are in Australia, the US, the UK, Canada and Pakistan.</p></div>
+    <div><b>Is the time difference a problem?</b><p>We agree on when you get updates on the first call, and the automations reply to your leads around the clock anyway.</p></div>
+    <div><b>Can you fix a GoHighLevel account that's a mess?</b><p>Yes. For Smog King I audited and mapped every workflow, rebuilt them into a clean structure and rewrote the setter and closer copy.</p></div>
+    <div><b>What happens on the free call?</b><p>We look at how leads reach you and where they drop off. You leave with a clear first fix, whether or not we work together.</p></div>
+  </div>
+</section>
+
+<!-- BACK COVER -->
+<section class="page back" id="back" aria-labelledby="bk">
+  <div class="folio mono" style="border-color:var(--paper)"><span>Back cover</span><span>p.24</span></div>
+  <h2 id="bk">Stop losing <i>good</i> leads.</h2>
+  <div class="coupon">
+    <div><span class="mono">Coupon · valid any time</span><b>One free call. Bring your leads.</b></div>
+    <a class="btn" href="#">Book a free call →</a>
+  </div>
+  <div class="colophon mono"><span>sufyan@getsufyanrauf.com</span><span id="clk">Printed in Islamabad</span><span>© 2027 Mian Sufyan Rauf</span></div>
+</section>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// masthead: fit the name to the page width
+const mast = document.getElementById('mast');
+function fit() {
+  mast.style.fontSize = '100px';
+  const rg = document.createRange(); rg.selectNodeContents(mast.lastChild);
+  const s = rg.getBoundingClientRect().width, w = mast.clientWidth;
+  mast.style.fontSize = (100 * w / s * .99) + 'px';
+}
+
+// barcode
+const bc = document.getElementById('bc'); let x = 0, out = '';
+'sufyanrauf.com'.split('').forEach(c => { const n = c.charCodeAt(0); for (let b = 0; b < 4; b++) { const w = ((n >> b) & 1) + 1; out += `<rect x="${x}" y="0" width="${w}" height="${b % 3 ? 40 : 46}" fill="#121110"/>`; x += w + 1.6; } });
+bc.setAttribute('viewBox', `0 0 ${x} 46`); bc.innerHTML = out;
+
+// ---------- halftone photo: dots grow in, react to the pointer and to scroll ----------
+function halftone(host, src, opts = {}) {
+  const cv = document.createElement('canvas'); host.prepend(cv);
+  const c = cv.getContext('2d'); const img = new Image(); img.src = src;
+  const sm = document.createElement('canvas'), sc = sm.getContext('2d', { willReadFrequently: true });
+  let W, H, DPR = Math.min(devicePixelRatio || 1, 2), lum = null, cols = 0, rows = 0, cell = 0, born = performance.now();
+  const ptr = { x: -1e4, y: -1e4 };
+  host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; });
+  host.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1e4; });
+  function prep() {
+    W = host.clientWidth; H = host.clientHeight; if (!W || !H || !img.complete) return;
+    cv.width = W * DPR; cv.height = H * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cell = Math.max(5, Math.round(W / (opts.density || 90)));
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    sm.width = cols; sm.height = rows;
+    // cover-fit the image into the cell grid
+    const ir = img.width / img.height, r = cols / rows; let sw, sh, sx, sy;
+    if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) * (opts.fx ?? .5); sy = 0; } else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) * (opts.fy ?? .3); }
+    sc.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
+    const d = sc.getImageData(0, 0, cols, rows).data; lum = new Float32Array(cols * rows);
+    for (let i = 0; i < cols * rows; i++) { const l = (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 255; lum[i] = Math.pow(1 - l, 1.15); }
+  }
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (!lum) return;
+    const r = host.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    c.clearRect(0, 0, W, H);
+    const grow = reduce ? 1 : Math.min(1, (t - born) / 1400);
+    const scrollK = opts.scroll ? Math.max(0, -r.top / innerHeight) : 0; // coarser as the cover leaves
+    c.fillStyle = '#121110';
+    const red = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = y * cols + x; let v = lum[i];
+      const px = x * cell + cell / 2, py = y * cell + cell / 2;
+      // diagonal wipe as it prints in
+      const local = Math.min(1, Math.max(0, grow * 1.8 - (x / cols + y / rows) * .4));
+      let rad = v * cell * .62 * local * (1 + scrollK * .8);
+      if (fine && !reduce) { const dx = px - ptr.x, dy = py - ptr.y, d2 = dx * dx + dy * dy; if (d2 < 6400) { rad *= 1 + (6400 - d2) / 6400 * .9; if (v > .35) { red.push(px, py, rad); continue; } } }
+      if (rad < .35) continue;
+      c.beginPath(); c.arc(px, py, rad, 0, 6.283); c.fill();
+    }
+    c.fillStyle = '#7d1426';
+    for (let j = 0; j < red.length; j += 3) { c.beginPath(); c.arc(red[j], red[j + 1], red[j + 2], 0, 6.283); c.fill(); }
+  }
+  img.onload = () => { prep(); born = performance.now(); };
+  addEventListener('resize', prep);
+  requestAnimationFrame(draw);
+  return { start() { born = performance.now(); } };
+}
+const coverHT = halftone(document.getElementById('coverPhoto'), 'cover.jpg', { density: matchMedia('(max-width:899px)').matches ? 85 : 150, fx: .2, fy: .15, scroll: true });
+const portraitHT = halftone(document.getElementById('portrait'), 'portrait.jpg', { density: 80, fy: .2 });
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { portraitHT.start(); o.disconnect(); } }), { threshold: .3 }).observe(document.getElementById('portrait'));
+
+// ---------- pages assemble as they slide in ----------
+const builds = [...document.querySelectorAll('[data-build]')];
+const panels = [...document.querySelectorAll('.pan')], comic = document.getElementById('comic');
+const nav = document.getElementById('nav');
+function onScroll() {
+  const H = innerHeight;
+  for (const el of builds) {
+    const top = el.getBoundingClientRect().top;
+    let p = 1 - top / (H * .9); p = Math.min(1, Math.max(0, p));
+    p = 1 - Math.pow(1 - p, 3);
+    el.style.setProperty('--p', reduce ? 1 : p.toFixed(3));
+  }
+  const r = comic.getBoundingClientRect(), cp = (-r.top + H * .35) / (r.height - H * .6);
+  panels.forEach((pn, i) => pn.classList.toggle('on', reduce || cp > i / 6.5));
+  nav.classList.toggle('hide', scrollY < H * .6);
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+// clock
+const clk = document.getElementById('clk');
+const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+const tick = () => clk.textContent = 'Printed in Islamabad · ' + fmt.format(new Date());
+tick(); setInterval(tick, 20000);
+
+document.fonts.ready.then(() => { fit(); onScroll(); });
+addEventListener('resize', () => { fit(); onScroll(); });
+fit(); onScroll();
+})();
+</script>
+</body>
+</html>
