@@ -6,15 +6,33 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
+import { Build } from "@/components/motion/Build";
 import { JsonLd } from "@/components/JsonLd";
 
 const archivo = localFont({
   src: "../fonts/archivo-latin-standard-normal.woff2",
   variable: "--font-archivo",
-  weight: "100 900",
+  weight: "400 900",
   display: "swap",
   adjustFontFallback: "Arial",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  declarations: [{ prop: "font-stretch", value: "62% 100%" }],
+});
+const bodoni = localFont({
+  src: [
+    { path: "../fonts/bodoni-moda-latin-standard-normal.woff2", style: "normal" },
+    { path: "../fonts/bodoni-moda-latin-standard-italic.woff2", style: "italic" },
+  ],
+  variable: "--font-bodoni",
+  weight: "400 900",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const mono = localFont({
+  src: "../fonts/geist-mono-variable.woff2",
+  variable: "--font-mono-geist",
+  weight: "400 500",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,8 +61,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070B1F",
-  colorScheme: "dark",
+  themeColor: "#EFE9DD",
+  colorScheme: "light",
 };
 
 const personLd = {
@@ -85,7 +103,7 @@ const serviceLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${bodoni.variable} ${mono.variable}`}>
       <body>
         <a href="#main" className="skip">
           Skip to content
@@ -95,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <Build />
         <Cursor />
       </body>
     </html>

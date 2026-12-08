@@ -8,7 +8,7 @@ export function Logo({ className = "", title = "Sufyan Rauf" }: { className?: st
       </g>
       <path fill="currentColor" d="M67 35.5 H82 L118 78.5 H102 Z" />
       <path fill="currentColor" d="M0 78.5 L8 65.5 H25 L17 78.5 Z" />
-      <path fill="#3D5BFF" d="M21 78.5 L29 65.5 H50 V78.5 Z" />
+      <path fill="#C23A52" d="M21 78.5 L29 65.5 H50 V78.5 Z" />
     </svg>
   );
 }

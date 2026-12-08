@@ -1,42 +1,36 @@
 import { Clock, VisitorTime } from "./Clock";
-import { Logo } from "./Logo";
 import { site } from "@/content";
 
+// Colophon, as printed at the back of a magazine.
 export function Footer() {
-  const year = 2026;
   return (
-    <footer className="overflow-hidden border-t border-rule bg-night pt-16">
-      <div className="wrap grid gap-10 pb-10 text-[15px] md:grid-cols-3">
+    <footer className="relative bg-ink px-[var(--pad)] pb-24 pt-10 text-[#9d968a] min-[900px]:pb-10">
+      <div className="mono grid gap-6 border-t border-[#3a3633] pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-dim">Email</p>
-          <a className="link mt-2 inline-block text-white" href={`mailto:${site.email}`}>{site.email}</a>
+          <p>Write to</p>
+          <a href={`mailto:${site.email}`} className="ul mt-2 block text-paper normal-case tracking-normal text-[15px] font-sans">{site.email}</a>
         </div>
         <div>
-          <p className="text-dim">Local time</p>
-          <p className="mt-2 text-white">
-            <Clock zone={site.timeZone} /> in {site.city}
-          </p>
-          <p className="mt-1 text-mist"><VisitorTime /></p>
+          <p>Printed in {site.city}</p>
+          <p className="mt-2 text-paper"><Clock zone={site.timeZone} /> there</p>
+          <p className="mt-1"><VisitorTime /></p>
         </div>
         <div>
-          <p className="text-dim">{site.socials.length ? "Elsewhere" : "Based in"}</p>
+          <p>{site.socials.length ? "Elsewhere" : "Based in"}</p>
           {site.socials.length ? (
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            <ul className="mt-2 flex flex-wrap gap-x-4">
               {site.socials.map((s) => (
-                <li key={s.href}><a className="link text-white" href={s.href} rel="me noopener">{s.label}</a></li>
+                <li key={s.href}><a className="ul text-paper" href={s.href} rel="me noopener">{s.label}</a></li>
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-white">{site.city}, {site.country}</p>
+            <p className="mt-2 text-paper">{site.city}, {site.country}</p>
           )}
         </div>
-      </div>
-      <div className="relative select-none px-[var(--pad)]" aria-hidden="true">
-        <p className="display whitespace-nowrap text-[min(20vw,288px)] leading-[0.78] text-white [font-stretch:62%]">Sufyan Rauf</p>
-      </div>
-      <div className="wrap flex items-center justify-between gap-4 py-6 text-[13px] text-dim">
-        <span className="flex items-center gap-3"><Logo className="h-4 w-auto text-mist" title="" />© {year} {site.fullName}</span>
-        <a href="#main" className="link">Back to top</a>
+        <div className="lg:text-right">
+          <p>© 2027 {site.fullName}</p>
+          <a href="#main" className="ul mt-2 inline-block text-paper">Back to the cover</a>
+        </div>
       </div>
     </footer>
   );

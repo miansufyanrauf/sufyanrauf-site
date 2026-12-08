@@ -4,12 +4,15 @@
 export const site = {
   name: "Sufyan Rauf",
   fullName: "Mian Sufyan Rauf",
-  role: "Lead generation specialist for service businesses",
+  role: "Lead generation specialist",
   url: "https://sufyanrauf.com",
   title: "Sufyan Rauf | Lead Generation, GoHighLevel CRM & Google Ads Specialist",
   description:
-    "Sufyan Rauf builds the system that turns ad clicks into booked jobs for service businesses: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. Clients in Australia, the US, the UK and Canada.",
-  pitch: "I build the system that turns your ad clicks into booked jobs.",
+    "Sufyan Rauf builds the system that turns ad clicks into customers: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. Clients in Australia, the US, the UK and Canada.",
+  pitch: "I build the system that turns your ad clicks into customers.",
+  headline: "More customers from your ads.",
+  subhead:
+    "Google and Meta ads, websites, GoHighLevel CRM and automated follow-up, built as one system. By me, not an agency.",
   email: "sufyan@getsufyanrauf.com",
   // TODO(Sufyan): paste the Calendly link, for example "https://calendly.com/your-name/30min".
   // While empty, every "Book a free call" button opens an email instead.
@@ -21,7 +24,7 @@ export const site = {
   socials: [] as { label: string; href: string }[],
 };
 
-export const bookingHref = site.calendlyUrl || `mailto:${site.email}?subject=Free%20call`;
+export const bookingHref = site.calendlyUrl || `mailto:${site.email}?subject=Free%20discovery%20call`;
 
 export const proof = {
   // Rendered as one sentence; numbers are highlighted.
@@ -56,6 +59,7 @@ export type Project = {
   graydots?: boolean;
   accent: string;
   summary: string;
+  dek: string; // one line for the index
   problem?: string;
   work: string[];
   result: { big: string; small: string } | null;
@@ -71,6 +75,7 @@ export const projects: Project[] = [
     sector: "Demolition",
     where: "Australia",
     accent: "#FFB238",
+    dek: "Lost enquiries found and fixed, ads relaunched",
     summary:
       "The website form had silently stopped sending enquiries. I fixed it, wired it straight into GoHighLevel, relaunched Google Ads, added Meta Ads and set up a Monday lead report.",
     problem:
@@ -98,6 +103,7 @@ export const projects: Project[] = [
     name: "Smog King",
     where: "United States",
     accent: "#7AA2FF",
+    dek: "Whole GoHighLevel account audited and rebuilt",
     summary:
       "Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
     work: [
@@ -115,6 +121,7 @@ export const projects: Project[] = [
     name: "Rouge Ink / Ora Studios",
     where: "United States",
     accent: "#E58BB0",
+    dek: "GoHighLevel set up, contacts flowing into Flodesk",
     summary: "GoHighLevel setup with an automation that passes contacts into Flodesk.",
     work: ["Set up GoHighLevel", "Built a flow that passes contacts into Flodesk"],
     result: null,
@@ -126,6 +133,7 @@ export const projects: Project[] = [
     name: "Next LVL Peptides",
     sector: "E-commerce",
     accent: "#6FD3C1",
+    dek: "Homepage built from Figma, Stripe payments",
     summary: "Homepage built in GoHighLevel from a Figma design, with Stripe payments.",
     work: ["Built the homepage in GoHighLevel from the Figma design", "Connected Stripe payments"],
     result: null,
@@ -137,6 +145,7 @@ export const projects: Project[] = [
     name: "Pro Elite Service",
     sector: "Legal document services",
     accent: "#B9C4F5",
+    dek: "Case studies page built in GoHighLevel",
     summary: "Case studies page built in GoHighLevel.",
     work: ["Built a case studies page in GoHighLevel"],
     result: null,
@@ -149,6 +158,7 @@ export const projects: Project[] = [
     graydots: true,
     accent: "#F2C14E",
     // TODO(Sufyan): confirm currency and whose earnings these are.
+    dek: "Website, paid marketing, CRO and CRM",
     summary:
       "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
     work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
@@ -161,6 +171,7 @@ export const projects: Project[] = [
     name: "Accelerate You",
     graydots: true,
     accent: "#9B8CFF",
+    dek: "Funnels, Facebook ads, webinar and CRM",
     summary:
       "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
     work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
@@ -173,6 +184,7 @@ export const projects: Project[] = [
     name: "Done By One",
     graydots: true,
     accent: "#5FD38D",
+    dek: "Strategy, branding, funnels and automation",
     summary:
       "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
     work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
@@ -208,7 +220,7 @@ export const services = [
 // A real sequence, so it is numbered on the page.
 // TODO(Sufyan): review the wording of these steps.
 export const process = [
-  { name: "Free call", body: "We look at where your leads come from today and where they leak." },
+  { name: "Free discovery call", body: "We look at where your customers come from today and where they slip away." },
   { name: "Audit and plan", body: "I check your ads, website, forms, CRM and follow-up, then show you what to fix first." },
   { name: "Build and launch", body: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end." },
   { name: "Report and improve", body: "A weekly lead report, and changes based on what actually turned into jobs." },
@@ -218,7 +230,7 @@ export const process = [
 export const faq = [
   {
     q: "Who do you work with?",
-    a: "Service businesses that get their work from enquiries and calls, like demolition and trades. Clients so far are in Australia, the US, the UK, Canada and Pakistan.",
+    a: "Businesses that grow through enquiries, calls and online sales. Past clients range from demolition and legal document services to e-commerce, in Australia, the US, the UK, Canada and Pakistan.",
   },
   {
     q: "I'm in Australia or the US. Is the time difference a problem?",
@@ -233,7 +245,7 @@ export const faq = [
     a: "Yes. I set up and run Google Ads and Meta Ads, and connect them to the website, the form and the CRM so every lead is tracked.",
   },
   {
-    q: "What happens on the free call?",
-    a: "We look at how leads reach you now and where they drop off. You leave with a clear idea of what to fix first, whether or not we work together.",
+    q: "What happens on the free discovery call?",
+    a: "We look at your ads, your website and your follow-up together, and where leads drop off. You leave with a clear plan to grow, whether or not we work together.",
   },
 ];

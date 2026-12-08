@@ -1,29 +1,24 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { Clock } from "./Clock";
 import { bookingHref, site } from "@/content";
 
+// A small ink pill that floats at the top (bottom on phones). Hidden while the cover is on screen.
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-[var(--pad)] py-5 text-[15px] text-white mix-blend-difference">
-      <Link href="/" className="flex items-center gap-3 font-bold" aria-label={`${site.name}, home`}>
-        <Logo className="h-7 w-auto" title="" />
-        <span className="hidden [font-stretch:80%] text-[17px] sm:inline">{site.name}</span>
-      </Link>
-      <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-        <Link href="/#work" className="opacity-80 hover:opacity-100">Work</Link>
-        <Link href="/#how" className="opacity-80 hover:opacity-100">How it works</Link>
-        <Link href="/#about" className="opacity-80 hover:opacity-100">About</Link>
+    <header
+      id="site-nav"
+      data-hidden="false"
+      className="fixed left-1/2 z-50 -translate-x-1/2 transition-[opacity,translate] duration-500 ease-[var(--ease-out-expo)] max-[899px]:bottom-3 min-[900px]:top-3 data-[hidden=true]:pointer-events-none data-[hidden=true]:opacity-0 max-[899px]:data-[hidden=true]:translate-y-20 min-[900px]:data-[hidden=true]:-translate-y-20"
+    >
+      <nav aria-label="Main" className="mono flex items-center gap-1 rounded-full border border-[#3a3633] bg-ink p-1.5 text-paper shadow-[0_10px_30px_-10px_rgba(0,0,0,.5)]">
+        <Link href="/" className="grid h-9 w-11 place-items-center rounded-full hover:bg-[#2c2a28]" aria-label={`${site.name}, home`}>
+          <Logo className="h-4 w-auto" title="" />
+        </Link>
+        <Link href="/#index" className="rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28]">Work</Link>
+        <Link href="/#classifieds" className="hidden rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28] sm:block">Services</Link>
+        <Link href="/#editor" className="hidden rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28] sm:block">About</Link>
+        <a href={bookingHref} className="whitespace-nowrap rounded-full bg-red px-4 py-2.5 hover:bg-[#93203a]">Book a call</a>
       </nav>
-      <div className="flex items-center gap-5">
-        <span className="hidden items-center gap-2 text-[13px] lg:flex">
-          <i className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
-          {site.city} <Clock zone={site.timeZone} />
-        </span>
-        <a href={bookingHref} className="rounded-full border border-white/60 px-4 py-2 text-[14px] font-semibold hover:bg-white hover:text-black">
-          Book a call
-        </a>
-      </div>
     </header>
   );
 }
