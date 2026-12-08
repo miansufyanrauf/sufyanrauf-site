@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C: Clear Line</title>
+<style>
+@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken";src:url(../fonts/hanken-grotesk-latin-wght-italic.woff2) format("woff2-variations");font-weight:100 900;font-style:italic;font-display:swap}
+:root{--fog:#EEF1F3;--graphite:#1A1D21;--line:#2440F0;--won:#12A150;--lost:#E5484D;--white:#fff;--muted:#5E6670;--ease:cubic-bezier(.165,.84,.44,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fog);color:var(--graphite);font-family:"Hanken",system-ui,sans-serif}
+body{overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px);font-size:15px}
+.top nav{display:flex;gap:26px}.top nav a{text-decoration:none;color:var(--muted)}
+.top .me{display:flex;align-items:center;gap:10px;font-weight:700}
+.top .me img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+
+.hero{position:relative;padding:clamp(30px,6vw,80px) clamp(18px,4vw,56px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+h1{font-weight:800;font-size:clamp(70px,10.5vw,168px);line-height:.86;letter-spacing:-.045em}
+h1 .role{display:block;font-size:clamp(20px,1.9vw,28px);font-weight:300;letter-spacing:-.01em;line-height:1.25;margin-top:26px;max-width:22ch}
+.pitch{font-size:clamp(18px,1.4vw,21px);line-height:1.55;color:var(--muted);max-width:44ch;margin-top:20px}
+.actions{display:flex;gap:16px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.btn{background:var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:18px 28px;border-radius:14px;transition:transform .5s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.ghost{font-weight:600;text-underline-offset:5px}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:url(../../../hero.jpg) 82% 50%/cover}
+.photo .pill{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.photo .pill i{width:9px;height:9px;border-radius:50%;background:var(--won)}
+
+/* the line */
+.thread{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.thread path{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.6s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.proof{padding:clamp(90px,11vw,160px) clamp(18px,4vw,56px) clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.proof h2{font-size:clamp(28px,2.6vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.facts{display:grid;gap:0}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:baseline;padding:22px 0;border-top:1px solid #CFD5DB}
+.fact b{font-size:clamp(48px,5.4vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;min-width:2.6ch}
+.fact span{font-size:18px;line-height:1.45;color:var(--muted);max-width:34ch}
+
+/* before / after */
+.work{padding:clamp(60px,8vw,120px) clamp(18px,4vw,56px)}
+.work h2{font-size:clamp(44px,6vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.9}
+.case{margin-top:56px;background:var(--white);border-radius:28px;padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,4vw,60px)}
+.case h3{font-size:clamp(30px,3vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.case .meta{margin-top:10px;color:var(--muted);font-size:15px}
+.case .big{margin-top:34px;font-size:clamp(70px,8vw,130px);font-weight:800;letter-spacing:-.05em;line-height:.85;color:var(--won)}
+.case .big small{display:block;font-size:17px;letter-spacing:0;font-weight:500;color:var(--graphite);margin-top:12px;line-height:1.4}
+.flows{display:grid;gap:26px;align-content:center}
+.flow .k{font-size:15px;font-weight:700;margin-bottom:12px;font-style:italic}
+.nodes{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.node{border:2px solid var(--graphite);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;background:var(--white)}
+.edge{width:34px;height:2px;background:var(--graphite)}
+.before .node.x{border-color:var(--lost);color:var(--lost)}
+.before .edge.x{background:repeating-linear-gradient(90deg,var(--lost) 0 5px,transparent 5px 9px)}
+.before .void{font-size:15px;color:var(--lost);font-weight:600;margin-left:12px}
+.after .node{border-color:var(--line)}
+.after .edge{background:var(--line)}
+.after .node.end{background:var(--won);border-color:var(--won);color:#fff}
+.next{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+.next a{flex:1 1 260px;background:var(--white);border-radius:20px;padding:24px;text-decoration:none}
+.next b{display:block;font-size:24px;letter-spacing:-.02em}
+.next span{display:block;margin-top:6px;color:var(--muted);font-size:15px;line-height:1.45}
+.label{position:fixed;left:12px;bottom:12px;background:#000;color:#fff;font:600 12px/1 system-ui;padding:8px 10px;border-radius:6px;z-index:20}
+@media (max-width:820px){
+  .top nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .photo{aspect-ratio:4/3.4}
+  .proof{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .edge{width:16px}
+  .thread{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.thread path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><span class="me"><img src="../../../me.jpg" alt="">Sufyan Rauf</span><nav><a href="#">Work</a><a href="#">How it works</a><a href="#">About</a><a href="#">Book a call</a></nav></header>
+
+<div style="position:relative">
+<svg class="thread" viewBox="0 0 1440 1700" preserveAspectRatio="none" aria-hidden="true"><path d="M24 20 C 24 110, 640 50, 640 280 L 640 860 C 640 1010, 390 960, 390 1120 L 390 1600"/></svg>
+<section class="hero">
+  <div>
+    <h1>Sufyan Rauf<span class="role">Lead generation specialist for service businesses</span></h1>
+    <p class="pitch">I build the whole system that turns your ad clicks into booked jobs: Google and Meta ads, the website and form, GoHighLevel CRM, and the follow-up that replies in seconds.</p>
+    <div class="actions"><a class="btn" href="#">Book a free call</a><a class="ghost" href="#">See the work</a></div>
+  </div>
+  <div class="photo" role="img" aria-label="Sufyan Rauf at his desk with CRM dashboards"><span class="pill"><i></i>Islamabad, working with AU, US, UK and CA</span></div>
+</section>
+
+<section class="proof">
+  <h2>What the system has done so far</h2>
+  <div class="facts">
+    <div class="fact"><b>~34</b><span>quote requests and calls a month for Monash Demolition</span></div>
+    <div class="fact"><b>17+</b><span>US companies worked with</span></div>
+    <div class="fact"><b>5</b><span>countries: Australia, the US, the UK, Canada and Pakistan</span></div>
+  </div>
+</section>
+</div>
+
+<section class="work">
+  <h2>Before and after</h2>
+  <article class="case">
+    <div><h3>Monash Demolition</h3><p class="meta">Demolition, Australia</p>
+      <p class="big">~34<small>quote requests and calls a month, after the fix</small></p></div>
+    <div class="flows">
+      <div class="flow before"><p class="k">Before</p><div class="nodes"><span class="node">Website form</span><span class="edge x"></span><span class="node x">Broken reCAPTCHA</span><span class="void">Enquiries lost, nobody knew</span></div></div>
+      <div class="flow after"><p class="k">After</p><div class="nodes"><span class="node">Google + Meta ads</span><span class="edge"></span><span class="node">Form</span><span class="edge"></span><span class="node">Webhook</span><span class="edge"></span><span class="node">GHL</span><span class="edge"></span><span class="node end">Monday lead report</span></div></div>
+    </div>
+  </article>
+  <div class="next">
+    <a href="#"><b>Smog King</b><span>Mapped and rebuilt every workflow in a messy GHL account.</span></a>
+    <a href="#"><b>Accelerate You</b><span>Funnels, webinar and Facebook ads with Graydots: 110K+ in 120 days.</span></a>
+    <a href="#"><b>Done By One</b><span>Branding to CRM to SaaS sales: 150+ clients, 60%+ repeat.</span></a>
+  </div>
+</section>
+<div class="label">Mockup C · Clear Line</div>
+</body>
+</html>

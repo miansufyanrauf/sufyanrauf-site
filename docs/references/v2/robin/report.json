@@ -1,0 +1,507 @@
+{
+  "name": "robin",
+  "url": "https://robin-noguier.com",
+  "viewports": {
+    "390": {
+      "eases": [],
+      "loadMs": 1585,
+      "title": "Robin Noguier - Interactive Designer",
+      "desc": "Robin Noguier is an interactive designer working on apps and websites for startups, brands, and entrepreneurs.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": false,
+        "next": true,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "eksell_rm_large normal normal",
+        "silka_rm 700 normal",
+        "silka_rm 400 normal",
+        "silka_rm 400 italic",
+        "eksell_rm_small normal normal"
+      ],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Fun",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Esperanto",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Blurr",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Ueno",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Airbnb",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Google",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "58.5px",
+          "weight": "400",
+          "ls": "normal"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          283
+        ],
+        [
+          "rgb(255, 255, 255)",
+          115
+        ],
+        [
+          "rgb(13, 13, 13)",
+          26
+        ],
+        [
+          "rgb(204, 204, 204)",
+          9
+        ],
+        [
+          "rgb(213, 222, 221)",
+          7
+        ],
+        [
+          "rgb(254, 52, 72)",
+          5
+        ],
+        [
+          "rgb(210, 210, 210)",
+          5
+        ],
+        [
+          "rgb(255, 247, 148)",
+          5
+        ],
+        [
+          "rgb(204, 186, 142)",
+          5
+        ],
+        [
+          "rgb(255, 111, 100)",
+          5
+        ],
+        [
+          "rgb(102, 255, 222)",
+          5
+        ],
+        [
+          "rgb(255, 246, 231)",
+          5
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 844,
+      "nav": [],
+      "shots": [
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844",
+        "0 / 844"
+      ],
+      "transferBytesKnown": 1396779,
+      "hosts": {
+        "robin-noguier.com": 14,
+        "images.prismic.io": 50,
+        "prismic-io.s3.amazonaws.com": 4
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/index.js 2104",
+        "https://robin-noguier.com/_next/static/runtime/webpack-b831b6347a72e59e8c68.js 1125",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/_app.js 0",
+        "https://robin-noguier.com/_next/static/runtime/main-38c4b0e8366ce7531226.js 0",
+        "https://robin-noguier.com/_next/static/chunks/commons.1cd96151ec8fc449aaa3.js 387972",
+        "https://robin-noguier.com/_next/static/chunks/10.6a9730cbeae40620edad.js 13305",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/project/%5Buid%5D.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/about.js 0"
+      ]
+    },
+    "768": {
+      "eases": [],
+      "loadMs": 2243,
+      "title": "Robin Noguier - Interactive Designer",
+      "desc": "Robin Noguier is an interactive designer working on apps and websites for startups, brands, and entrepreneurs.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": false,
+        "next": true,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "eksell_rm_large normal normal",
+        "eksell_rm_small normal normal",
+        "silka_rm 700 normal",
+        "silka_rm 400 italic",
+        "silka_rm 400 normal"
+      ],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Fun",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Esperanto",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Blurr",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Ueno",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Airbnb",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Google",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "115.2px",
+          "weight": "400",
+          "ls": "normal"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          283
+        ],
+        [
+          "rgb(255, 255, 255)",
+          115
+        ],
+        [
+          "rgb(13, 13, 13)",
+          26
+        ],
+        [
+          "rgb(204, 204, 204)",
+          9
+        ],
+        [
+          "rgb(213, 222, 221)",
+          7
+        ],
+        [
+          "rgb(254, 52, 72)",
+          5
+        ],
+        [
+          "rgb(210, 210, 210)",
+          5
+        ],
+        [
+          "rgb(255, 247, 148)",
+          5
+        ],
+        [
+          "rgb(204, 186, 142)",
+          5
+        ],
+        [
+          "rgb(255, 111, 100)",
+          5
+        ],
+        [
+          "rgb(102, 255, 222)",
+          5
+        ],
+        [
+          "rgb(255, 246, 231)",
+          5
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 1024,
+      "nav": [],
+      "shots": [
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024"
+      ],
+      "transferBytesKnown": 1153372,
+      "hosts": {
+        "robin-noguier.com": 14,
+        "images.prismic.io": 50,
+        "prismic-io.s3.amazonaws.com": 4
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/index.js 0",
+        "https://robin-noguier.com/_next/static/runtime/main-38c4b0e8366ce7531226.js 4856",
+        "https://robin-noguier.com/_next/static/runtime/webpack-b831b6347a72e59e8c68.js 1125",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/_app.js 0",
+        "https://robin-noguier.com/_next/static/chunks/commons.1cd96151ec8fc449aaa3.js 0",
+        "https://robin-noguier.com/_next/static/chunks/10.6a9730cbeae40620edad.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/project/%5Buid%5D.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/about.js 0"
+      ]
+    },
+    "1440": {
+      "eases": [],
+      "loadMs": 5135,
+      "title": "Robin Noguier - Interactive Designer",
+      "desc": "Robin Noguier is an interactive designer working on apps and websites for startups, brands, and entrepreneurs.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": false,
+        "next": true,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 1,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "eksell_rm_large normal normal",
+        "eksell_rm_small normal normal",
+        "silka_rm 700 normal",
+        "silka_rm 400 italic",
+        "silka_rm 400 normal"
+      ],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Fun",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "135px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "Fun",
+          "font": "eksell_rm_large, sans-serif",
+          "size": "135px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "font": "silka_rm, sans-serif",
+          "size": "16px",
+          "weight": "700",
+          "ls": "1px"
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "font": "silka_rm, sans-serif",
+          "size": "16px",
+          "weight": "700",
+          "ls": "1px"
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "font": "silka_rm, sans-serif",
+          "size": "16px",
+          "weight": "700",
+          "ls": "1px"
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "font": "silka_rm, sans-serif",
+          "size": "16px",
+          "weight": "700",
+          "ls": "1px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(255, 255, 255)",
+          90
+        ],
+        [
+          "rgb(0, 0, 0)",
+          26
+        ],
+        [
+          "rgb(213, 222, 221)",
+          6
+        ],
+        [
+          "rgb(28, 28, 28)",
+          1
+        ],
+        [
+          "rgb(61, 102, 129)",
+          1
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 900,
+      "nav": [],
+      "shots": [
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900",
+        "0 / 900"
+      ],
+      "transferBytesKnown": 7284671,
+      "hosts": {
+        "robin-noguier.com": 26,
+        "images.prismic.io": 19,
+        "prismic-io.s3.amazonaws.com": 4,
+        "robin-noguier-portfolio-2020.cdn.prismic.io": 12
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/index.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/_app.js 35421",
+        "https://robin-noguier.com/_next/static/runtime/webpack-b831b6347a72e59e8c68.js 0",
+        "https://robin-noguier.com/_next/static/runtime/main-38c4b0e8366ce7531226.js 0",
+        "https://robin-noguier.com/_next/static/chunks/commons.1cd96151ec8fc449aaa3.js 0",
+        "https://robin-noguier.com/_next/static/chunks/10.6a9730cbeae40620edad.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/dbb84f33373933e57ce9.worker.js 653",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/dbb84f33373933e57ce9.worker.js 653",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/c94a73083d4a11e0f203.worker.js 1131",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/4d0507c830543ec6d4a5.worker.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/project/%5Buid%5D.js 0",
+        "https://robin-noguier.com/_next/static/MOexBMJpZmvJncbn8Pg25/pages/about.js 0"
+      ]
+    }
+  }
+}

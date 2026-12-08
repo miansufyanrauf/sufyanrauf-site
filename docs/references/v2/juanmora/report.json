@@ -1,0 +1,575 @@
+{
+  "name": "juanmora",
+  "url": "https://juanmora.co",
+  "viewports": {
+    "390": {
+      "eases": [
+        [
+          "cubic-bezier(0.275, 2.254, 0.281, 0.996)",
+          3
+        ],
+        [
+          "cubic-bezier(0.165, 0.84, 0.44, 1)",
+          2
+        ],
+        [
+          "cubic-bezier(0.292, 1.932, 0.281, 0.996)",
+          1
+        ]
+      ],
+      "loadMs": 2680,
+      "title": "Juan Mora | Design Director - Web and Brand Design Specialist",
+      "desc": "Design Director who helps companies succeed on projects like Websites & landing pages, Visual Branding, Product Design Enhancement, and Webflow & Framer Development.",
+      "gen": "Webflow",
+      "libs": {
+        "gsap": true,
+        "gsapVer": "3.14.1",
+        "ScrollTrigger": true,
+        "lenis": true,
+        "locomotive": false,
+        "three": false,
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Goga 400 normal",
+        "Goga 600 normal",
+        "Goga 500 normal"
+      ],
+      "bodyFont": "Arial, sans-serif",
+      "bodyBg": "rgb(250, 246, 239)",
+      "bodyColor": "rgb(51, 51, 51)",
+      "html": "w-mod-js w-mod-touch w-mod-ix lenis w-mod-ix3",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Brand & Web\nDesign Specialist",
+          "font": "Goga, Arial, sans-serif",
+          "size": "15.99px",
+          "weight": "600",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "16 years  making users  click   and scroll my designs",
+          "font": "Goga, Arial, sans-serif",
+          "size": "39px",
+          "weight": "600",
+          "ls": "-1.365px"
+        },
+        {
+          "tag": "H1",
+          "text": "I help companies to succeed on projects like:",
+          "font": "Goga, Arial, sans-serif",
+          "size": "39px",
+          "weight": "600",
+          "ls": "-1.365px"
+        },
+        {
+          "tag": "H2",
+          "text": "Websites & Landing pages",
+          "font": "Goga, Arial, sans-serif",
+          "size": "27.3px",
+          "weight": "600",
+          "ls": "-0.585px"
+        },
+        {
+          "tag": "H2",
+          "text": "Visual Branding",
+          "font": "Goga, Arial, sans-serif",
+          "size": "27.3px",
+          "weight": "600",
+          "ls": "-0.585px"
+        },
+        {
+          "tag": "H2",
+          "text": "Product Design Enhancement",
+          "font": "Goga, Arial, sans-serif",
+          "size": "27.3px",
+          "weight": "600",
+          "ls": "-0.585px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(51, 51, 51)",
+          251
+        ],
+        [
+          "rgb(255, 188, 149)",
+          155
+        ],
+        [
+          "rgb(0, 0, 238)",
+          81
+        ],
+        [
+          "rgb(150, 144, 140)",
+          43
+        ],
+        [
+          "rgb(255, 170, 120)",
+          12
+        ],
+        [
+          "rgb(46, 84, 254)",
+          5
+        ],
+        [
+          "rgb(250, 246, 239)",
+          3
+        ],
+        [
+          "rgba(255, 198, 99, 0)",
+          3
+        ],
+        [
+          "rgba(49, 49, 49, 0.42)",
+          2
+        ],
+        [
+          "rgba(80, 80, 80, 0.31)",
+          2
+        ],
+        [
+          "rgba(121, 121, 121, 0.05)",
+          1
+        ],
+        [
+          "rgb(0, 0, 0)",
+          1
+        ]
+      ],
+      "cursor": [
+        "cursor-jm",
+        "cursor-jm-icon",
+        "icon-cursor",
+        "text-jm-cursor"
+      ],
+      "scrollH": 5979,
+      "nav": [],
+      "shots": [
+        "720 / 5979",
+        "1440 / 5979",
+        "2160 / 5979",
+        "2880 / 5979",
+        "3600 / 5979",
+        "4320 / 5979",
+        "5040 / 5979",
+        "5135 / 5979"
+      ],
+      "transferBytesKnown": 23541519,
+      "hosts": {
+        "juanmora.co": 42,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "cdn.jsdelivr.net": 4,
+        "unpkg.com": 1,
+        "cdn.prod.website-files.com": 3
+      },
+      "failed": [
+        "cdn.gh net::ERR_TUNNEL_CONNECTION_FAILED",
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6966d53c7b70efaabd0a64ff 0",
+        "https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js 4349",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js 0",
+        "https://juanmora.co/js/webflow.js 0",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js 25633",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js 3322",
+        "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.6/dist/unicornStudio.umd.js 29449"
+      ]
+    },
+    "768": {
+      "eases": [
+        [
+          "cubic-bezier(0.275, 2.254, 0.281, 0.996)",
+          3
+        ],
+        [
+          "cubic-bezier(0.165, 0.84, 0.44, 1)",
+          2
+        ],
+        [
+          "cubic-bezier(0.292, 1.932, 0.281, 0.996)",
+          1
+        ]
+      ],
+      "loadMs": 3051,
+      "title": "Juan Mora | Design Director - Web and Brand Design Specialist",
+      "desc": "Design Director who helps companies succeed on projects like Websites & landing pages, Visual Branding, Product Design Enhancement, and Webflow & Framer Development.",
+      "gen": "Webflow",
+      "libs": {
+        "gsap": true,
+        "gsapVer": "3.14.1",
+        "ScrollTrigger": true,
+        "lenis": true,
+        "locomotive": false,
+        "three": false,
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Goga 400 normal",
+        "Goga 600 normal"
+      ],
+      "bodyFont": "Arial, sans-serif",
+      "bodyBg": "rgb(250, 246, 239)",
+      "bodyColor": "rgb(51, 51, 51)",
+      "html": "w-mod-js w-mod-touch w-mod-ix lenis w-mod-ix3",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Brand & Web\nDesign Specialist",
+          "font": "Goga, Arial, sans-serif",
+          "size": "27.2px",
+          "weight": "600",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "16 years  making users  click   and scroll my designs",
+          "font": "Goga, Arial, sans-serif",
+          "size": "60.0576px",
+          "weight": "600",
+          "ls": "-2.688px"
+        },
+        {
+          "tag": "H1",
+          "text": "I help companies to succeed on projects like:",
+          "font": "Goga, Arial, sans-serif",
+          "size": "69.12px",
+          "weight": "700",
+          "ls": "-3.456px"
+        },
+        {
+          "tag": "H2",
+          "text": "Websites & Landing pages",
+          "font": "Goga, Arial, sans-serif",
+          "size": "38.4px",
+          "weight": "600",
+          "ls": "-1.152px"
+        },
+        {
+          "tag": "H2",
+          "text": "Visual Branding",
+          "font": "Goga, Arial, sans-serif",
+          "size": "38.4px",
+          "weight": "600",
+          "ls": "-1.152px"
+        },
+        {
+          "tag": "H2",
+          "text": "Product Design Enhancement",
+          "font": "Goga, Arial, sans-serif",
+          "size": "38.4px",
+          "weight": "600",
+          "ls": "-1.152px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(51, 51, 51)",
+          251
+        ],
+        [
+          "rgb(255, 188, 149)",
+          224
+        ],
+        [
+          "rgb(0, 0, 238)",
+          81
+        ],
+        [
+          "rgb(150, 144, 140)",
+          45
+        ],
+        [
+          "rgb(255, 170, 120)",
+          12
+        ],
+        [
+          "rgb(250, 246, 239)",
+          9
+        ],
+        [
+          "rgb(46, 84, 254)",
+          5
+        ],
+        [
+          "rgba(255, 198, 99, 0)",
+          3
+        ],
+        [
+          "rgba(100, 100, 100, 0.07)",
+          2
+        ],
+        [
+          "rgba(80, 80, 80, 0.31)",
+          2
+        ],
+        [
+          "rgba(121, 121, 121, 0.05)",
+          1
+        ],
+        [
+          "rgb(232, 233, 239)",
+          1
+        ]
+      ],
+      "cursor": [
+        "cursor-jm",
+        "cursor-jm-icon",
+        "icon-cursor",
+        "text-jm-cursor"
+      ],
+      "scrollH": 8750,
+      "nav": [],
+      "shots": [
+        "872 / 8750",
+        "1744 / 8750",
+        "2616 / 8750",
+        "3488 / 8750",
+        "4360 / 8750",
+        "5232 / 8750",
+        "6104 / 8750",
+        "6976 / 8750",
+        "7726 / 8750"
+      ],
+      "transferBytesKnown": 25181661,
+      "hosts": {
+        "juanmora.co": 43,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "unpkg.com": 1,
+        "cdn.jsdelivr.net": 4,
+        "cdn.prod.website-files.com": 3
+      },
+      "failed": [
+        "cdn.gh net::ERR_TUNNEL_CONNECTION_FAILED",
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6966d53c7b70efaabd0a64ff 0",
+        "https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js 4349",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js 0",
+        "https://juanmora.co/js/webflow.js 0",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js 25633",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js 3322",
+        "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.6/dist/unicornStudio.umd.js 29449"
+      ]
+    },
+    "1440": {
+      "eases": [
+        [
+          "cubic-bezier(0.275, 2.254, 0.281, 0.996)",
+          3
+        ],
+        [
+          "cubic-bezier(0.165, 0.84, 0.44, 1)",
+          2
+        ],
+        [
+          "cubic-bezier(0.292, 1.932, 0.281, 0.996)",
+          1
+        ]
+      ],
+      "loadMs": 3604,
+      "title": "Juan Mora | Design Director - Web and Brand Design Specialist",
+      "desc": "Design Director who helps companies succeed on projects like Websites & landing pages, Visual Branding, Product Design Enhancement, and Webflow & Framer Development.",
+      "gen": "Webflow",
+      "libs": {
+        "gsap": true,
+        "gsapVer": "3.14.1",
+        "ScrollTrigger": true,
+        "lenis": true,
+        "locomotive": false,
+        "three": false,
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Goga 400 normal",
+        "Goga 600 normal"
+      ],
+      "bodyFont": "Arial, sans-serif",
+      "bodyBg": "rgb(250, 246, 239)",
+      "bodyColor": "rgb(51, 51, 51)",
+      "html": "w-mod-js w-mod-ix lenis w-mod-ix3",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "Brand & Web\nDesign Specialist",
+          "font": "Goga, Arial, sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "ls": "normal"
+        },
+        {
+          "tag": "H1",
+          "text": "16 years  making users  click   and scroll my designs",
+          "font": "Goga, Arial, sans-serif",
+          "size": "112.608px",
+          "weight": "600",
+          "ls": "-5.04px"
+        },
+        {
+          "tag": "H1",
+          "text": "I help companies to succeed on projects like:",
+          "font": "Goga, Arial, sans-serif",
+          "size": "122.4px",
+          "weight": "700",
+          "ls": "-5.76px"
+        },
+        {
+          "tag": "H2",
+          "text": "Websites & Landing pages",
+          "font": "Goga, Arial, sans-serif",
+          "size": "57.6px",
+          "weight": "600",
+          "ls": "-2.16px"
+        },
+        {
+          "tag": "H2",
+          "text": "Visual Branding",
+          "font": "Goga, Arial, sans-serif",
+          "size": "57.6px",
+          "weight": "600",
+          "ls": "-2.16px"
+        },
+        {
+          "tag": "H2",
+          "text": "Product Design Enhancement",
+          "font": "Goga, Arial, sans-serif",
+          "size": "57.6px",
+          "weight": "600",
+          "ls": "-2.16px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(51, 51, 51)",
+          251
+        ],
+        [
+          "rgb(255, 188, 149)",
+          224
+        ],
+        [
+          "rgb(0, 0, 238)",
+          81
+        ],
+        [
+          "rgb(150, 144, 140)",
+          45
+        ],
+        [
+          "rgb(255, 170, 120)",
+          12
+        ],
+        [
+          "rgb(250, 246, 239)",
+          9
+        ],
+        [
+          "rgb(46, 84, 254)",
+          5
+        ],
+        [
+          "rgba(255, 198, 99, 0)",
+          3
+        ],
+        [
+          "rgba(100, 100, 100, 0.07)",
+          2
+        ],
+        [
+          "rgba(80, 80, 80, 0.31)",
+          2
+        ],
+        [
+          "rgba(121, 121, 121, 0.05)",
+          1
+        ],
+        [
+          "rgb(232, 233, 239)",
+          1
+        ]
+      ],
+      "cursor": [
+        "cursor-jm",
+        "cursor-jm-icon",
+        "icon-cursor",
+        "text-jm-cursor"
+      ],
+      "scrollH": 11440,
+      "nav": [],
+      "shots": [
+        "768 / 11440",
+        "1536 / 11440",
+        "2304 / 11440",
+        "3072 / 11440",
+        "3840 / 11440",
+        "4608 / 11440",
+        "5376 / 11440",
+        "6144 / 11440",
+        "6912 / 11440",
+        "7680 / 11440",
+        "8448 / 11440",
+        "9216 / 11440",
+        "9984 / 11440",
+        "10540 / 11440"
+      ],
+      "transferBytesKnown": 29554009,
+      "hosts": {
+        "juanmora.co": 50,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "cdn.prod.website-files.com": 3,
+        "unpkg.com": 1,
+        "cdn.jsdelivr.net": 4
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "cdn.gh net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6966d53c7b70efaabd0a64ff 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js 0",
+        "https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js 0",
+        "https://juanmora.co/js/webflow.js 0",
+        "https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js 4349",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js 25633",
+        "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js 3322",
+        "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.6/dist/unicornStudio.umd.js 29449"
+      ]
+    }
+  }
+}

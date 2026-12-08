@@ -1,0 +1,393 @@
+{
+  "name": "lusion",
+  "url": "https://lusion.co",
+  "viewports": {
+    "390": {
+      "loadMs": 2832,
+      "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+      "desc": "We design and produce 3D visual storytelling, immersive websites, and interactive digital experiences that help brands stand out online.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "158",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 3,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Aeonik 400 normal",
+        "Aeonik 500 normal",
+        "Aeonik 400 italic",
+        "IBMPlexMono 400 normal",
+        "IBMPlexMono 500 normal",
+        "LusionMono 400 normal"
+      ],
+      "bodyFont": "Aeonik",
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyColor": "rgb(240, 241, 250)",
+      "html": "is-mobile is-ready is-white-bg",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "We create 3D visual storytelling\nand interactive web experiences\nthat help brand",
+          "font": "Aeonik",
+          "size": "23.4px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "We combine design, motion, 3D, and development to create digital experiences tha",
+          "font": "Aeonik",
+          "size": "16px",
+          "weight": "400",
+          "ls": "normal"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          1266
+        ],
+        [
+          "rgb(255, 255, 255)",
+          71
+        ],
+        [
+          "rgb(240, 241, 250)",
+          22
+        ],
+        [
+          "rgb(26, 47, 251)",
+          7
+        ],
+        [
+          "rgb(0, 22, 236)",
+          5
+        ],
+        [
+          "rgb(43, 46, 58)",
+          2
+        ],
+        [
+          "rgb(228, 230, 239)",
+          1
+        ],
+        [
+          "rgb(18, 20, 22)",
+          1
+        ],
+        [
+          "rgb(52, 57, 63)",
+          1
+        ],
+        [
+          "rgb(193, 255, 0)",
+          1
+        ],
+        [
+          "rgba(0, 0, 0, 0.1)",
+          1
+        ],
+        [
+          "rgba(255, 255, 255, 0.2)",
+          1
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 844,
+      "nav": [
+        "HOME\nHOME",
+        "ABOUT US\nABOUT US",
+        "PROJECTS\nPROJECTS",
+        "LABS\nLABS"
+      ],
+      "shots": [
+        "0 / 844",
+        "0 / 844",
+        "0 / 844"
+      ],
+      "transferBytesKnown": 16198976,
+      "hosts": {
+        "lusion.co": 13,
+        "lusion.dev": 74
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "vimeo.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "lusion.dev net::ERR_ABORTED"
+      ],
+      "scripts": [
+        "https://lusion.co/_astro/hoisted.CUO_IjfL.js 0"
+      ]
+    },
+    "768": {
+      "loadMs": 690,
+      "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+      "desc": "We design and produce 3D visual storytelling, immersive websites, and interactive digital experiences that help brands stand out online.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "158",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 3,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Aeonik 400 normal",
+        "Aeonik 500 normal",
+        "Aeonik 400 italic",
+        "IBMPlexMono 400 normal",
+        "IBMPlexMono 500 normal",
+        "LusionMono 400 normal"
+      ],
+      "bodyFont": "Aeonik",
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyColor": "rgb(240, 241, 250)",
+      "html": "is-desktop is-ready is-white-bg",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "We create 3D visual storytelling\nand interactive web experiences\nthat help brand",
+          "font": "Aeonik",
+          "size": "46.08px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "We combine design, motion, 3D, and development to create digital experiences tha",
+          "font": "Aeonik",
+          "size": "16px",
+          "weight": "400",
+          "ls": "normal"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          1266
+        ],
+        [
+          "rgb(255, 255, 255)",
+          71
+        ],
+        [
+          "rgb(240, 241, 250)",
+          22
+        ],
+        [
+          "rgb(26, 47, 251)",
+          7
+        ],
+        [
+          "rgb(0, 22, 236)",
+          5
+        ],
+        [
+          "rgb(43, 46, 58)",
+          2
+        ],
+        [
+          "rgb(228, 230, 239)",
+          1
+        ],
+        [
+          "rgb(18, 20, 22)",
+          1
+        ],
+        [
+          "rgb(52, 57, 63)",
+          1
+        ],
+        [
+          "rgb(193, 255, 0)",
+          1
+        ],
+        [
+          "rgba(0, 0, 0, 0.1)",
+          1
+        ],
+        [
+          "rgba(255, 255, 255, 0.2)",
+          1
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 1024,
+      "nav": [
+        "HOME\nHOME",
+        "ABOUT US\nABOUT US",
+        "PROJECTS\nPROJECTS",
+        "LABS\nLABS"
+      ],
+      "shots": [
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024"
+      ],
+      "transferBytesKnown": 38953425,
+      "hosts": {
+        "lusion.co": 13,
+        "lusion.dev": 92
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "vimeo.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "lusion.dev net::ERR_ABORTED"
+      ],
+      "scripts": [
+        "https://lusion.co/_astro/hoisted.CUO_IjfL.js 304930"
+      ]
+    },
+    "1440": {
+      "loadMs": 1301,
+      "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+      "desc": "We design and produce 3D visual storytelling, immersive websites, and interactive digital experiences that help brands stand out online.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "158",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 3,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Aeonik 400 normal",
+        "Aeonik 500 normal",
+        "Aeonik 400 italic",
+        "IBMPlexMono 400 normal",
+        "IBMPlexMono 500 normal",
+        "LusionMono 400 normal"
+      ],
+      "bodyFont": "Aeonik",
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyColor": "rgb(240, 241, 250)",
+      "html": "is-desktop is-ready",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "We create 3D visual storytelling and interactive web experiences that help brand",
+          "font": "Aeonik",
+          "size": "36px",
+          "weight": "400",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "We combine design, motion, 3D, and development to create digital experiences tha",
+          "font": "Aeonik",
+          "size": "21.6px",
+          "weight": "400",
+          "ls": "normal"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          1159
+        ],
+        [
+          "rgb(255, 255, 255)",
+          168
+        ],
+        [
+          "rgb(240, 241, 250)",
+          22
+        ],
+        [
+          "rgb(26, 47, 251)",
+          7
+        ],
+        [
+          "rgb(0, 22, 236)",
+          4
+        ],
+        [
+          "rgb(43, 46, 58)",
+          2
+        ],
+        [
+          "rgb(228, 230, 239)",
+          1
+        ],
+        [
+          "rgb(18, 20, 22)",
+          1
+        ],
+        [
+          "rgb(52, 57, 63)",
+          1
+        ],
+        [
+          "rgb(193, 255, 0)",
+          1
+        ],
+        [
+          "rgba(0, 0, 0, 0.1)",
+          1
+        ],
+        [
+          "rgba(255, 255, 255, 0.2)",
+          1
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 900,
+      "nav": [
+        "HOME\nHOME",
+        "ABOUT US\nABOUT US",
+        "PROJECTS\nPROJECTS",
+        "LABS\nLABS"
+      ],
+      "shots": [
+        "0 / 900",
+        "0 / 900",
+        "0 / 900"
+      ],
+      "transferBytesKnown": 25688210,
+      "hosts": {
+        "lusion.co": 11,
+        "lusion.dev": 89
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "vimeo.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "lusion.dev net::ERR_ABORTED"
+      ],
+      "scripts": [
+        "https://lusion.co/_astro/hoisted.CUO_IjfL.js 303200"
+      ]
+    }
+  }
+}

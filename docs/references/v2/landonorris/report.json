@@ -1,0 +1,568 @@
+{
+  "name": "landonorris",
+  "url": "https://landonorris.com",
+  "viewports": {
+    "390": {
+      "eases": [
+        [
+          "cubic-bezier(0.19, 1, 0.22, 1)",
+          1
+        ],
+        [
+          "cubic-bezier(0.65, 0.05, 0, 1)",
+          1
+        ]
+      ],
+      "loadMs": 755,
+      "title": "McLaren Formula 1 Driver — Lando Norris",
+      "desc": "Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "174",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 20,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Brier 700 normal",
+        "Mona Sans Variable 200 900 normal"
+      ],
+      "bodyFont": "\"Mona Sans Variable\", Arial, sans-serif",
+      "bodyBg": "rgb(40, 44, 32)",
+      "bodyColor": "rgb(244, 244, 237)",
+      "html": "w-mod-js w-mod-touch is-safari is-iphone lenis",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "LANDO NORRIS",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "38px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "2025 MCLAREN FORMULA 1 DRIVER",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON\n",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON",
+          "font": "Brier, Arial, sans-serif",
+          "size": "43.3333px",
+          "weight": "700",
+          "ls": "-1.08333px"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "43.3333px",
+          "weight": "700",
+          "ls": "-1.08333px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(244, 244, 237)",
+          776
+        ],
+        [
+          "rgb(40, 44, 32)",
+          352
+        ],
+        [
+          "rgb(83, 84, 80)",
+          176
+        ],
+        [
+          "rgb(210, 255, 0)",
+          131
+        ],
+        [
+          "rgb(17, 17, 18)",
+          103
+        ],
+        [
+          "rgb(221, 225, 210)",
+          60
+        ],
+        [
+          "rgb(180, 184, 165)",
+          47
+        ],
+        [
+          "rgb(239, 238, 236)",
+          22
+        ],
+        [
+          "rgb(0, 0, 0)",
+          12
+        ],
+        [
+          "rgb(185, 187, 173)",
+          10
+        ],
+        [
+          "rgb(178, 199, 58)",
+          9
+        ],
+        [
+          "rgb(52, 58, 38)",
+          5
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 10077,
+      "nav": [],
+      "shots": [
+        "720 / 10077",
+        "1440 / 10077",
+        "2160 / 10077",
+        "2880 / 10077",
+        "3600 / 10077",
+        "4320 / 10077",
+        "5040 / 10077",
+        "5760 / 10077",
+        "6480 / 10077",
+        "7200 / 10077",
+        "7920 / 10077",
+        "8640 / 10077"
+      ],
+      "transferBytesKnown": 7654297,
+      "hosts": {
+        "landonorris.com": 5,
+        "cdn.prod.website-files.com": 71,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "lando.itsoffbrand.io": 37,
+        "unpkg.com": 1,
+        "assets.itsoffbrand.io": 7,
+        "": 8
+      },
+      "failed": [
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "www.google-analytics.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.schunk.7321a5097fb66f41.js 0",
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.751e0867.148dc658e77a3916.js 0",
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=67b5a02dc5d338960b17a7e9 0",
+        "https://lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js 0",
+        "https://landonorris.com/avljl2rk9q5pNjdiNWEwMmRjNWQzMzg5NjBiMTdhN2U5/7ZblqsTeeE5q7zjxhGjeEUmRx4o 179992",
+        "blob:https://landonorris.com/0b903fca-8b4f-411a-bcc8-a04450703c0f 63557",
+        "blob:https://landonorris.com/0b903fca-8b4f-411a-bcc8-a04450703c0f 63557",
+        "blob:https://landonorris.com/0b903fca-8b4f-411a-bcc8-a04450703c0f 63557",
+        "blob:https://landonorris.com/0b903fca-8b4f-411a-bcc8-a04450703c0f 63557",
+        "blob:https://landonorris.com/3c45f1b6-f15b-4d71-9363-8039c5936e3e 60847",
+        "blob:https://landonorris.com/3c45f1b6-f15b-4d71-9363-8039c5936e3e 60847",
+        "blob:https://landonorris.com/3c45f1b6-f15b-4d71-9363-8039c5936e3e 60847",
+        "blob:https://landonorris.com/3c45f1b6-f15b-4d71-9363-8039c5936e3e 60847"
+      ]
+    },
+    "768": {
+      "eases": [
+        [
+          "cubic-bezier(0.19, 1, 0.22, 1)",
+          1
+        ],
+        [
+          "cubic-bezier(0.65, 0.05, 0, 1)",
+          1
+        ]
+      ],
+      "loadMs": 934,
+      "title": "McLaren Formula 1 Driver — Lando Norris",
+      "desc": "Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "174",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 20,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Brier 700 normal",
+        "Mona Sans Variable 200 900 normal"
+      ],
+      "bodyFont": "\"Mona Sans Variable\", Arial, sans-serif",
+      "bodyBg": "rgb(40, 44, 32)",
+      "bodyColor": "rgb(244, 244, 237)",
+      "html": "w-mod-js w-mod-touch lenis",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "LANDO NORRIS",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "38px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "2025 MCLAREN FORMULA 1 DRIVER",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON\n",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON",
+          "font": "Brier, Arial, sans-serif",
+          "size": "65px",
+          "weight": "700",
+          "ls": "-1.94444px"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "62.2222px",
+          "weight": "700",
+          "ls": "-2.22222px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(244, 244, 237)",
+          777
+        ],
+        [
+          "rgb(40, 44, 32)",
+          342
+        ],
+        [
+          "rgb(83, 84, 80)",
+          175
+        ],
+        [
+          "rgb(210, 255, 0)",
+          131
+        ],
+        [
+          "rgb(17, 17, 18)",
+          103
+        ],
+        [
+          "rgb(221, 225, 210)",
+          60
+        ],
+        [
+          "rgb(180, 184, 165)",
+          46
+        ],
+        [
+          "rgb(239, 238, 236)",
+          22
+        ],
+        [
+          "rgb(0, 0, 0)",
+          12
+        ],
+        [
+          "rgb(178, 199, 58)",
+          9
+        ],
+        [
+          "rgb(52, 58, 38)",
+          5
+        ],
+        [
+          "rgb(185, 187, 173)",
+          5
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 15022,
+      "nav": [],
+      "shots": [
+        "872 / 15022",
+        "1744 / 15022",
+        "2616 / 15023",
+        "3488 / 15023",
+        "4360 / 15023",
+        "5232 / 15023",
+        "6104 / 15023",
+        "6976 / 15023",
+        "7848 / 15023",
+        "8720 / 15023",
+        "9592 / 15023",
+        "10464 / 15023"
+      ],
+      "transferBytesKnown": 8343106,
+      "hosts": {
+        "landonorris.com": 3,
+        "cdn.prod.website-files.com": 64,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "lando.itsoffbrand.io": 37,
+        "unpkg.com": 1,
+        "assets.itsoffbrand.io": 7,
+        "": 8
+      },
+      "failed": [
+        "www.google-analytics.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=67b5a02dc5d338960b17a7e9 0",
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.schunk.7321a5097fb66f41.js 0",
+        "https://landonorris.com/avljl2rk9q5pNjdiNWEwMmRjNWQzMzg5NjBiMTdhN2U5/7ZblqsTeeE5q7zjxhGjeEUmRx4o 179989",
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.751e0867.148dc658e77a3916.js 0",
+        "https://lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js 0",
+        "blob:https://landonorris.com/81539871-1280-4e12-80fe-e90884df3af0 63557",
+        "blob:https://landonorris.com/81539871-1280-4e12-80fe-e90884df3af0 63557",
+        "blob:https://landonorris.com/81539871-1280-4e12-80fe-e90884df3af0 63557",
+        "blob:https://landonorris.com/81539871-1280-4e12-80fe-e90884df3af0 63557",
+        "blob:https://landonorris.com/9a7c8d59-9b00-40ec-a264-f324299249fd 60847",
+        "blob:https://landonorris.com/9a7c8d59-9b00-40ec-a264-f324299249fd 60847",
+        "blob:https://landonorris.com/9a7c8d59-9b00-40ec-a264-f324299249fd 60847",
+        "blob:https://landonorris.com/9a7c8d59-9b00-40ec-a264-f324299249fd 60847"
+      ]
+    },
+    "1440": {
+      "eases": [
+        [
+          "cubic-bezier(0.19, 1, 0.22, 1)",
+          1
+        ],
+        [
+          "cubic-bezier(0.65, 0.05, 0, 1)",
+          1
+        ]
+      ],
+      "loadMs": 1208,
+      "title": "McLaren Formula 1 Driver — Lando Norris",
+      "desc": "Official hub for British racing star Lando Norris: breaking news, 2025 race wins, exclusive merch, videos and behind-the-scenes access.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "174",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": true,
+        "barba": false,
+        "swup": false,
+        "canvases": 20,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [
+        "Brier 700 normal",
+        "Mona Sans Variable 200 900 normal"
+      ],
+      "bodyFont": "\"Mona Sans Variable\", Arial, sans-serif",
+      "bodyBg": "rgb(40, 44, 32)",
+      "bodyColor": "rgb(244, 244, 237)",
+      "html": "w-mod-js lenis",
+      "h": [
+        {
+          "tag": "H1",
+          "text": "LANDO NORRIS",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "38px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "2025 MCLAREN FORMULA 1 DRIVER",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON\n",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "ON",
+          "font": "Brier, Arial, sans-serif",
+          "size": "97.5px",
+          "weight": "700",
+          "ls": "-2.91667px"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "700",
+          "ls": "normal"
+        },
+        {
+          "tag": "H2",
+          "text": "TRACK",
+          "font": "\"Mona Sans Variable\", Arial, sans-serif",
+          "size": "93.3333px",
+          "weight": "700",
+          "ls": "-3.33333px"
+        }
+      ],
+      "topColors": [
+        [
+          "rgb(244, 244, 237)",
+          817
+        ],
+        [
+          "rgb(40, 44, 32)",
+          337
+        ],
+        [
+          "rgb(83, 84, 80)",
+          185
+        ],
+        [
+          "rgb(210, 255, 0)",
+          171
+        ],
+        [
+          "rgb(17, 17, 18)",
+          111
+        ],
+        [
+          "rgb(221, 225, 210)",
+          68
+        ],
+        [
+          "rgb(180, 184, 165)",
+          55
+        ],
+        [
+          "rgb(59, 60, 56)",
+          27
+        ],
+        [
+          "rgb(239, 238, 236)",
+          22
+        ],
+        [
+          "rgb(178, 199, 58)",
+          18
+        ],
+        [
+          "rgb(0, 0, 0)",
+          12
+        ],
+        [
+          "rgb(185, 187, 173)",
+          11
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 13577,
+      "nav": [],
+      "shots": [
+        "768 / 13577",
+        "1536 / 13577",
+        "2304 / 13577",
+        "3072 / 13577",
+        "3840 / 13577",
+        "4608 / 13577",
+        "5376 / 13577",
+        "6144 / 13577",
+        "6912 / 13577",
+        "7680 / 13577",
+        "8448 / 13577",
+        "9216 / 13577",
+        "9984 / 13577",
+        "10752 / 13577",
+        "11520 / 13577",
+        "12288 / 13577",
+        "12677 / 13577"
+      ],
+      "transferBytesKnown": 7130836,
+      "hosts": {
+        "landonorris.com": 5,
+        "cdn.prod.website-files.com": 73,
+        "d3e54v103j8qbb.cloudfront.net": 1,
+        "lando.itsoffbrand.io": 35,
+        "unpkg.com": 1,
+        "assets.itsoffbrand.io": 7,
+        "": 4
+      },
+      "failed": [
+        "www.google-analytics.com net::ERR_TUNNEL_CONNECTION_FAILED",
+        "www.googletagmanager.com net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "scripts": [
+        "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=67b5a02dc5d338960b17a7e9 0",
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.schunk.7321a5097fb66f41.js 0",
+        "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/js/lando-offbrand.751e0867.148dc658e77a3916.js 0",
+        "https://landonorris.com/avljl2rk9q5pNjdiNWEwMmRjNWQzMzg5NjBiMTdhN2U5/7ZblqsTeeE5q7zjxhGjeEUmRx4o 179992",
+        "https://lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js 0",
+        "blob:https://landonorris.com/71db4e68-940c-49f3-b140-b82d20fab3ba 60847",
+        "blob:https://landonorris.com/71db4e68-940c-49f3-b140-b82d20fab3ba 60847",
+        "blob:https://landonorris.com/71db4e68-940c-49f3-b140-b82d20fab3ba 60847",
+        "blob:https://landonorris.com/71db4e68-940c-49f3-b140-b82d20fab3ba 60847"
+      ]
+    }
+  }
+}

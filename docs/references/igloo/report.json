@@ -1,0 +1,185 @@
+{
+  "name": "igloo",
+  "url": "https://igloo.inc",
+  "viewports": {
+    "390": {
+      "loadMs": 457,
+      "title": "Igloo Inc.",
+      "desc": "Our mission is to create the largest onchain community, driving the consumer crypto revolution.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "165",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(160, 165, 177)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "en mobile ios safari",
+      "h": [],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          4
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 844,
+      "nav": [],
+      "shots": [
+        "0 / 844",
+        "0 / 844",
+        "0 / 844"
+      ],
+      "transferBytesKnown": 14362607,
+      "hosts": {
+        "igloo.inc": 1,
+        "www.igloo.inc": 98,
+        "": 2
+      },
+      "failed": [],
+      "scripts": [
+        "https://www.igloo.inc/assets/index-2e130bc1.js 0",
+        "https://www.igloo.inc/assets/App3D-d68cb154.js 0",
+        "blob:https://www.igloo.inc/c12fa13d-2967-4b43-8264-f04b9e22088c 61197",
+        "blob:https://www.igloo.inc/f3830940-5ab6-41d7-992f-721111b4d132 71780",
+        "https://www.igloo.inc/assets/exrworker-41cbee65.js 0",
+        "https://www.igloo.inc/assets/msdfworker-ac346fa7.js 0",
+        "https://www.igloo.inc/assets/audioworker-036a09db.js 0"
+      ]
+    },
+    "768": {
+      "loadMs": 557,
+      "title": "Igloo Inc.",
+      "desc": "Our mission is to create the largest onchain community, driving the consumer crypto revolution.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "165",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(160, 165, 177)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "en desktop linux",
+      "h": [],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          4
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 1024,
+      "nav": [],
+      "shots": [
+        "0 / 1024",
+        "0 / 1024",
+        "0 / 1024"
+      ],
+      "transferBytesKnown": 14362607,
+      "hosts": {
+        "igloo.inc": 1,
+        "www.igloo.inc": 99,
+        "": 2
+      },
+      "failed": [],
+      "scripts": [
+        "https://www.igloo.inc/assets/index-2e130bc1.js 0",
+        "https://www.igloo.inc/assets/App3D-d68cb154.js 0",
+        "blob:https://www.igloo.inc/aa4dacc8-733a-43a0-98e5-4c75c0eeac6b 61197",
+        "https://www.igloo.inc/assets/exrworker-41cbee65.js 0",
+        "blob:https://www.igloo.inc/8b9a51d0-4a92-4d24-8713-4f07ce2214bb 71780",
+        "https://www.igloo.inc/assets/bitmapworker-046527f8.js 0",
+        "https://www.igloo.inc/assets/msdfworker-ac346fa7.js 0",
+        "https://www.igloo.inc/assets/audioworker-036a09db.js 0"
+      ]
+    },
+    "1440": {
+      "loadMs": 842,
+      "title": "Igloo Inc.",
+      "desc": "Our mission is to create the largest onchain community, driving the consumer crypto revolution.",
+      "libs": {
+        "gsap": false,
+        "ScrollTrigger": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": true,
+        "threeVer": "165",
+        "next": false,
+        "nuxt": false,
+        "vue": false,
+        "react": false,
+        "webflow": false,
+        "barba": false,
+        "swup": false,
+        "canvases": 0,
+        "svelte": false,
+        "astro": false
+      },
+      "fonts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgb(160, 165, 177)",
+      "bodyColor": "rgb(0, 0, 0)",
+      "html": "en desktop linux",
+      "h": [],
+      "topColors": [
+        [
+          "rgb(0, 0, 0)",
+          4
+        ]
+      ],
+      "cursor": [],
+      "scrollH": 900,
+      "nav": [],
+      "shots": [
+        "0 / 900",
+        "0 / 900",
+        "0 / 900"
+      ],
+      "transferBytesKnown": 14362607,
+      "hosts": {
+        "igloo.inc": 1,
+        "www.igloo.inc": 99,
+        "": 2
+      },
+      "failed": [],
+      "scripts": [
+        "https://www.igloo.inc/assets/index-2e130bc1.js 0",
+        "https://www.igloo.inc/assets/App3D-d68cb154.js 0",
+        "blob:https://www.igloo.inc/42333f98-3b8f-4128-a660-03bf5f55f353 61197",
+        "https://www.igloo.inc/assets/bitmapworker-046527f8.js 0",
+        "https://www.igloo.inc/assets/exrworker-41cbee65.js 0",
+        "blob:https://www.igloo.inc/07cb76a1-ad9f-4375-8a45-7a3795d2bade 71780",
+        "https://www.igloo.inc/assets/msdfworker-ac346fa7.js 0",
+        "https://www.igloo.inc/assets/audioworker-036a09db.js 0"
+      ]
+    }
+  }
+}
