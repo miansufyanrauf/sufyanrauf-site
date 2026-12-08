@@ -17,19 +17,25 @@ export function Build() {
     const cover = document.querySelector<HTMLElement>("[data-cover]");
     const header = document.getElementById("site-nav");
     const wide = window.matchMedia("(min-width: 900px)");
+    if (comic) comic.dataset.armed = "";
     let raf = 0;
     const update = () => {
       raf = 0;
       const H = window.innerHeight;
+      // Phones: pages are taller than the screen, so pieces stay put and only the comic panels animate.
+      const still = reduce || !wide.matches;
       for (const el of builds) {
         const top = el.getBoundingClientRect().top;
         const p = Math.min(1, Math.max(0, 1 - top / (H * 0.9)));
-        el.style.setProperty("--p", reduce ? "1" : (1 - Math.pow(1 - p, 3)).toFixed(3));
+        el.style.setProperty("--p", still ? "1" : (1 - Math.pow(1 - p, 3)).toFixed(3));
       }
       if (comic) {
         const r = comic.getBoundingClientRect();
-        const cp = wide.matches ? (-r.top + H * 0.35) / (r.height - H * 0.6) : (H * 0.8 - r.top) / r.height * 1.4;
-        panels.forEach((pn, i) => (pn.dataset.on = String(reduce || cp > i / 6.5)));
+        const cp = (-r.top + H * 0.35) / (r.height - H * 0.6);
+        panels.forEach((pn, i) => {
+          const on = reduce || (wide.matches ? cp > i / 6.5 : pn.getBoundingClientRect().top < H * 0.88);
+          if (on || wide.matches) pn.dataset.on = String(on); // on phones a panel stays once shown
+        });
       }
       if (header) header.dataset.hidden = String(!!cover && window.scrollY < H * 0.6);
     };

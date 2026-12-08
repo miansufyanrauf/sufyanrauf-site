@@ -141,7 +141,7 @@ html.lenis body {
   letter-spacing: -0.035em;
   white-space: nowrap;
   text-transform: uppercase;
-  font-size: 15.4vw; /* corrected by Masthead to fill the width exactly */
+  font-size: calc((100vw - 2 * var(--pad)) / 7.15); /* close to the fit; Masthead refines it */
 }
 .mast-reg::before {
   content: attr(data-text);
@@ -242,6 +242,10 @@ html.lenis body {
 
 /* Comic panels */
 .pan {
+  transform: rotate(var(--rot, 0deg));
+}
+/* Panels only hide once the scroll script is running, so they never vanish without it */
+[data-armed] .pan {
   opacity: 0;
   transform: scale(0.9) rotate(var(--rot, 0deg));
   transition:
