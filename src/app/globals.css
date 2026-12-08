@@ -380,3 +380,5 @@ details[open] .faq-plus {
 .sheet-frame:hover .sheet-img { filter: none; transform: scale(1.04); }
 @media (hover: none) { .sheet-img { filter: grayscale(0.35); } }
 
+
+#cal-inline[data-live] .cal-fallback { display: none; }

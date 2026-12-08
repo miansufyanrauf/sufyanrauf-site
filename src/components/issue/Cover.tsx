@@ -30,7 +30,7 @@ export function Cover() {
           <p className="mt-5 max-w-[42ch] text-[clamp(16px,1.25vw,19px)] leading-relaxed">{site.subhead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Magnetic>
-              <a href={bookingHref} className="btn">{offer.cta} <span aria-hidden="true">→</span></a>
+              <a href={bookingHref} data-book="" className="btn">{offer.cta} <span aria-hidden="true">→</span></a>
             </Magnetic>
             <Link href="#index" className="ul text-[16px] font-semibold">See the work</Link>
           </div>
@@ -50,7 +50,7 @@ export function Cover() {
             className="aspect-[4/3.4] w-full md:aspect-auto md:h-full md:min-h-[52vh]"
           />
           <a
-            href={bookingHref}
+            href={bookingHref} data-book=""
             className="slap absolute right-[5%] top-[6%] z-10 grid aspect-square w-[clamp(100px,10vw,150px)] place-items-center rounded-full bg-red text-center text-[clamp(15px,1.5vw,21px)] font-extrabold uppercase leading-none text-paper [font-stretch:80%] [rotate:12deg] hover:bg-ink"
             style={{ animationDelay: "1.1s" }}
           >

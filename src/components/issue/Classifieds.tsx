@@ -30,7 +30,7 @@ export function Classifieds() {
                 <li key={it}><span className="text-red" aria-hidden="true">■ </span>{it}</li>
               ))}
             </ul>
-            <a href={bookingHref} className="mt-3 block border-t border-dashed border-current pt-2 text-[13px] font-bold hover:text-red">Ask for Sufyan →</a>
+            <a href={bookingHref} data-book="" className="mt-3 block border-t border-dashed border-current pt-2 text-[13px] font-bold hover:text-red">Ask for Sufyan →</a>
           </article>
         ))}
       </div>

@@ -18,7 +18,7 @@ export function SmoothScroll() {
       gsap.ticker.lagSmoothing(0);
       const onClick = (e: MouseEvent) => {
         const a = (e.target as HTMLElement).closest('a[href^="#"], a[href^="/#"]') as HTMLAnchorElement | null;
-        if (!a || location.pathname !== "/" && a.getAttribute("href")!.startsWith("/#")) return;
+        if (!a || e.defaultPrevented || a.hasAttribute("data-book") || location.pathname !== "/" && a.getAttribute("href")!.startsWith("/#")) return;
         const id = a.getAttribute("href")!.split("#")[1];
         const el = id ? document.getElementById(id) : null;
         if (!el) return;

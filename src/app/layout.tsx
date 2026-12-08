@@ -1,4 +1,5 @@
 import { Analytics } from "@/components/Analytics";
+import { CalBooking } from "@/components/CalBooking";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Build />
         <Cursor />
         <Analytics />
+        <CalBooking />
       </body>
     </html>
   );

@@ -14,9 +14,8 @@ export const site = {
   subhead:
     "Google and Meta ads, websites, GoHighLevel CRM and instant follow-up, built as one system. You work with me directly.",
   email: "sufyan@getsufyanrauf.com",
-  // TODO(Sufyan): paste the Calendly link, for example "https://calendly.com/your-name/30min".
-  // While empty, every "Book a free call" button opens an email instead.
-  calendlyUrl: "",
+  // Cal.com booking page. Every "book" button opens it as a popup; the contact section embeds it inline.
+  cal: { link: "sufyanrauf/chat", url: "https://cal.com/sufyanrauf/chat", namespace: "chat" },
   city: "Islamabad",
   country: "Pakistan",
   timeZone: "Asia/Karachi",
@@ -24,8 +23,8 @@ export const site = {
   socials: [] as { label: string; href: string }[],
 };
 
-// Every "book" button goes to the booking section at the bottom of the home page
-// (calendar when calendlyUrl is set, plus the enquiry form).
+// Every "book" button carries data-book: with JavaScript it opens the Cal.com popup,
+// without it the link falls back to the booking section at the bottom of the home page.
 export const bookingHref = "/#book";
 
 export const offer = {

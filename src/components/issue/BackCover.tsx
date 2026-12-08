@@ -3,9 +3,6 @@ import { Folio } from "./Bits";
 import { LeadForm } from "./LeadForm";
 
 export function BackCover() {
-  const embed = site.calendlyUrl
-    ? `${site.calendlyUrl}${site.calendlyUrl.includes("?") ? "&" : "?"}hide_gdpr_banner=1&background_color=efe9dd&text_color=121110&primary_color=7d1426`
-    : null;
   return (
     <section id="book" className="page bg-ink text-paper" aria-labelledby="back-title">
       <Folio left="Back cover" dark />
@@ -25,8 +22,14 @@ export function BackCover() {
           </p>
         </div>
         <div>
-          <p className="mono mb-4 text-[#9d968a]">{embed ? "Pick a time, or send the form" : "Tell me about your business"}</p>
-          {embed && <iframe src={embed} title="Book a lead-leak check with Sufyan Rauf" loading="lazy" className="mb-10 h-[700px] w-full bg-paper" />}
+          <p className="mono mb-4 text-[#9d968a]">Pick a time that suits you</p>
+          <div id="cal-inline" className="relative mb-12 min-h-[640px] overflow-hidden bg-paper text-ink">
+            <p className="cal-fallback absolute inset-0 grid place-content-center gap-4 p-6 text-center">
+              <span className="text-[17px]">The calendar is loading.</span>
+              <a href={site.cal.url} target="_blank" rel="noopener" className="ul font-semibold">Not showing? Open it on Cal.com</a>
+            </p>
+          </div>
+          <p className="mono mb-4 text-[#9d968a]">Or send me your details</p>
           <LeadForm />
         </div>
       </div>

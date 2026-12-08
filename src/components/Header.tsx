@@ -17,7 +17,7 @@ export function Header() {
         <Link href="/#index" className="rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28]">Work</Link>
         <Link href="/#classifieds" className="hidden rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28] sm:block">Services</Link>
         <Link href="/#editor" className="hidden rounded-full px-3.5 py-2.5 hover:bg-[#2c2a28] sm:block">About</Link>
-        <a href={bookingHref} className="whitespace-nowrap rounded-full bg-red px-4 py-2.5 hover:bg-[#93203a]">Free check</a>
+        <a href={bookingHref} data-book="" className="whitespace-nowrap rounded-full bg-red px-4 py-2.5 hover:bg-[#93203a]">Free check</a>
       </nav>
     </header>
   );
