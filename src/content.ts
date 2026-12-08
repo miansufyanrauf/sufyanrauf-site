@@ -70,6 +70,8 @@ export type Project = {
   problem?: string;
   work: string[];
   result: { big: string; small: string } | null;
+  // Every real number for the case page's results band (all from the client).
+  stats?: { n: string; t: string }[];
   before?: Flow;
   after: Flow;
   tags: string[];
@@ -79,6 +81,54 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "excelerate-you",
+    name: "Excelerate You",
+    graydots: true,
+    accent: "#9B8CFF",
+    dek: "Funnels, Facebook ads, webinar and CRM",
+    summary:
+      "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
+    work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
+    result: { big: "$110K+", small: "in revenue and 200+ clients for the business in 120 days" },
+    stats: [{ n: "$110K+", t: "in revenue" }, { n: "200+", t: "clients" }, { n: "120", t: "days" }],
+    after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
+    tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
+    shot: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop: The obvious secret to starting and growing a successful business" },
+    logo: "/images/clients/accelerate-you.webp",
+  },
+  {
+    slug: "cabinets-liquidators",
+    name: "Cabinets Liquidators",
+    graydots: true,
+    accent: "#F2C14E",
+    dek: "Website, paid marketing, CRO and CRM",
+    summary:
+      "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
+    work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
+    result: { big: "$80K+", small: "in revenue for the business in 90 days" },
+    stats: [{ n: "$80K+", t: "in revenue" }, { n: "90", t: "days" }],
+    after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
+    tags: ["Paid ads", "Web design", "CRO", "CRM"],
+    shot: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, frame: true, alt: "Cabinets Liquidators homepage: Transform your kitchen with premium cabinets built to last, with a Book us today button" },
+    logo: "/images/clients/cabinets-liquidators.webp",
+  },
+  {
+    slug: "done-by-one",
+    name: "Done By One",
+    graydots: true,
+    accent: "#5FD38D",
+    dek: "Strategy, branding, funnels and automation",
+    summary:
+      "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
+    work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
+    result: { big: "$70K+", small: "in revenue in 2 months, with 150+ clients and 60%+ repeat clients" },
+    stats: [{ n: "$70K+", t: "in revenue" }, { n: "150+", t: "clients" }, { n: "60%+", t: "repeat clients" }, { n: "2", t: "months" }],
+    after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
+    tags: ["Branding", "Funnels", "CRM", "Automation"],
+    shot: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, frame: true, alt: "Done By One demo booking page: Book your live demo today, with a calendar to pick a day" },
+    logo: "/images/clients/done-by-one.webp",
+  },
   {
     slug: "monash-demolition",
     name: "Monash Demolition",
@@ -98,6 +148,7 @@ export const projects: Project[] = [
       "Set up a Monday lead report",
     ],
     result: { big: "~34", small: "quote requests and calls a month" },
+    stats: [{ n: "~34", t: "quote requests and calls a month" }],
     before: [{ label: "Website form" }, { label: "Broken reCAPTCHA", bad: true }, { label: "Enquiries lost", bad: true }],
     after: [
       { label: "Google + Meta ads" },
@@ -123,6 +174,7 @@ export const projects: Project[] = [
       "Set up automated follow-up for every new lead",
     ],
     result: { big: "~60", small: "leads a month" },
+    stats: [{ n: "~60", t: "leads a month" }],
     after: [{ label: "Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
     tags: ["Ads", "GoHighLevel", "Automation"],
   },
@@ -180,51 +232,6 @@ export const projects: Project[] = [
     after: [{ label: "Case studies" }, { label: "GoHighLevel page" }],
     tags: ["GoHighLevel", "Web design"],
   },
-  {
-    slug: "cabinets-liquidators",
-    name: "Cabinets Liquidators",
-    graydots: true,
-    accent: "#F2C14E",
-    dek: "Website, paid marketing, CRO and CRM",
-    summary:
-      "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
-    work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
-    result: { big: "$80K+", small: "in revenue for the business in 90 days" },
-    after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
-    tags: ["Paid ads", "Web design", "CRO", "CRM"],
-    shot: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, frame: true, alt: "Cabinets Liquidators homepage: Transform your kitchen with premium cabinets built to last, with a Book us today button" },
-    logo: "/images/clients/cabinets-liquidators.webp",
-  },
-  {
-    slug: "excelerate-you",
-    name: "Excelerate You",
-    graydots: true,
-    accent: "#9B8CFF",
-    dek: "Funnels, Facebook ads, webinar and CRM",
-    summary:
-      "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
-    work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
-    result: { big: "$110K+", small: "in revenue and 200+ clients for the business in 120 days" },
-    after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
-    tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
-    shot: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop: The obvious secret to starting and growing a successful business" },
-    logo: "/images/clients/accelerate-you.webp",
-  },
-  {
-    slug: "done-by-one",
-    name: "Done By One",
-    graydots: true,
-    accent: "#5FD38D",
-    dek: "Strategy, branding, funnels and automation",
-    summary:
-      "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
-    work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
-    result: { big: "$70K+", small: "in revenue in 2 months, with 150+ clients and 60%+ repeat clients" },
-    after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
-    tags: ["Branding", "Funnels", "CRM", "Automation"],
-    shot: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, frame: true, alt: "Done By One demo booking page: Book your live demo today, with a calendar to pick a day" },
-    logo: "/images/clients/done-by-one.webp",
-  },
 ];
 
 export const services = [
@@ -263,7 +270,7 @@ export const process = [
 export const faq = [
   {
     q: "Who do you work with?",
-    a: "Businesses that grow through enquiries, calls and online sales. Past clients range from demolition and legal document services to e-commerce, in Australia, the US, the UK, Canada and Pakistan.",
+    a: "Businesses that grow through enquiries, calls, bookings and online sales: coaching and course businesses, SaaS, e-commerce, solar, real estate, finance, legal document services and trades. Clients in Australia, the US, the UK, Canada and Pakistan.",
   },
   {
     q: "I'm in Australia or the US. Is the time difference a problem?",
@@ -286,18 +293,18 @@ export const faq = [
 // Brands worked with, as named on their own logos (Graydots "Brands We Power" plus my own clients).
 // Typeset as names rather than logos, so the strip matches the print style.
 export const brands = [
+  "Excelerate You",
+  "Cabinets Liquidators",
+  "Done By One",
+  "Raf Power",
+  "Celebrity Experts",
   "Monash Demolition",
   "Smog King",
-  "Cabinets Liquidators",
-  "Excelerate You",
-  "Done By One",
   "Next LVL Peptides",
   "Pro Elite Service",
   "Rouge Ink",
   "Ora Studios",
   "New Earth Solar",
-  "Celebrity Experts",
-  "Raf Power",
   "Kingdom Credit",
   "Recession Proof Blueprint",
   "Wiz Analytix",
@@ -329,7 +336,7 @@ export const builds: Build[] = [
 ];
 
 // While there are no videos yet, show empty frames so the space is visible. Set to false to hide the section instead.
-export const showVideoPlaceholders = false;
+export const showVideoPlaceholders = true;
 
 // Client video testimonials. Each one replaces an empty frame.
 // Each entry: a short vertical MP4 in /public/videos (or any https URL) plus a poster image.

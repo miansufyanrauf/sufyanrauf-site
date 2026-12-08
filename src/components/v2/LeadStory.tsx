@@ -6,7 +6,7 @@ import { Words } from "./Words";
 
 const steps = [
   { t: "0:00", title: "Someone searches and clicks your ad.", body: "Google and Meta ads aimed at people who want the job done now, not window shoppers." },
-  { t: "0:18", title: "They fill in your form, and it actually arrives.", body: "Monash Demolition's form had silently stopped sending enquiries. Checking that is always step one." },
+  { t: "0:18", title: "They fill in your form, and it actually arrives.", body: "A form that looks fine but never delivers is more common than you'd think. Checking that is always step one." },
   { t: "0:19", title: "The lead lands in your CRM.", body: "Every enquiry in one pipeline, tagged with where it came from. Nothing sits in an inbox." },
   { t: "0:24", title: "They get a text within seconds.", body: "An instant SMS and email while they're still holding their phone, before they ring the next business." },
   { t: "2:10", title: "The call books itself.", body: "They pick a time that suits them. You get the booking in your calendar." },
@@ -43,8 +43,8 @@ export function LeadStory() {
               <div data-at className={`absolute inset-4 md:inset-6 ${on(0, 0)}`}>
                 <div className="rounded-xl bg-white p-4 text-[#202124] md:p-5">
                   <p className="text-[12px]"><b>Sponsored</b> · yourbusiness.com.au</p>
-                  <p className="mt-1 text-[17px] leading-snug text-[#1a0dab] md:text-[20px]">Demolition Quotes, Melbourne | Free Quote in 24 Hours</p>
-                  <p className="mt-1 text-[13px] text-[#4d5156] md:text-[14px]">Licensed and insured. Garages, houses and strip-outs. Get your quote today.</p>
+                  <p className="mt-1 text-[17px] leading-snug text-[#1a0dab] md:text-[20px]">Kitchen Renovations | Free Design Quote in 24 Hours</p>
+                  <p className="mt-1 text-[13px] text-[#4d5156] md:text-[14px]">Custom cabinets, benchtops and full fit-outs. Book your free measure today.</p>
                 </div>
                 <div className="ml-auto mt-3 w-fit rounded-full bg-cobalt px-3 py-1.5 text-[12px] font-semibold text-white">Clicked</div>
               </div>
@@ -55,7 +55,7 @@ export function LeadStory() {
                   <div className="mt-3 grid grid-cols-2 gap-2 text-[13px]">
                     <span className="rounded-md border border-[#ddd] px-2.5 py-2">Jane M.</span>
                     <span className="rounded-md border border-[#ddd] px-2.5 py-2">04•• ••• 218</span>
-                    <span className="col-span-2 rounded-md border border-[#ddd] px-2.5 py-2">Garage removal, back of the block</span>
+                    <span className="col-span-2 rounded-md border border-[#ddd] px-2.5 py-2">Full kitchen, island and pantry</span>
                   </div>
                   <p className="mt-3 flex items-center justify-between text-[13px]"><span className="text-[#1e8e4f]">✓ Delivered</span><span className="rounded-md bg-[#111] px-3 py-1.5 font-semibold text-white">Send</span></p>
                 </div>
@@ -76,7 +76,7 @@ export function LeadStory() {
                 >
                   <div className="lead-card rounded-md p-2 text-[11px] leading-tight text-night shadow-lg md:text-[13px]">
                     <b className="block">Jane M.</b>
-                    <span className="opacity-70">Garage removal</span>
+                    <span className="opacity-70">Kitchen renovation</span>
                     <span className="mt-1 block text-[10px] opacity-60 md:text-[11px]">Google Ads</span>
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export function LeadStory() {
             {/* Bottom strip: SMS, calendar, won */}
             <div className="relative h-[clamp(92px,13svh,130px)] border-t border-line md:h-[150px]">
               <div data-at className={`absolute inset-3 flex flex-col justify-center gap-2 md:inset-5 ${on(3, 3)}`}>
-                <p className="max-w-[85%] rounded-2xl rounded-bl-sm bg-[#2a2f3a] px-3 py-2 text-[13px] leading-snug md:text-[14px]">Hi Jane, thanks for your quote request for the garage removal. When suits you for a quick call?</p>
+                <p className="max-w-[85%] rounded-2xl rounded-bl-sm bg-[#2a2f3a] px-3 py-2 text-[13px] leading-snug md:text-[14px]">Hi Jane, thanks for your quote request for the kitchen renovation. When suits you for a quick call?</p>
                 <p className="ml-auto max-w-[70%] rounded-2xl rounded-br-sm bg-cobalt px-3 py-2 text-[13px] text-white md:text-[14px]">Tomorrow after 3 works</p>
               </div>
               <div data-at className={`absolute inset-3 flex items-center gap-4 md:inset-5 ${on(4, 4)}`}>

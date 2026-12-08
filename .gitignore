@@ -5,3 +5,4 @@ node_modules/
 # raw reference frames (contact sheets and reports are kept)
 docs/references/*/[0-9]*/
 docs/references/v2/*/[0-9]*/
+.vercel
