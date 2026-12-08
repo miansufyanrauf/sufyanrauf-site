@@ -271,6 +271,7 @@ export const brands = [
   "Lokmacho Creamery",
   "Yogi Lab",
   "MyDhan",
+  "Post Housing",
   "Innovative Business Intelligence",
 ];
 
