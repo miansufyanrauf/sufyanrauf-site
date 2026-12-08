@@ -1,6 +1,6 @@
 import Link from "next/link";
 import cover from "../../../public/images/cover-bw.jpg";
-import { bookingHref, projects, proof, site } from "@/content";
+import { bookingHref, offer, projects, proof, site } from "@/content";
 import { Masthead } from "./Masthead";
 import { Halftone } from "./Halftone";
 import { Barcode } from "./Bits";
@@ -11,7 +11,7 @@ export function Cover() {
   return (
     <section data-cover className="page page-stick grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr_auto]" aria-labelledby="cover-title">
       <div className="mono flex flex-wrap justify-between gap-x-6 gap-y-1">
-        <span>Issue No. 01 · 2027</span>
+        <span>Issue No. 01</span>
         <span className="max-sm:hidden">The lead generation issue</span>
         <span>{site.city} · AU · US · UK · CA</span>
       </div>
@@ -25,12 +25,12 @@ export function Cover() {
         {/* Offer: first thing a cold visitor reads */}
         <div className="rise md:col-start-1" style={{ animationDelay: ".35s" }}>
           <p className="head text-[clamp(44px,5.6vw,98px)]">
-            More <i className="text-red">customers</i> from your ads.
+            Your ads are working. Your <i className="text-red">follow&#8209;up</i> isn&apos;t.
           </p>
           <p className="mt-5 max-w-[42ch] text-[clamp(16px,1.25vw,19px)] leading-relaxed">{site.subhead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Magnetic>
-              <a href={bookingHref} className="btn">Book a free discovery call <span aria-hidden="true">→</span></a>
+              <a href={bookingHref} className="btn">{offer.cta} <span aria-hidden="true">→</span></a>
             </Magnetic>
             <Link href="#index" className="ul text-[16px] font-semibold">See the work</Link>
           </div>
@@ -43,7 +43,7 @@ export function Cover() {
             alt="Sufyan Rauf at his desk, with a CRM pipeline and a funnel dashboard on his monitors"
             sizes="(min-width: 768px) 55vw, 100vw"
             priority
-            density={170}
+            density={230}
             fx={0.35}
             fy={0.1}
             coarsenOnScroll
@@ -54,7 +54,7 @@ export function Cover() {
             className="slap absolute right-[5%] top-[6%] z-10 grid aspect-square w-[clamp(100px,10vw,150px)] place-items-center rounded-full bg-red text-center text-[clamp(15px,1.5vw,21px)] font-extrabold uppercase leading-none text-paper [font-stretch:80%] [rotate:12deg] hover:bg-ink"
             style={{ animationDelay: "1.1s" }}
           >
-            Free<br />discovery<br />call
+            Free<br />lead-leak<br />check
           </a>
         </div>
 
@@ -62,11 +62,11 @@ export function Cover() {
         <div className="grid content-end gap-5 sm:grid-cols-2 md:col-start-1 md:row-start-2">
           <Link href="#feature" className="group block">
             <b className="serif block text-[clamp(30px,2.8vw,46px)] font-extrabold italic leading-none tracking-[-0.03em] text-red">{monash.result?.big} a month</b>
-            <span className="mt-1.5 block text-[15px] leading-snug">Quote requests and calls for {monash.name}, after a hidden leak was fixed. <span className="font-bold text-red group-hover:underline">p.04</span></span>
+            <span className="mt-1.5 block text-[15px] leading-snug">Quote requests and calls for {monash.name}, after a hidden leak was fixed. <span className="font-bold text-red group-hover:underline">Read it ↓</span></span>
           </Link>
           <Link href="#index" className="group block">
             <b className="serif block text-[clamp(30px,2.8vw,46px)] font-extrabold italic leading-none tracking-[-0.03em]">17+ US companies</b>
-            <span className="mt-1.5 block text-[15px] leading-snug">Clients in {proof.countries.length} countries. The work, indexed. <span className="font-bold text-red group-hover:underline">p.12</span></span>
+            <span className="mt-1.5 block text-[15px] leading-snug">Clients in {proof.countries.length} countries. <span className="font-bold text-red group-hover:underline">See the work ↓</span></span>
           </Link>
         </div>
       </div>

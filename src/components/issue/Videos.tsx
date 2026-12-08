@@ -60,9 +60,9 @@ export function Videos() {
   if (videoTestimonials.length === 0 && empty === 0) return null;
   return (
     <section id="letters" data-build className="page" aria-labelledby="letters-title">
-      <Folio left="Letters" page="17" />
+      <Folio left="Letters" />
       <h2 id="letters-title" className="pc head head-xl" style={{ "--x": "-140px" } as React.CSSProperties}>
-        Letters <span className="serif font-semibold italic normal-case text-red">from clients.</span>
+        In their words.
       </h2>
       <ul className="mt-[clamp(24px,4vw,56px)] -mx-[var(--pad)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--pad)] pb-3 [scroll-padding-inline:var(--pad)] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3" aria-label="Client videos">
         {videoTestimonials.map((v, i) => (

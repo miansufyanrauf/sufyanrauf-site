@@ -11,7 +11,7 @@ const styles = [
 export function Classifieds() {
   return (
     <section id="classifieds" data-build className="page bg-paper-2" aria-labelledby="classifieds-title">
-      <Folio left="Classifieds · Services" page="16" />
+      <Folio left="Classifieds · Services" />
       <h2 id="classifieds-title" className="pc head head-xl border-y-[3px] border-double border-ink py-2.5 text-center" style={{ "--y": "-60px" } as React.CSSProperties}>
         Classifieds
       </h2>

@@ -5,7 +5,7 @@ import { Folio } from "./Bits";
 export function WorkIndex() {
   return (
     <section id="index" data-build className="page" aria-labelledby="index-title">
-      <Folio left="The work, indexed" page="12" />
+      <Folio left="The work, indexed" />
       <h2 id="index-title" className="pc head head-xl" style={{ "--x": "-140px" } as React.CSSProperties}>The work.</h2>
       <ul className="mt-[clamp(24px,4vw,56px)] border-t-[1.5px] border-ink">
         {projects.map((p, i) => (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { bookingHref, projects, site } from "@/content";
+import { bookingHref, offer, projects, site } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 import { Magnetic } from "@/components/motion/Magnetic";
 
@@ -128,7 +128,7 @@ export default async function CaseStudy({ params }: Params) {
         <div className="flex flex-wrap items-center justify-between gap-8 border-b border-[#3a3633] pb-[clamp(40px,6vw,80px)] pt-6">
           <p className="head text-[clamp(40px,6vw,96px)]">Want this for your business?</p>
           <Magnetic>
-            <a href={bookingHref} className="btn btn-on-dark">Book a free discovery call <span aria-hidden="true">→</span></a>
+            <a href={bookingHref} className="btn btn-on-dark">{offer.cta} <span aria-hidden="true">→</span></a>
           </Magnetic>
         </div>
         <Link href={`/work/${next.slug}`} className="group mt-8 block pb-6" data-cursor="view">

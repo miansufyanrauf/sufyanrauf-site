@@ -19,7 +19,7 @@ export function Worksheet() {
   const money = lost * v.value;
   return (
     <section id="worksheet" data-build className="page bg-card" aria-labelledby={`${id}-t`}>
-      <Folio left="The worksheet" page="14" />
+      <Folio left="The worksheet" />
       <div className="grid gap-[var(--pad)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="pc" style={{ "--x": "-120px" } as React.CSSProperties}>
           <h2 id={`${id}-t`} className="head head-l">What slow replies cost you.</h2>

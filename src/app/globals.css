@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* "The Issue": a 90s print magazine, built with 2027 tools. */
+/* "The Issue": a 90s print magazine, built with modern tools. */
 @theme {
   --color-paper: #efe9dd;
   --color-paper-2: #e7dfcf;
@@ -79,8 +79,8 @@ html.lenis body {
 /* Type */
 .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .serif {
@@ -374,21 +374,9 @@ details[open] .faq-plus {
   }
 }
 
-/* Brand ticker */
-.ticker { display: flex; width: max-content; animation: ticker 60s linear infinite; }
-.ticker:hover { animation-play-state: paused; }
-.ticker-row { display: flex; flex-shrink: 0; white-space: nowrap; }
-.ticker-row li { display: flex; align-items: center; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
 /* Contact sheet frames: printed grayscale, colour on hover */
 .sheet-frame { background: var(--color-card); border: 1.5px solid var(--color-ink); padding: 8px 8px 6px; box-shadow: 4px 5px 0 rgb(18 17 16 / 0.12); }
 .sheet-img { filter: grayscale(1) contrast(1.08); transition: filter 0.6s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sheet-frame:hover .sheet-img { filter: none; transform: scale(1.04); }
 @media (hover: none) { .sheet-img { filter: grayscale(0.35); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .ticker { animation: none; flex-wrap: wrap; width: auto; }
-  .ticker-row[aria-hidden] { display: none; }
-  .ticker-row { flex-wrap: wrap; white-space: normal; padding-inline: var(--pad); row-gap: 8px; }
-}

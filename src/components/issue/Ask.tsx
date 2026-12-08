@@ -11,7 +11,7 @@ export function Ask() {
   return (
     <section id="ask" data-build className="page" aria-labelledby="ask-title">
       <JsonLd data={[ld]} />
-      <Folio left="Ask Sufyan" page="20" />
+      <Folio left="Ask Sufyan" />
       <h2 id="ask-title" className="pc head head-l" style={{ "--x": "-120px" } as React.CSSProperties}>Ask Sufyan.</h2>
       <div className="pc mt-7 gap-[var(--pad)] [column-rule:1px_solid_var(--color-rule)] md:columns-2" style={{ "--y": "160px" } as React.CSSProperties}>
         {faq.map((f) => (

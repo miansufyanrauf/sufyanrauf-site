@@ -6,10 +6,10 @@ import { Folio } from "./Bits";
 export function Gallery() {
   return (
     <section id="sheet" data-build className="page" aria-labelledby="sheet-title">
-      <Folio left="Contact sheet" page="13" />
+      <Folio left="Contact sheet" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="sheet-title" className="pc head head-xl" style={{ "--x": "140px" } as React.CSSProperties}>
-          Pages I&apos;ve <span className="serif font-semibold italic normal-case text-red">built.</span>
+          Pages I&apos;ve built.
         </h2>
         <p className="pc max-w-[38ch] text-[17px] text-soft" style={{ "--y": "60px" } as React.CSSProperties}>
           Funnels, landing pages and sites for coaches, clinics, e-commerce, SaaS and local services. Built with Graydots, the team I co-founded.

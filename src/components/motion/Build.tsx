@@ -19,6 +19,7 @@ export function Build() {
     const wide = window.matchMedia("(min-width: 900px)");
     if (comic) comic.dataset.armed = "";
     let raf = 0;
+    let lastY = window.scrollY;
     const update = () => {
       raf = 0;
       const H = window.innerHeight;
@@ -37,7 +38,14 @@ export function Build() {
           if (on || wide.matches) pn.dataset.on = String(on); // on phones a panel stays once shown
         });
       }
-      if (header) header.dataset.hidden = String(!!cover && window.scrollY < H * 0.6);
+      if (header) {
+        const y = window.scrollY;
+        const down = y > lastY + 4, up = y < lastY - 4;
+        if (cover && y < H * 0.6) header.dataset.hidden = "true";
+        else if (down && y > H) header.dataset.hidden = "true";
+        else if (up || y <= H) header.dataset.hidden = "false";
+        if (down || up) lastY = y;
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

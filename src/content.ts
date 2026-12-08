@@ -10,9 +10,9 @@ export const site = {
   description:
     "Sufyan Rauf builds the system that turns ad clicks into customers: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. Clients in Australia, the US, the UK and Canada.",
   pitch: "I build the system that turns your ad clicks into customers.",
-  headline: "More customers from your ads.",
+  headline: "Your ads are working. Your follow-up isn't.",
   subhead:
-    "Google and Meta ads, websites, GoHighLevel CRM and automated follow-up, built as one system. By me, not an agency.",
+    "Google and Meta ads, websites, GoHighLevel CRM and instant follow-up, built as one system. You work with me directly.",
   email: "sufyan@getsufyanrauf.com",
   // TODO(Sufyan): paste the Calendly link, for example "https://calendly.com/your-name/30min".
   // While empty, every "Book a free call" button opens an email instead.
@@ -24,7 +24,15 @@ export const site = {
   socials: [] as { label: string; href: string }[],
 };
 
-export const bookingHref = site.calendlyUrl || `mailto:${site.email}?subject=Free%20discovery%20call`;
+// Every "book" button goes to the booking section at the bottom of the home page
+// (calendar when calendlyUrl is set, plus the enquiry form).
+export const bookingHref = "/#book";
+
+export const offer = {
+  cta: "Get a free lead-leak check",
+  short: "Free lead-leak check",
+  body: "Send me your website and I'll show you, on a short call, where your enquiries are getting lost and what to fix first. You keep the plan, even if we never work together.",
+};
 
 export const proof = {
   // Rendered as one sentence; numbers are highlighted.
@@ -219,7 +227,7 @@ export const services = [
 // A real sequence, so it is numbered on the page.
 // TODO(Sufyan): review the wording of these steps.
 export const process = [
-  { name: "Free discovery call", body: "We look at where your customers come from today and where they slip away." },
+  { name: "Free lead-leak check", body: "We look at where your customers come from today and where they slip away." },
   { name: "Audit and plan", body: "I check your ads, website, forms, CRM and follow-up, then show you what to fix first." },
   { name: "Build and launch", body: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end." },
   { name: "Report and improve", body: "A weekly lead report, and changes based on what actually turned into jobs." },
@@ -244,7 +252,7 @@ export const faq = [
     a: "Yes. I set up and run Google Ads and Meta Ads, and connect them to the website, the form and the CRM so every lead is tracked.",
   },
   {
-    q: "What happens on the free discovery call?",
+    q: "What happens on the free lead-leak check?",
     a: "We look at your ads, your website and your follow-up together, and where leads drop off. You leave with a clear plan to grow, whether or not we work together.",
   },
 ];

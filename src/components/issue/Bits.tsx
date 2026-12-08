@@ -1,10 +1,10 @@
 // Small print details shared by the pages.
 
-export function Folio({ left, page, dark }: { left: string; page: string; dark?: boolean }) {
+export function Folio({ left, right, dark }: { left: string; right?: React.ReactNode; dark?: boolean }) {
   return (
     <div className={`folio mono ${dark ? "text-paper" : ""}`}>
       <span>{left}</span>
-      <span>p.{page}</span>
+      {right && <span>{right}</span>}
     </div>
   );
 }

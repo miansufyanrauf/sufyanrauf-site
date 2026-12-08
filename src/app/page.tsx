@@ -2,7 +2,6 @@ import { site, projects } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 import { HalftoneDefs } from "@/components/issue/Bits";
 import { Cover } from "@/components/issue/Cover";
-import { Contents } from "@/components/issue/Contents";
 import { Feature } from "@/components/issue/Feature";
 import { Comic } from "@/components/issue/Comic";
 import { Brands } from "@/components/issue/Brands";
@@ -29,14 +28,13 @@ export default function Home() {
       <HalftoneDefs />
       <Cover />
       <Brands />
-      <Contents />
       <Feature />
+      <Worksheet />
       <Comic />
       <WorkIndex />
       <Gallery />
-      <Worksheet />
-      <Classifieds />
       <Videos />
+      <Classifieds />
       <Editor />
       <Ask />
       <BackCover />

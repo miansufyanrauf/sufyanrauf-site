@@ -28,7 +28,7 @@ export function Footer() {
           )}
         </div>
         <div className="lg:text-right">
-          <p>© 2027 {site.fullName}</p>
+          <p>© {new Date().getFullYear()} {site.fullName}</p>
           <a href="#main" className="ul mt-2 inline-block text-paper">Back to the cover</a>
         </div>
       </div>

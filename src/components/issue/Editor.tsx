@@ -6,7 +6,7 @@ import { Halftone } from "./Halftone";
 export function Editor() {
   return (
     <section id="editor" data-build className="page" aria-labelledby="editor-title">
-      <Folio left="From the editor" page="18" />
+      <Folio left="From the editor" />
       <div className="grid items-start gap-[var(--pad)] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
         <div className="pc" style={{ "--x": "-160px", "--r": "-6deg" } as React.CSSProperties}>
           <Halftone image={portrait} alt="Portrait of Sufyan Rauf" sizes="(min-width: 768px) 40vw, 100vw" density={110} fy={0.2} className="aspect-square w-full border-[1.5px] border-ink" />

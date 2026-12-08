@@ -8,7 +8,7 @@ export function Feature() {
   const p = projects[0];
   return (
     <section id="feature" data-build className="page" aria-labelledby="feature-title">
-      <Folio left="Feature · Case study" page="04" />
+      <Folio left="Feature · Case study" />
       <span className="pc mono inline-block bg-ink px-2.5 py-1.5 text-paper" style={css({ "--x": "-80px" })}>
         {p.name} · {p.where}
       </span>

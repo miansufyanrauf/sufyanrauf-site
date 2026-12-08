@@ -90,9 +90,9 @@ const panels: { cap: string; rot: string; art: React.ReactNode }[] = [
 
 export function Comic() {
   return (
-    <section id="comic" data-comic className="page !p-0 min-[900px]:h-[260svh]" aria-labelledby="comic-title">
+    <section id="comic" data-comic className="page !p-0 min-[900px]:h-[190svh]" aria-labelledby="comic-title">
       <div className="flex flex-col p-[var(--pad)] min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-[100svh]">
-        <Folio left="Illustrated · Names and times are examples" page="08" />
+        <Folio left="Illustrated · Names and times are examples" />
         <h2 id="comic-title" className="head text-[clamp(40px,5.4vw,92px)]">One lead, followed.</h2>
         <p className="mt-3 max-w-[56ch] text-[16px] text-soft">The whole system in six panels: the ad, the page, the form, the CRM and the follow-up, connected so nobody waits.</p>
         <ol className="mt-5 grid min-h-0 flex-1 grid-cols-2 gap-2 sm:gap-3 min-[900px]:grid-cols-3 min-[900px]:grid-rows-2">
