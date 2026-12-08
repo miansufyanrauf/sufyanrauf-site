@@ -22,7 +22,7 @@ export function WorkIndex() {
           </li>
         ))}
       </ul>
-      <p className="mono mt-4 text-soft">Graydots projects were delivered as part of the Graydots team and are shown with permission.</p>
+      <p className="mono mt-4 text-soft">Graydots projects were delivered with Graydots, the team I co-founded.</p>
     </section>
   );
 }

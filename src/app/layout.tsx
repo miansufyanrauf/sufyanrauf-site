@@ -77,6 +77,7 @@ const personLd = {
   email: `mailto:${site.email}`,
   image: `${site.url}/images/me.jpg`,
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
+  worksFor: { "@type": "Organization", name: "Graydots", url: "https://graydots.com" },
   knowsAbout: ["Lead generation", "GoHighLevel", "Google Ads", "Meta Ads", "Marketing automation", "Funnels", "CRM"],
   hasCredential: [
     "HubSpot Digital Marketing certification",

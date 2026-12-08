@@ -120,7 +120,7 @@ export default async function CaseStudy({ params }: Params) {
           <ul className="mt-10 flex flex-wrap gap-2" aria-label="Tools and skills">
             {p.tags.map((t) => <li key={t} className="rounded-full border-[1.5px] border-ink px-3 py-1.5 text-[13px] font-bold">{t}</li>)}
           </ul>
-          {p.graydots && <p className="mono mt-6 text-soft">Delivered as part of the Graydots team and shown with permission.</p>}
+          {p.graydots && <p className="mono mt-6 text-soft">Delivered with Graydots, the team I co-founded.</p>}
         </section>
       </article>
 

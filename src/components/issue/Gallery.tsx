@@ -12,7 +12,7 @@ export function Gallery() {
           Pages I&apos;ve <span className="serif font-semibold italic normal-case text-red">built.</span>
         </h2>
         <p className="pc max-w-[38ch] text-[17px] text-soft" style={{ "--y": "60px" } as React.CSSProperties}>
-          Funnels, landing pages and sites for coaches, clinics, e-commerce, SaaS and local services. Built with the Graydots team.
+          Funnels, landing pages and sites for coaches, clinics, e-commerce, SaaS and local services. Built with Graydots, the team I co-founded.
         </p>
       </div>
       <ul className="mt-[clamp(24px,4vw,56px)] grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
@@ -40,7 +40,7 @@ export function Gallery() {
           </li>
         ))}
       </ul>
-      <p className="mono mt-4 text-soft">Graydots work, shown with permission.</p>
+      <p className="mono mt-4 text-soft">Graydots work.</p>
     </section>
   );
 }

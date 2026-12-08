@@ -17,6 +17,7 @@ export function Editor() {
           <div className="serif mt-2 max-w-[40ch] text-[clamp(19px,1.5vw,23px)] leading-[1.45]">
             <p className="mt-4">I&apos;m {site.fullName}. I work from {site.city} with businesses in Australia, the US, the UK and Canada.</p>
             <p className="mt-4">I build the whole path a lead takes: the ad, the page, the form, the CRM and the follow-up. When something breaks between those pieces, I&apos;m the one who finds it. You deal with me, not an account manager.</p>
+            <p className="mt-4">I&apos;m also a co-founder of Graydots, a digital marketing team based in Pakistan. Some of the work in this issue was delivered with that team.</p>
           </div>
           <p className="serif mt-4 text-[44px] font-semibold italic text-red">Sufyan</p>
           <ul className="mt-5 flex flex-wrap gap-2">
