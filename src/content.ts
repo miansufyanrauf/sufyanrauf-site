@@ -157,12 +157,11 @@ export const projects: Project[] = [
     name: "Cabinets Liquidators",
     graydots: true,
     accent: "#F2C14E",
-    // TODO(Sufyan): confirm currency and whose earnings these are.
     dek: "Website, paid marketing, CRO and CRM",
     summary:
       "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
     work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
-    result: { big: "80K+", small: "total earnings in 90 days" },
+    result: { big: "$80K+", small: "in revenue for the business in 90 days" },
     after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
     tags: ["Paid ads", "Web design", "CRO", "CRM"],
   },
@@ -175,7 +174,7 @@ export const projects: Project[] = [
     summary:
       "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
     work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
-    result: { big: "110K+", small: "total earnings, 200+ clients in 120 days" },
+    result: { big: "$110K+", small: "in revenue and 200+ clients for the business in 120 days" },
     after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
     tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
   },
@@ -188,7 +187,7 @@ export const projects: Project[] = [
     summary:
       "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
     work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
-    result: { big: "70K+", small: "total earnings, 150+ clients, 60%+ repeat clients" },
+    result: { big: "$70K+", small: "in revenue, 150+ clients and 60%+ repeat clients for the business" },
     after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
     tags: ["Branding", "Funnels", "CRM", "Automation"],
   },
