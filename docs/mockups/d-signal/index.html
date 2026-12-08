@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup D: The Signal | Sufyan Rauf</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:GeistMono;src:url(geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#050505;--fg:#f4f4f2;--dim:#8a8a86;--line:#1f1f1f;--maroon:#8e1b2d;--glow:#d0354f;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mono{font-family:GeistMono,ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.wm{font-weight:600;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.wm i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);animation:pulse 2.4s ease-in-out infinite}
+.hr{display:flex;align-items:center;gap:22px}
+.pill{border:1px solid #333;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.pill:hover{background:var(--fg);color:var(--bg)}
+@keyframes pulse{50%{opacity:.35}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,8vh,90px)}
+.name{font-weight:600;font-size:clamp(68px,12.5vw,210px);line-height:.86;letter-spacing:-.055em}
+.name span{display:block}
+.role{margin-top:clamp(22px,3vw,36px);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
+.pitch{font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-.02em;max-width:24ch;font-weight:400}
+.pitch b{font-weight:500;color:var(--glow)}
+.ctas{margin-top:32px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:600;font-size:16px;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--maroon)}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.ghost{font-size:15px;color:var(--dim);border-bottom:1px solid #333;padding-bottom:3px}
+.ghost:hover{color:var(--fg)}
+.scroll-hint{position:absolute;right:var(--pad);bottom:clamp(32px,8vh,90px)}
+
+/* intro statement */
+.statement{padding-block:clamp(120px,22vh,260px)}
+.statement p{font-size:clamp(28px,4.2vw,64px);line-height:1.08;letter-spacing:-.035em;max-width:17ch;font-weight:500}
+.statement .w{opacity:.14;transition:opacity .5s}
+.statement .w.on{opacity:1}
+
+/* story */
+.story{position:relative;height:calc(7 * 100svh)}
+.story .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.story .panel{width:min(440px,40vw)}
+.stage{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1);width:inherit}
+.stage.on{opacity:1;transform:none}
+.stage h3{font-size:clamp(34px,4vw,60px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-top:14px}
+.stage p{margin-top:16px;font-size:17px;line-height:1.55;color:#bdbdb8;max-width:34ch}
+.clock{margin-top:26px;font-family:GeistMono,monospace;font-size:clamp(26px,2.6vw,40px);color:var(--glow);letter-spacing:-.02em}
+.stage-holder{position:relative;height:330px}
+.steps{position:absolute;inset:0;pointer-events:none}
+.steps div{height:100svh}
+.progress{display:flex;gap:6px;margin-top:8px}
+.progress span{height:2px;flex:1;background:#262626;transition:background .4s}
+.progress span.on{background:var(--glow)}
+.note{margin-top:18px}
+
+/* result */
+.result{min-height:120svh;display:flex;align-items:center}
+.result .copy{width:min(440px,40vw)}
+.result h2{font-size:clamp(34px,4vw,60px);letter-spacing:-.045em;line-height:1;font-weight:600;margin-top:14px}
+.result p{margin-top:16px;color:#bdbdb8;font-size:17px;line-height:1.55}
+
+/* work */
+.work{padding-block:clamp(100px,16vh,200px)}
+.work h2{font-size:clamp(44px,7vw,120px);letter-spacing:-.055em;line-height:.9;font-weight:600}
+.rows{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px minmax(0,1.3fr) minmax(0,1fr) 30px;gap:20px;align-items:center;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid var(--line);transition:padding .6s cubic-bezier(.16,1,.3,1),background .4s}
+.row .n{font-family:GeistMono,monospace;font-size:13px;color:var(--dim)}
+.row .t{font-size:clamp(26px,3.2vw,48px);letter-spacing:-.04em;font-weight:500;transition:color .3s}
+.row .d{color:var(--dim);font-size:15px;line-height:1.4}
+.row .d b{display:block;color:var(--fg);font-weight:500}
+.row .a{color:var(--dim);transition:transform .5s,color .3s}
+.row:hover{padding-left:16px}
+.row:hover .t{color:var(--glow)}
+.row:hover .a{transform:translateX(4px);color:var(--fg)}
+
+/* cta */
+.cta{min-height:100svh;display:flex;align-items:center}
+.cta h2{font-size:clamp(54px,9vw,160px);letter-spacing:-.06em;line-height:.88;font-weight:600;max-width:9ch}
+.cta p{margin-top:24px;color:#bdbdb8;font-size:18px;max-width:40ch;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:28px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* hud */
+.hud{position:fixed;left:var(--pad);bottom:22px;z-index:10;display:flex;gap:18px;pointer-events:none}
+.hud b{color:var(--fg);font-weight:500}
+
+/* scramble */
+.scr{white-space:pre-wrap}
+
+@media (max-width:899px){
+  .story .stick{align-items:flex-end;padding-bottom:80px}
+  .story .panel,.result .copy{width:100%}
+  .result{align-items:flex-end;padding-bottom:12vh}
+  .stage-holder{height:300px}
+  .row{grid-template-columns:36px minmax(0,1fr) 20px}
+  .row .d{grid-column:2/3}
+  .scroll-hint,.hud .x{display:none}
+  .hr .clockh{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header>
+  <a class="wm" href="#"><i></i>Sufyan Rauf</a>
+  <div class="hr">
+    <span class="mono clockh" id="clk">Islamabad --:--</span>
+    <a class="pill" href="#book">Book a call</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" data-shape="orb">
+    <p class="mono">Lead generation specialist · Islamabad · Working with AU, US, UK, CA</p>
+    <h1 class="name" aria-label="Sufyan Rauf, lead generation specialist">
+      <span class="scr" data-text="Sufyan">Sufyan</span>
+      <span class="scr" data-text="Rauf">Rauf</span>
+    </h1>
+    <div class="role">
+      <p class="pitch">I build the system that turns ad clicks into <b>booked jobs.</b></p>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="#book"><i></i>Book a free call</a>
+      <a class="ghost" href="#work">See the work</a>
+    </div>
+    <span class="mono scroll-hint">Scroll to follow a lead ↓</span>
+  </section>
+
+  <section class="statement wrap" data-shape="orb2">
+    <p id="stmt">Most businesses don't need more leads. They need to stop losing the ones they already pay for.</p>
+  </section>
+
+  <section class="story" id="story">
+    <div class="stick wrap">
+      <div class="panel">
+        <span class="mono">One lead, followed live</span>
+        <div class="progress" id="prog"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="stage-holder" id="stages">
+          <div class="stage"><h3>Clicks your ad.</h3><p>Someone searches for the job and taps your Google ad.</p><div class="clock">00:00:00</div></div>
+          <div class="stage"><h3>Fills the form.</h3><p>Name, phone, the job. And the form actually delivers.</p><div class="clock">00:00:12</div></div>
+          <div class="stage"><h3>Lands in the CRM.</h3><p>A webhook drops the lead straight into your GoHighLevel pipeline.</p><div class="clock">00:00:13</div></div>
+          <div class="stage"><h3>Gets a reply.</h3><p>A text and an email go out before they've closed the tab.</p><div class="clock">00:00:47</div></div>
+          <div class="stage"><h3>Books a call.</h3><p>They pick a time on your calendar. No phone tag.</p><div class="clock">Thu 10:30</div></div>
+          <div class="stage"><h3>Becomes a job.</h3><p>Won, and counted in Monday's lead report.</p><div class="clock">Booked</div></div>
+        </div>
+        <p class="mono note">Illustration. Times are examples.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div data-shape="cursor"></div><div data-shape="form"></div><div data-shape="pipeline"></div>
+      <div data-shape="message"></div><div data-shape="calendar"></div><div data-shape="booked"></div><div></div>
+    </div>
+  </section>
+
+  <section class="result wrap" data-shape="n34">
+    <div class="copy">
+      <span class="mono">Monash Demolition · Australia</span>
+      <h2>Around 34 quote requests and calls a month.</h2>
+      <p>Their website form had silently stopped sending enquiries. I fixed it, wired it into GoHighLevel, relaunched Google Ads and added Meta Ads.</p>
+    </div>
+  </section>
+
+  <section class="work wrap" id="work" data-shape="dust">
+    <h2 class="scr" data-text="Selected work">Selected work</h2>
+    <div class="rows">
+      <a class="row" href="#"><span class="n">01</span><span class="t">Monash Demolition</span><span class="d">Demolition · Australia<b>~34 quote requests and calls a month</b></span><span class="a">→</span></a>
+      <a class="row" href="#"><span class="n">02</span><span class="t">Smog King</span><span class="d">GoHighLevel account rebuild · US</span><span class="a">→</span></a>
+      <a class="row" href="#"><span class="n">03</span><span class="t">Cabinets Liquidators</span><span class="d">Graydots project<b>80K+ total earnings in 90 days</b></span><span class="a">→</span></a>
+      <a class="row" href="#"><span class="n">04</span><span class="t">Accelerate You</span><span class="d">Graydots project<b>110K+ total earnings, 200+ clients</b></span><span class="a">→</span></a>
+      <a class="row" href="#"><span class="n">05</span><span class="t">Done By One</span><span class="d">Graydots project<b>70K+ total earnings, 150+ clients</b></span><span class="a">→</span></a>
+    </div>
+  </section>
+
+  <section class="cta wrap" id="book" data-shape="dot">
+    <div>
+      <span class="mono">Free call · 30 minutes</span>
+      <h2 class="scr" data-text="Let's find your leak.">Let's find your leak.</h2>
+      <p>We'll look at where your leads come from and where they get lost. You leave with a clear first fix.</p>
+      <div class="ctas"><a class="btn" href="#"><i></i>Book a free call</a><a class="ghost" href="mailto:sufyan@getsufyanrauf.com">sufyan@getsufyanrauf.com</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><span class="mono">© 2026 Mian Sufyan Rauf</span><span class="mono">Mockup D · The Signal</span></footer>
+<div class="hud mono" aria-hidden="true"><span>Lead <b id="hudS">orb</b></span><span class="x">Particles <b id="hudN">0</b></span></div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = matchMedia('(max-width: 899px)').matches;
+const N = mobile ? 1500 : 3400;
+const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 2);
+document.getElementById('hudN').textContent = N;
+
+// ---------- shape sampling: draw on an offscreen canvas, sample lit pixels ----------
+const S = 360;
+const off = document.createElement('canvas'); off.width = off.height = S;
+const o = off.getContext('2d', { willReadFrequently: true });
+const WHITE = '#fff', RED = '#f00';
+function sample(draw) {
+  o.clearRect(0, 0, S, S); o.lineJoin = o.lineCap = 'round';
+  draw(o);
+  const d = o.getImageData(0, 0, S, S).data, pts = [];
+  for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) {
+    const i = (y * S + x) * 4;
+    if (d[i + 3] > 120) pts.push(x, y, d[i + 1] < 80 ? 1 : 0);
+  }
+  const pos = new Float32Array(N * 2), col = new Uint8Array(N), m = pts.length / 3;
+  for (let k = 0; k < N; k++) {
+    const j = ((k * 7919) % m + Math.floor(Math.random() * m)) % m; // spread + shuffle
+    pos[k * 2] = (pts[j * 3] + Math.random() * 2) / S - .5;
+    pos[k * 2 + 1] = (pts[j * 3 + 1] + Math.random() * 2) / S - .5;
+    col[k] = pts[j * 3 + 2];
+  }
+  return { pos, col };
+}
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const font = (w, s) => `${w} ${s}px Geist, system-ui, sans-serif`;
+
+const shapes = {};
+function buildShapes() {
+  shapes.cursor = sample(c => {
+    c.strokeStyle = RED; c.lineWidth = 5;
+    [40, 72, 104].forEach(r => { c.beginPath(); c.arc(150, 150, r, 0, Math.PI * 2); c.stroke(); });
+    c.fillStyle = WHITE; c.strokeStyle = WHITE; c.lineWidth = 8;
+    c.beginPath(); c.moveTo(150, 150); c.lineTo(150, 300); c.lineTo(188, 262); c.lineTo(218, 324); c.lineTo(242, 312); c.lineTo(212, 252); c.lineTo(262, 252); c.closePath(); c.stroke();
+  });
+  shapes.form = sample(c => {
+    c.strokeStyle = WHITE; c.lineWidth = 5;
+    [60, 130, 200].forEach(y => { rr(c, 50, y, 260, 46, 10); c.stroke(); c.fillStyle = WHITE; c.fillRect(66, y + 20, 60 + (y % 70), 6); });
+    c.fillStyle = RED; rr(c, 50, 270, 260, 52, 12); c.fill();
+  });
+  shapes.pipeline = sample(c => {
+    c.strokeStyle = WHITE; c.lineWidth = 4;
+    for (let k = 0; k < 4; k++) {
+      const x = 22 + k * 82; rr(c, x, 60, 70, 240, 10); c.stroke();
+      for (let r = 0; r < [1, 2, 1, 2][k]; r++) { rr(c, x + 10, 130 + r * 52, 50, 38, 6); c.stroke(); }
+    }
+    c.fillStyle = RED; rr(c, 32, 76, 50, 42, 6); c.fill();
+  });
+  shapes.message = sample(c => {
+    c.strokeStyle = WHITE; c.lineWidth = 5;
+    rr(c, 30, 60, 240, 120, 22); c.stroke();
+    c.beginPath(); c.moveTo(60, 180); c.lineTo(48, 212); c.lineTo(96, 180); c.stroke();
+    c.fillStyle = WHITE; [92, 118, 144].forEach((y, i) => c.fillRect(56, y, 180 - i * 40, 7));
+    c.fillStyle = RED; rr(c, 170, 230, 160, 64, 22); c.fill();
+  });
+  shapes.calendar = sample(c => {
+    c.strokeStyle = WHITE; c.lineWidth = 4;
+    for (let x = 0; x < 5; x++) for (let y = 0; y < 4; y++) { rr(c, 30 + x * 62, 70 + y * 62, 50, 50, 8); c.stroke(); }
+    c.fillStyle = RED; rr(c, 30 + 3 * 62, 70 + 62, 50, 50, 8); c.fill();
+  });
+  shapes.booked = sample(c => {
+    c.fillStyle = WHITE; c.font = font(700, 84); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('BOOKED', 180, 236);
+    c.strokeStyle = RED; c.lineWidth = 12; c.beginPath(); c.arc(180, 110, 50, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(156, 112); c.lineTo(174, 130); c.lineTo(206, 94); c.stroke();
+  });
+  shapes.n34 = sample(c => {
+    c.fillStyle = WHITE; c.font = font(700, 250); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('34', 180, 170);
+    c.fillStyle = RED; c.fillRect(80, 300, 200, 10);
+  });
+  shapes.dot = sample(c => { c.fillStyle = RED; c.beginPath(); c.arc(180, 180, 16, 0, Math.PI * 2); c.fill(); });
+  // dust: whole screen, faint
+  const dp = new Float32Array(N * 2), dc = new Uint8Array(N);
+  for (let k = 0; k < N; k++) { dp[k * 2] = Math.random(); dp[k * 2 + 1] = Math.random(); dc[k] = Math.random() < .04 ? 1 : 0; }
+  shapes.dust = { pos: dp, col: dc, screen: true };
+  // orb: a 3D sphere, projected each frame
+  const sp = new Float32Array(N * 3), sc = new Uint8Array(N);
+  for (let k = 0; k < N; k++) {
+    const core = k % 13 === 0;
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    const r = core ? .12 + Math.random() * .1 : .42 + (Math.random() - .5) * .015;
+    sp[k * 3] = s * Math.cos(a) * r; sp[k * 3 + 1] = u * r; sp[k * 3 + 2] = s * Math.sin(a) * r; sc[k] = core ? 1 : 0;
+  }
+  shapes.orb = { sphere: sp, col: sc, pos: new Float32Array(N * 2) };
+  shapes.orb2 = { sphere: sp, col: sc, pos: new Float32Array(N * 2), wide: true };
+}
+
+// where each shape sits on screen
+function box(name) {
+  if (mobile) {
+    if (name === 'orb') return { cx: W * .62, cy: H * .27, s: Math.min(W * .95, H * .5) };
+    if (name === 'dot') return { cx: W * .82, cy: H * .16, s: Math.min(W * .6, H * .3) };
+    return { cx: W * .5, cy: H * .3, s: Math.min(W * .82, H * .42) };
+  }
+  if (name === 'orb') return { cx: W * .7, cy: H * .44, s: Math.min(W * .5, H * .95) };
+  if (name === 'orb2') return { cx: W * .74, cy: H * .5, s: Math.min(W * .62, H * 1.2) };
+  if (name === 'dot') return { cx: W * .78, cy: H * .5, s: Math.min(W * .4, H * .7) };
+  return { cx: W * .7, cy: H * .5, s: Math.min(W * .42, H * .72) };
+}
+
+// ---------- per-particle state ----------
+const X = new Float32Array(N), Y = new Float32Array(N), OX = new Float32Array(N), OY = new Float32Array(N);
+const delay = new Float32Array(N), ph = new Float32Array(N);
+for (let k = 0; k < N; k++) { delay[k] = Math.random() * .35; ph[k] = Math.random() * 6.28; }
+
+// anchors: elements with data-shape, their centre in page coordinates
+let anchors = [];
+function measure() {
+  anchors = [...document.querySelectorAll('[data-shape]')].map(el => {
+    const r = el.getBoundingClientRect();
+    return { name: el.dataset.shape, c: r.top + scrollY + r.height / 2 };
+  }).sort((a, b) => a.c - b.c);
+}
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  measure();
+}
+
+const mouse = { x: -9999, y: -9999 };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+function project(shape, t) {
+  const p = shape.pos, s = shape.sphere, ry = reduce ? .6 : t * .00012, rx = .35;
+  const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+  const breathe = reduce ? 1 : 1 + Math.sin(t * .0011) * .02;
+  for (let k = 0; k < N; k++) {
+    let x = s[k * 3], y = s[k * 3 + 1], z = s[k * 3 + 2];
+    const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+    const y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+    const f = 1.6 / (1.6 + z2) * breathe;
+    p[k * 2] = x1 * f; p[k * 2 + 1] = y1 * f;
+  }
+}
+const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function target(name, k, out) {
+  const sh = shapes[name];
+  if (sh.screen) { out[0] = sh.pos[k * 2] * W; out[1] = sh.pos[k * 2 + 1] * H; out[2] = .32; return sh.col[k]; }
+  const b = box(name);
+  out[0] = b.cx + sh.pos[k * 2] * b.s; out[1] = b.cy + sh.pos[k * 2 + 1] * b.s; out[2] = name === "dot" ? .12 : 1;
+  return sh.col[k];
+}
+
+const ta = [0, 0, 0], tb = [0, 0, 0];
+const hudS = document.getElementById('hudS');
+let lastName = '';
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (!anchors.length) return;
+  const focus = scrollY + H / 2;
+  let i = 0;
+  while (i < anchors.length - 1 && anchors[i + 1].c <= focus) i++;
+  const A = anchors[i], B = anchors[Math.min(i + 1, anchors.length - 1)];
+  const raw = B === A ? 0 : (focus - A.c) / (B.c - A.c);
+  const g = sstep(.2, .8, Math.max(0, raw));
+  if (A.name.startsWith('orb')) project(shapes[A.name], t);
+  if (B.name.startsWith('orb')) project(shapes[B.name], t);
+  const nm = g < .5 ? A.name : B.name;
+  if (nm !== lastName) { hudS.textContent = nm.replace('n34', '34').replace('orb2', 'orb'); lastName = nm; }
+
+  ctx.clearRect(0, 0, W, H);
+  const white = [], red = [];
+  for (let k = 0; k < N; k++) {
+    const ca = target(A.name, k, ta), cb = target(B.name, k, tb);
+    const u = ease(Math.min(1, Math.max(0, (g - delay[k]) / .65)));
+    let x = ta[0] + (tb[0] - ta[0]) * u, y = ta[1] + (tb[1] - ta[1]) * u;
+    const alpha = ta[2] + (tb[2] - ta[2]) * u;
+    // swirl while in transit
+    const mid = Math.sin(u * Math.PI);
+    if (!reduce && mid > 0) { x += Math.cos(ph[k] + t * .001) * 60 * mid; y += Math.sin(ph[k] * 1.3 + t * .001) * 60 * mid; }
+    if (!reduce) { x += Math.sin(t * .0013 + ph[k]) * .9; y += Math.cos(t * .0011 + ph[k]) * .9; }
+    // pointer pushes particles away
+    if (!reduce) {
+      const dx = x + OX[k] - mouse.x, dy = y + OY[k] - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { const f = (9000 - d2) / 9000 * 3; const d = Math.sqrt(d2) || 1; OX[k] += dx / d * f; OY[k] += dy / d * f; }
+      OX[k] *= .93; OY[k] *= .93; x += OX[k]; y += OY[k];
+    }
+    X[k] = x; Y[k] = y;
+    ((u < .5 ? ca : cb) ? red : white).push(k, alpha);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  for (let j = 0; j < white.length; j += 2) { const k = white[j]; ctx.fillStyle = `rgba(244,244,242,${.78 * white[j + 1]})`; ctx.fillRect(X[k], Y[k], 1.5, 1.5); }
+  ctx.globalCompositeOperation = 'lighter';
+  const pulse = reduce ? 1 : .8 + Math.sin(t * .003) * .2;
+  for (let j = 0; j < red.length; j += 2) { const k = red[j], a = red[j + 1];
+    ctx.fillStyle = `rgba(208,53,79,${.16 * a * pulse})`; ctx.fillRect(X[k] - 2.5, Y[k] - 2.5, 6, 6);
+    ctx.fillStyle = `rgba(232,70,96,${.9 * a})`; ctx.fillRect(X[k], Y[k], 1.8, 1.8); }
+  ctx.globalCompositeOperation = 'source-over';
+  updateStory();
+}
+
+// ---------- story stage text ----------
+const story = document.getElementById('story'), stages = [...document.querySelectorAll('.stage')], bars = [...document.querySelectorAll('#prog span')];
+let cur = -1;
+function updateStory() {
+  const r = story.getBoundingClientRect();
+  const p = (-r.top) / (r.height - H);
+  const k = Math.max(0, Math.min(5, Math.floor(p * 6.2)));
+  if (k !== cur) { stages.forEach((s, j) => s.classList.toggle('on', j === k)); bars.forEach((b, j) => b.classList.toggle('on', j <= k)); cur = k; }
+}
+
+// ---------- statement words light up ----------
+const st = document.getElementById('stmt');
+st.innerHTML = st.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const words = [...st.querySelectorAll('.w')];
+addEventListener('scroll', () => {
+  const r = st.getBoundingClientRect(), p = (H * .85 - r.top) / (r.height + H * .35);
+  words.forEach((w, j) => w.classList.toggle('on', j / words.length < p));
+}, { passive: true });
+
+// ---------- scramble-in for big type ----------
+const glyphs = 'ABCDEFGHKMNPRSTUVXYZ0123456789/<>#';
+function scramble(el) {
+  const final = el.dataset.text; if (reduce) return;
+  let f = 0; const total = 26;
+  const tick = () => {
+    el.textContent = final.split('').map((ch, i) => ch === ' ' ? ' ' : (f / total > i / final.length + .15 ? ch : glyphs[(Math.random() * glyphs.length) | 0])).join('');
+    if (++f <= total + 6) requestAnimationFrame(tick); else el.textContent = final;
+  };
+  tick();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); io.unobserve(e.target); } }), { threshold: .4 });
+document.querySelectorAll('.scr').forEach(el => io.observe(el));
+
+// clock
+const clk = document.getElementById('clk');
+const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+const tickClock = () => clk.textContent = 'Islamabad ' + fmt.format(new Date());
+tickClock(); setInterval(tickClock, 20000);
+
+document.fonts.ready.then(() => { buildShapes(); resize(); requestAnimationFrame(frame); });
+addEventListener('resize', resize);
+addEventListener('load', measure);
+})();
+</script>
+</body>
+</html>
