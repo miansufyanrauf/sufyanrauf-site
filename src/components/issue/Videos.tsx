@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { videoTestimonials } from "@/content";
+import { showVideoPlaceholders, videoTestimonials } from "@/content";
 import { Folio } from "./Bits";
 
 function Letter({ v, i }: { v: (typeof videoTestimonials)[number]; i: number }) {
@@ -39,9 +39,25 @@ function Letter({ v, i }: { v: (typeof videoTestimonials)[number]; i: number }) 
   );
 }
 
-// Letters to the editor, on video. Renders nothing until a real testimonial is added in content.ts.
+function Empty({ i }: { i: number }) {
+  return (
+    <li className="pc" style={{ "--y": `${100 + i * 50}px`, "--r": `${i % 2 ? 2 : -2}deg` } as React.CSSProperties}>
+      <figure className="border-[1.5px] border-ink bg-card p-2.5">
+        <div className="relative grid aspect-[9/16] place-items-center border-2 border-dashed border-rule bg-paper-2">
+          <span className="grid size-16 place-items-center rounded-full border-2 border-dashed border-soft text-soft" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="ml-1 size-6"><path d="M6 4l14 8-14 8z" fill="currentColor" /></svg>
+          </span>
+        </div>
+        <figcaption className="mono px-1 pt-3 text-soft">Client video {String(i + 1).padStart(2, "0")} · coming soon</figcaption>
+      </figure>
+    </li>
+  );
+}
+
+// Letters to the editor, on video. Real testimonials fill the frames; empty ones show only while showVideoPlaceholders is on.
 export function Videos() {
-  if (videoTestimonials.length === 0) return null;
+  const empty = showVideoPlaceholders ? Math.max(0, 3 - videoTestimonials.length) : 0;
+  if (videoTestimonials.length === 0 && empty === 0) return null;
   return (
     <section id="letters" data-build className="page" aria-labelledby="letters-title">
       <Folio left="Letters" page="17" />
@@ -51,6 +67,9 @@ export function Videos() {
       <ul className="mt-[clamp(24px,4vw,56px)] grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {videoTestimonials.map((v, i) => (
           <Letter key={v.src} v={v} i={i} />
+        ))}
+        {Array.from({ length: empty }, (_, k) => (
+          <Empty key={k} i={videoTestimonials.length + k} />
         ))}
       </ul>
     </section>

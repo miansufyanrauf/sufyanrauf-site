@@ -296,7 +296,10 @@ export const gallery: { src: string; w: number; h: number; alt: string; kind: st
   { src: "/images/portfolio/28.webp", w: 900, h: 667, kind: "Course funnel", alt: "Copywriting masterclass page for authors with a book mockup, on a laptop" },
 ];
 
-// Client video testimonials. The section stays hidden until at least one is added.
+// While there are no videos yet, show empty frames so the space is visible. Set to false to hide the section instead.
+export const showVideoPlaceholders = true;
+
+// Client video testimonials. Each one replaces an empty frame.
 // Each entry: a short vertical MP4 in /public/videos (or any https URL) plus a poster image.
 // Only real clients, in their own words. Never invent or script one.
 export const videoTestimonials: {
