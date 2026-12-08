@@ -248,3 +248,61 @@ export const faq = [
     a: "We look at your ads, your website and your follow-up together, and where leads drop off. You leave with a clear plan to grow, whether or not we work together.",
   },
 ];
+
+// Brands worked with, as named on their own logos (Graydots "Brands We Power" plus my own clients).
+// Typeset as names rather than logos, so the strip matches the print style.
+export const brands = [
+  "Monash Demolition",
+  "Smog King",
+  "Cabinets Liquidators",
+  "Accelerate You",
+  "Done By One",
+  "Next LVL Peptides",
+  "Pro Elite Service",
+  "Rouge Ink",
+  "Ora Studios",
+  "New Earth Solar",
+  "Celebrity Experts",
+  "Raf Power",
+  "Kingdom Credit",
+  "Recession Proof Blueprint",
+  "Wiz Analytix",
+  "Ishita Interiors",
+  "Lokmacho Creamery",
+  "Yogi Lab",
+  "MyDhan",
+  "Innovative Business Intelligence",
+];
+
+// Pages and funnels from the Graydots portfolio. The alt text describes what is on screen; no client
+// names or results are claimed for these images.
+export const gallery: { src: string; w: number; h: number; alt: string; kind: string }[] = [
+  { src: "/images/portfolio/07.webp", w: 900, h: 667, kind: "Coaching site", alt: "Coaching website on a laptop: a coach introducing a guide to starting and growing a business" },
+  { src: "/images/portfolio/03.webp", w: 900, h: 667, kind: "Home improvement", alt: "Kitchen cabinets landing page on a laptop, headline about transforming your kitchen with premium cabinets" },
+  { src: "/images/portfolio/09.webp", w: 900, h: 667, kind: "Webinar funnel", alt: "Free webinar registration page about cyber hygiene for dental practices, on a laptop" },
+  { src: "/images/portfolio/10p.webp", w: 495, h: 372, kind: "Solar courses", alt: "New Earth Solar website offering premium courses for solar businesses" },
+  { src: "/images/portfolio/21.webp", w: 900, h: 667, kind: "Energy lead gen", alt: "Raf Power website with a quote form: save money and gain energy independence" },
+  { src: "/images/portfolio/04.webp", w: 900, h: 667, kind: "E-commerce", alt: "Supplement store homepage reading Bigger. Leaner. Stronger. with protein tubs" },
+  { src: "/images/portfolio/06p.webp", w: 495, h: 372, kind: "Podcast platform", alt: "Podcast booking platform homepage: bridging experts and top podcasts" },
+  { src: "/images/portfolio/18.webp", w: 900, h: 667, kind: "Booking funnel", alt: "Chiropractic clinic page on a tablet offering a 15 minute massage discovery call" },
+  { src: "/images/portfolio/04p.webp", w: 495, h: 372, kind: "Real estate funnel", alt: "Landing page promising consistent, predictable real estate deals in 90 days, on a tablet" },
+  { src: "/images/portfolio/24.webp", w: 900, h: 667, kind: "Security services", alt: "Dark website for elite protection and luxury transportation, on a laptop" },
+  { src: "/images/portfolio/09p.webp", w: 495, h: 372, kind: "Fitness funnel", alt: "Fitness program landing page: six pack abs in 120 days, with client stats" },
+  { src: "/images/portfolio/19.webp", w: 900, h: 667, kind: "Webinar funnel", alt: "Webinar sign-up page about crypto investments, on a laptop" },
+  { src: "/images/portfolio/13.webp", w: 900, h: 667, kind: "Loan lead gen", alt: "Disaster loan landing page with a video and call to action, on a laptop" },
+  { src: "/images/portfolio/26.webp", w: 900, h: 667, kind: "SaaS", alt: "Reviews and messaging platform for local businesses, on two desktop screens" },
+  { src: "/images/portfolio/16.webp", w: 900, h: 667, kind: "App launch", alt: "Spanish language grocery price comparison app landing page, on a laptop" },
+  { src: "/images/portfolio/28.webp", w: 900, h: 667, kind: "Course funnel", alt: "Copywriting masterclass page for authors with a book mockup, on a laptop" },
+];
+
+// Client video testimonials. The section stays hidden until at least one is added.
+// Each entry: a short vertical MP4 in /public/videos (or any https URL) plus a poster image.
+// Only real clients, in their own words. Never invent or script one.
+export const videoTestimonials: {
+  name: string;
+  company: string;
+  where?: string;
+  src: string; // e.g. "/videos/jane-acme.mp4"
+  poster: string; // e.g. "/videos/jane-acme.jpg"
+  quote: string; // one line they actually say in the video
+}[] = [];

@@ -5,6 +5,7 @@ const items = [
   { n: "04", href: "#feature", t: "The form that stopped talking", d: "Case study: Monash Demolition" },
   { n: "08", href: "#comic", t: "One lead, followed", d: "Ad, form, CRM, text, call, customer" },
   { n: "12", href: "#index", t: "The work, indexed", d: "Eight projects" },
+  { n: "13", href: "#sheet", t: "Contact sheet", d: "Pages and funnels I've built" },
   { n: "14", href: "#worksheet", t: "The worksheet", d: "What slow replies cost you" },
   { n: "16", href: "#classifieds", t: "Classifieds", d: "What I do, in four ads" },
   { n: "18", href: "#editor", t: "From the editor", d: "Who I am, and how we'd work" },

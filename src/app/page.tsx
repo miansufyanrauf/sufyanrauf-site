@@ -5,6 +5,9 @@ import { Cover } from "@/components/issue/Cover";
 import { Contents } from "@/components/issue/Contents";
 import { Feature } from "@/components/issue/Feature";
 import { Comic } from "@/components/issue/Comic";
+import { Brands } from "@/components/issue/Brands";
+import { Gallery } from "@/components/issue/Gallery";
+import { Videos } from "@/components/issue/Videos";
 import { WorkIndex } from "@/components/issue/WorkIndex";
 import { Worksheet } from "@/components/issue/Worksheet";
 import { Classifieds } from "@/components/issue/Classifieds";
@@ -25,12 +28,15 @@ export default function Home() {
       <JsonLd data={[itemList]} />
       <HalftoneDefs />
       <Cover />
+      <Brands />
       <Contents />
       <Feature />
       <Comic />
       <WorkIndex />
+      <Gallery />
       <Worksheet />
       <Classifieds />
+      <Videos />
       <Editor />
       <Ask />
       <BackCover />
