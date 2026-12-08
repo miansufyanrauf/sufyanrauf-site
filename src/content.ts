@@ -309,25 +309,23 @@ export const brands = [
   "Innovative Business Intelligence",
 ];
 
-// Pages and funnels from the Graydots portfolio. The alt text describes what is on screen; no client
-// names or results are claimed for these images.
-export const gallery: { src: string; w: number; h: number; alt: string; kind: string }[] = [
-  { src: "/images/portfolio/07.webp", w: 900, h: 667, kind: "Coaching site", alt: "Coaching website on a laptop: a coach introducing a guide to starting and growing a business" },
-  { src: "/images/portfolio/03.webp", w: 900, h: 667, kind: "Home improvement", alt: "Kitchen cabinets landing page on a laptop, headline about transforming your kitchen with premium cabinets" },
-  { src: "/images/portfolio/09.webp", w: 900, h: 667, kind: "Webinar funnel", alt: "Free webinar registration page about cyber hygiene for dental practices, on a laptop" },
-  { src: "/images/portfolio/10p.webp", w: 495, h: 372, kind: "Solar courses", alt: "New Earth Solar website offering premium courses for solar businesses" },
-  { src: "/images/portfolio/21.webp", w: 900, h: 667, kind: "Energy lead gen", alt: "Raf Power website with a quote form: save money and gain energy independence" },
-  { src: "/images/portfolio/04.webp", w: 900, h: 667, kind: "E-commerce", alt: "Supplement store homepage reading Bigger. Leaner. Stronger. with protein tubs" },
-  { src: "/images/portfolio/06p.webp", w: 495, h: 372, kind: "Podcast platform", alt: "Podcast booking platform homepage: bridging experts and top podcasts" },
-  { src: "/images/portfolio/18.webp", w: 900, h: 667, kind: "Booking funnel", alt: "Chiropractic clinic page on a tablet offering a 15 minute massage discovery call" },
-  { src: "/images/portfolio/04p.webp", w: 495, h: 372, kind: "Real estate funnel", alt: "Landing page promising consistent, predictable real estate deals in 90 days, on a tablet" },
-  { src: "/images/portfolio/24.webp", w: 900, h: 667, kind: "Security services", alt: "Dark website for elite protection and luxury transportation, on a laptop" },
-  { src: "/images/portfolio/09p.webp", w: 495, h: 372, kind: "Fitness funnel", alt: "Fitness program landing page: six pack abs in 120 days, with client stats" },
-  { src: "/images/portfolio/19.webp", w: 900, h: 667, kind: "Webinar funnel", alt: "Webinar sign-up page about crypto investments, on a laptop" },
-  { src: "/images/portfolio/13.webp", w: 900, h: 667, kind: "Loan lead gen", alt: "Disaster loan landing page with a video and call to action, on a laptop" },
-  { src: "/images/portfolio/26.webp", w: 900, h: 667, kind: "SaaS", alt: "Reviews and messaging platform for local businesses, on two desktop screens" },
-  { src: "/images/portfolio/16.webp", w: 900, h: 667, kind: "App launch", alt: "Spanish language grocery price comparison app landing page, on a laptop" },
-  { src: "/images/portfolio/28.webp", w: 900, h: 667, kind: "Course funnel", alt: "Copywriting masterclass page for authors with a book mockup, on a laptop" },
+// More builds (with Graydots). Names and descriptions as on Sufyan's Graydots portfolio; no results claimed.
+export type Build = { name: string; what: string; src: string; w: number; h: number; alt: string; frame?: boolean };
+export const builds: Build[] = [
+  { name: "Raf Power", what: "Solar quote funnel, Australia", src: "/images/work/real-rafpower.webp", w: 1100, h: 676, frame: true, alt: "Raf Power website: save money and gain energy independence, with an instant quote form" },
+  { name: "Kingsmen", what: "Luxury protection and transport website", src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, frame: true, alt: "Kingsmen website: elite protection, luxury transportation, with a black SUV" },
+  { name: "Celebrity Experts", what: "Masterclass funnel with automated follow-up", src: "/images/work/m20.webp", w: 900, h: 714, alt: "Celebrity Experts copywriting masterclass page for authors, on a laptop" },
+  { name: "Fast Home Buyer", what: "Cash offer lead page", src: "/images/work/real-fasthome.webp", w: 1100, h: 763, frame: true, alt: "Fast Home Buyer page: the fastest way to sell a house, with an offer form" },
+  { name: "Book More Leads", what: "Reviews and messaging SaaS", src: "/images/work/m24.webp", w: 900, h: 714, alt: "Book More Leads website on two desktop screens: the reviews and messaging platform for local business" },
+  { name: "Guestpod", what: "Podcast booking platform", src: "/images/work/m40.webp", w: 900, h: 714, alt: "Guestpod homepage on a laptop: bridging experts and top podcasts" },
+  { name: "Siri Sustainable", what: "Investment webinar funnel", src: "/images/work/m43.webp", w: 900, h: 714, alt: "Siri Sustainable Investments webinar sign-up page on a laptop" },
+  { name: "Bridge", what: "Horticulture online store", src: "/images/work/real-bridge.webp", w: 1100, h: 718, frame: true, alt: "Bridge online store homepage: horticulturist-designed and inspired by nature" },
+  { name: "CMG Financial", what: "Loan lead page", src: "/images/work/m19.webp", w: 900, h: 714, alt: "CMG Financial disaster loan lead page on a laptop" },
+  { name: "Recession Proof Blueprint", what: "Investor funnel", src: "/images/work/m48.webp", w: 900, h: 714, alt: "Recession Proof Blueprint investor funnel on a tablet" },
+  { name: "DreamBody", what: "Calorie and macro calculator", src: "/images/work/m25.webp", w: 900, h: 714, alt: "DreamBody calorie calculator on two tablets" },
+  { name: "5-day challenge", what: "Funnel with DM automation", src: "/images/work/m39.webp", w: 900, h: 714, alt: "5-day challenge funnel page on two tablets" },
+  { name: "Real estate investor pages", what: "Deal pages for an investor brand", src: "/images/work/m26.webp", w: 900, h: 714, alt: "Real estate investor acquisition pages on two tablets" },
+  { name: "Lead dashboard", what: "Reporting across every device", src: "/images/work/dashboard.webp", w: 900, h: 511, alt: "Digital marketing dashboard shown on a desktop, laptop, tablet and phone" },
 ];
 
 // While there are no videos yet, show empty frames so the space is visible. Set to false to hide the section instead.

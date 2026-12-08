@@ -18,7 +18,7 @@ export function Proof() {
             className={`fade border-line py-8 pr-4 md:py-12 ${i % 2 ? "border-l pl-4 md:pl-8" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-8" : ""}`}
             style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
           >
-            <p className="display text-[clamp(48px,6vw,96px)] tabular-nums">{x.n}</p>
+            <p className="display text-[clamp(48px,6vw,96px)] tabular-nums"><span data-count>{x.n}</span></p>
             <p className="mt-3 text-[17px] font-medium leading-snug">{x.t}</p>
             <p className="mt-1 text-[14px] text-dim">{x.s}</p>
           </li>

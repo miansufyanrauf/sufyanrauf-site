@@ -4,7 +4,7 @@ import { Hero } from "@/components/v2/Hero";
 import { Proof } from "@/components/v2/Proof";
 import { LeadStory } from "@/components/v2/LeadStory";
 import { Work } from "@/components/v2/Work";
-import { Pages } from "@/components/v2/Pages";
+import { Builds } from "@/components/v2/Builds";
 import { Services } from "@/components/v2/Services";
 import { Statement } from "@/components/v2/Statement";
 import { About } from "@/components/v2/About";
@@ -28,7 +28,7 @@ export default function Home() {
       <Proof />
       <LeadStory />
       <Work />
-      <Pages />
+      <Builds />
       <Services />
       <Statement />
       <About />

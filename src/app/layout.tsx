@@ -1,14 +1,12 @@
 import { Analytics } from "@/components/Analytics";
 import { CalBooking } from "@/components/CalBooking";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site, projects } from "@/content";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Cursor } from "@/components/motion/Cursor";
-import { Observe } from "@/components/v2/Observe";
 import { JsonLd } from "@/components/JsonLd";
 
 const hanken = localFont({
@@ -94,23 +92,31 @@ const serviceLd = {
   knowsAbout: projects.flatMap((p) => p.tags).filter((t, i, a) => a.indexOf(t) === i),
 };
 
+// Runs before first paint: marks JS as available and decides between the first-visit intro and the page-to-page curtain.
+const boot = `(function(){var h=document.documentElement;h.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=sessionStorage;if(s.getItem('sr-seen'))h.classList.add('arrive');else{h.classList.add('first');s.setItem('sr-seen','1')}}catch(e){}setTimeout(function(){if(!window.__motion)h.classList.add('nomotion')},5000)})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${hanken.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
         <a href="#main" className="skip">
           Skip to content
         </a>
         <JsonLd data={[personLd, serviceLd]} />
-        <SmoothScroll />
+        <div id="loader" aria-hidden="true">
+          <div className="loader-name">{site.name}</div>
+          <div className="loader-count" />
+          <div className="loader-bar" />
+        </div>
+        <div id="curtain" aria-hidden="true" />
         <Header />
         {children}
         <Footer />
-        <Observe />
-        <Cursor />
+        <div className="cursor" aria-hidden="true" />
+        <Script src="/motion/engine.js" strategy="afterInteractive" />
         <Analytics />
         <CalBooking />
       </body>

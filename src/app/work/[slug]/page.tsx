@@ -83,11 +83,11 @@ export default async function CaseStudy({ params }: Params) {
           {meta.length > 0 && (
             <ul className="mt-10 flex flex-wrap gap-2">{meta.map((m) => <li key={m} className="chip">{m}</li>)}</ul>
           )}
-          <h1 id="cs-title" className="display mt-6 text-[clamp(52px,9vw,150px)]">{p.name}</h1>
-          <p className="lede mt-6 max-w-[46ch]">{p.summary}</p>
+          <h1 id="cs-title" className="display mt-6 text-[clamp(52px,9vw,150px)]"><span className="hl"><span style={{ "--i": 0 } as React.CSSProperties}>{p.name}</span></span></h1>
+          <p className="hero-in lede mt-6 max-w-[46ch] [--d:250ms]">{p.summary}</p>
           {p.result && (
             <p className="mt-12 flex flex-wrap items-end gap-x-6 gap-y-2 border-t border-line pt-8">
-              <span className="display text-[clamp(88px,13vw,210px)] tabular-nums" style={{ color: p.accent }}>{p.result.big}</span>
+              <span className="display text-[clamp(88px,13vw,210px)] tabular-nums" style={{ color: p.accent }}><span data-count>{p.result.big}</span></span>
               <span className="max-w-[26ch] pb-3 text-[clamp(18px,1.6vw,22px)] font-medium leading-snug">{p.result.small}</span>
             </p>
           )}
@@ -96,13 +96,13 @@ export default async function CaseStudy({ params }: Params) {
         {p.shot && (
           <div className="wrap relative pb-[clamp(60px,8vw,120px)]">
             <div className="absolute inset-x-[20%] inset-y-[15%] rounded-full opacity-25 blur-[100px]" style={{ background: p.accent }} aria-hidden="true" />
-            <Shot shot={p.shot} sizes="(min-width: 1200px) 1100px, 92vw" className="relative mx-auto max-w-[1100px]" />
+            <div data-img className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[12px]"><Shot shot={p.shot} sizes="(min-width: 1200px) 1100px, 92vw" /></div>
           </div>
         )}
 
         <section className="bg-night-2 py-[clamp(70px,10vw,140px)]" aria-labelledby="sys">
           <div className="wrap">
-            <h2 id="sys" className="h2">What was <span className="em">built.</span></h2>
+            <h2 id="sys" className="h2 fade">What was <span className="em">built.</span></h2>
             <div className="mt-10 space-y-8 rounded-[22px] border border-line bg-night p-[clamp(20px,3vw,40px)]">
               {p.before && <Flow flow={p.before} label="Before" bad />}
               <Flow flow={p.after} label={p.before ? "After" : "The setup"} />
@@ -136,9 +136,9 @@ export default async function CaseStudy({ params }: Params) {
 
       <section className="wrap py-[clamp(70px,10vw,140px)]" aria-label="Next steps">
         <div className="flex flex-wrap items-center justify-between gap-8 border-b border-line pb-[clamp(48px,6vw,90px)]">
-          <p className="h2">Want this for <span className="em">your</span> business?</p>
+          <p className="h2 fade">Want this for <span className="em">your</span> business?</p>
           <Magnetic>
-            <a href={bookingHref} data-book="case_study" className="btn">{offer.cta} <span aria-hidden="true">→</span></a>
+            <a href={bookingHref} data-book="case_study" className="btn"><span className="lbl"><span className="roll">{offer.cta}</span></span> <span aria-hidden="true">→</span></a>
           </Magnetic>
         </div>
         <Link href={`/work/${next.slug}`} className="group mt-10 block" data-cursor="view">

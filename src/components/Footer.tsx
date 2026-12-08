@@ -4,7 +4,8 @@ import { bookingHref, site } from "@/content";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line pb-28 pt-16 md:pb-10">
+    <footer className="relative overflow-hidden border-t border-line">
+      <div data-footer-reveal className="pb-28 pt-16 md:pb-10">
       <div className="wrap grid gap-10 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="text-dim">Email</p>
@@ -31,8 +32,15 @@ export function Footer() {
         </div>
       </div>
       <Link href="/" aria-label={`${site.name}, back to top`} className="wrap mt-16 block">
-        <span className="display block whitespace-nowrap text-[clamp(56px,18.2vw,330px)] leading-[0.8] pb-[0.14em] text-fg/95" aria-hidden="true">{site.name}</span>
+        <span data-letters className="display flex whitespace-nowrap text-[clamp(56px,18.2vw,330px)] leading-[0.8] text-fg/95" aria-hidden="true">
+          {site.name.split("").map((c, i) => (
+            <span key={i} className="letter" style={{ "--i": i } as React.CSSProperties}>
+              <span>{c === " " ? "\u00a0" : c}</span>
+            </span>
+          ))}
+        </span>
       </Link>
+      </div>
     </footer>
   );
 }

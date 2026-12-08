@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { Words } from "./Words";
 
 // "Watch one lead become a job". The steps scroll past; the panel beside them (above them on
@@ -18,24 +15,11 @@ const steps = [
 
 const cols = ["New lead", "Contacted", "Booked", "Won"];
 
+// Static markup showing step 0; the motion engine plays the steps ([data-step-i], [data-at], [data-col], ...).
 export function LeadStory() {
-  const [step, setStep] = useState(0);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
-
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.i));
-      },
-      // Desktop: the middle of the screen. Phones: the middle of the space left under the panel.
-      { rootMargin: matchMedia("(min-width: 1024px)").matches ? "-48% 0px -48% 0px" : "-72% 0px -24% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
+  const step = 0;
   const on = (from: number, to = 99) => (step >= from && step <= to ? "on" : "");
-  const col = step <= 2 ? 0 : step === 3 ? 1 : step === 4 ? 2 : 3;
+  const col = 0;
 
   return (
     <section id="system" className="relative py-[clamp(90px,12vw,180px)]" aria-labelledby="story-title">
@@ -51,7 +35,7 @@ export function LeadStory() {
           <div className="stage relative overflow-hidden rounded-[22px] border border-line bg-night-2 shadow-[0_40px_120px_-40px_rgba(61,90,254,.35)]" data-step={step} aria-hidden="true">
             <div className="flex items-center justify-between border-b border-line px-4 py-3 text-[13px] text-dim md:px-5">
               <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-cobalt" />Lead timeline</span>
-              <span className="tabular-nums text-fg">{steps[step].t}</span>
+              <span data-clock className="tabular-nums text-fg">{steps[step].t}</span>
             </div>
 
             <div className="relative h-[clamp(150px,24svh,250px)] md:h-[260px]">
@@ -80,16 +64,17 @@ export function LeadStory() {
               <div data-at className={`absolute inset-4 md:inset-6 ${on(2)}`}>
                 <div className="grid h-full grid-cols-4 gap-1.5 md:gap-2.5">
                   {cols.map((c, i) => (
-                    <div key={c} className={`rounded-lg border p-1.5 transition-colors duration-500 md:p-2 ${i === col ? "border-cobalt/60 bg-cobalt/10" : "border-line bg-night"}`}>
+                    <div key={c} data-col className={`col rounded-lg border p-1.5 md:p-2 ${i === col ? "is-on" : ""}`}>
                       <p className="truncate text-[10px] font-medium text-dim md:text-[12px]">{c}</p>
                     </div>
                   ))}
                 </div>
                 <div
+                  data-card
                   className="absolute top-[34px] w-[calc(25%-6px)] transition-[left] duration-700 ease-[var(--ease-out-expo)] md:top-[40px] md:w-[calc(25%-8px)]"
                   style={{ left: `calc(${col * 25}% + ${col === 0 ? 0 : 2}px)` }}
                 >
-                  <div className={`rounded-md p-2 text-[11px] leading-tight shadow-lg md:text-[13px] ${col === 3 ? "bg-go text-night" : "bg-white text-night"}`}>
+                  <div className="lead-card rounded-md p-2 text-[11px] leading-tight text-night shadow-lg md:text-[13px]">
                     <b className="block">Jane M.</b>
                     <span className="opacity-70">Garage removal</span>
                     <span className="mt-1 block text-[10px] opacity-60 md:text-[11px]">Google Ads</span>
@@ -124,7 +109,7 @@ export function LeadStory() {
 
             <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-[12px] text-dim md:px-5">
               <span>Illustration of the system, not client data</span>
-              <span className="flex gap-1">{steps.map((_, i) => <span key={i} className={`h-1 w-4 rounded-full transition-colors ${i <= step ? "bg-cobalt" : "bg-line"}`} />)}</span>
+              <span className="flex gap-1">{steps.map((_, i) => <span key={i} data-bar className={`bar h-1 w-4 rounded-full ${i <= step ? "is-on" : ""}`} />)}</span>
             </div>
           </div>
         </div>
@@ -134,11 +119,8 @@ export function LeadStory() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              data-i={i}
-              className={`flex min-h-[62svh] flex-col justify-center transition-opacity duration-500 lg:min-h-[78svh] ${i === step ? "opacity-100" : "opacity-75"}`}
+              data-step-i={i}
+              className={`story-step flex min-h-[62svh] flex-col justify-center lg:min-h-[78svh] ${i === step ? "is-on" : ""}`}
             >
               <span className="text-[15px] font-medium tabular-nums text-[#8fa0ff]">{String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span>
               <h3 className="mt-3 text-[clamp(28px,3.2vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em]">{s.title}</h3>

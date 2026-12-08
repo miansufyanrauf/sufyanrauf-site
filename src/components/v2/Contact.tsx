@@ -1,5 +1,5 @@
 import { offer, site } from "@/content";
-import { LeadForm } from "../issue/LeadForm";
+import { LeadForm } from "./LeadForm";
 import { Words } from "./Words";
 
 // The booking section every "Book a free call" button falls back to (id="book").
