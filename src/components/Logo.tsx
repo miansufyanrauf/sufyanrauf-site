@@ -1,7 +1,7 @@
 // SR monogram, redrawn from Sufyan's logo concept. Inherits text colour; the blue bar is fixed.
 export function Logo({ className = "", title = "Sufyan Rauf" }: { className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 120 84" className={className} role="img" aria-label={title}>
+    <svg viewBox="0 0 120 84" className={className} {...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true })}>
       <g fill="none" stroke="currentColor" strokeWidth="13">
         <path d="M30 12 H96 A15 15 0 0 1 96 42 H67" />
         <path d="M30 12 A15 15 0 0 0 30 42 H50 A15 15 0 0 1 50 72" />

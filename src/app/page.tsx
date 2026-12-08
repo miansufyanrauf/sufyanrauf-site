@@ -1,18 +1,17 @@
 import { site, projects } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
-import { HalftoneDefs } from "@/components/issue/Bits";
-import { Cover } from "@/components/issue/Cover";
-import { Feature } from "@/components/issue/Feature";
-import { Comic } from "@/components/issue/Comic";
-import { Brands } from "@/components/issue/Brands";
-import { Gallery } from "@/components/issue/Gallery";
-import { Videos } from "@/components/issue/Videos";
-import { WorkIndex } from "@/components/issue/WorkIndex";
-import { Worksheet } from "@/components/issue/Worksheet";
-import { Classifieds } from "@/components/issue/Classifieds";
-import { Editor } from "@/components/issue/Editor";
-import { Ask } from "@/components/issue/Ask";
-import { BackCover } from "@/components/issue/BackCover";
+import { Hero } from "@/components/v2/Hero";
+import { Proof } from "@/components/v2/Proof";
+import { LeadStory } from "@/components/v2/LeadStory";
+import { Work } from "@/components/v2/Work";
+import { Pages } from "@/components/v2/Pages";
+import { Services } from "@/components/v2/Services";
+import { Statement } from "@/components/v2/Statement";
+import { About } from "@/components/v2/About";
+import { Process } from "@/components/v2/Process";
+import { Voices } from "@/components/v2/Voices";
+import { Faq } from "@/components/v2/Faq";
+import { Contact } from "@/components/v2/Contact";
 
 const itemList = {
   "@context": "https://schema.org",
@@ -25,19 +24,18 @@ export default function Home() {
   return (
     <main id="main">
       <JsonLd data={[itemList]} />
-      <HalftoneDefs />
-      <Cover />
-      <Brands />
-      <Feature />
-      <Worksheet />
-      <Comic />
-      <WorkIndex />
-      <Gallery />
-      <Videos />
-      <Classifieds />
-      <Editor />
-      <Ask />
-      <BackCover />
+      <Hero />
+      <Proof />
+      <LeadStory />
+      <Work />
+      <Pages />
+      <Services />
+      <Statement />
+      <About />
+      <Process />
+      <Voices />
+      <Faq />
+      <Contact />
     </main>
   );
 }

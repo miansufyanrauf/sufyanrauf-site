@@ -1,37 +1,38 @@
+import Link from "next/link";
 import { Clock, VisitorTime } from "./Clock";
-import { site } from "@/content";
+import { bookingHref, site } from "@/content";
 
-// Colophon, as printed at the back of a magazine.
 export function Footer() {
   return (
-    <footer className="relative bg-ink px-[var(--pad)] pb-24 pt-10 text-[#9d968a] min-[900px]:pb-10">
-      <div className="mono grid gap-6 border-t border-[#3a3633] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative overflow-hidden border-t border-line pb-28 pt-16 md:pb-10">
+      <div className="wrap grid gap-10 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p>Write to</p>
-          <a href={`mailto:${site.email}`} className="ul mt-2 block text-paper normal-case tracking-normal text-[15px] font-sans">{site.email}</a>
+          <p className="text-dim">Email</p>
+          <a href={`mailto:${site.email}`} className="link mt-2 inline-block">{site.email}</a>
         </div>
         <div>
-          <p>Printed in {site.city}</p>
-          <p className="mt-2 text-paper"><Clock zone={site.timeZone} /> there</p>
-          <p className="mt-1"><VisitorTime /></p>
+          <p className="text-dim">Local time in {site.city}</p>
+          <p className="mt-2"><Clock zone={site.timeZone} /></p>
+          <p className="mt-1 text-dim"><VisitorTime /></p>
         </div>
         <div>
-          <p>{site.socials.length ? "Elsewhere" : "Based in"}</p>
+          <p className="text-dim">{site.socials.length ? "Elsewhere" : "Based in"}</p>
           {site.socials.length ? (
             <ul className="mt-2 flex flex-wrap gap-x-4">
-              {site.socials.map((s) => (
-                <li key={s.href}><a className="ul text-paper" href={s.href} rel="me noopener">{s.label}</a></li>
-              ))}
+              {site.socials.map((s) => <li key={s.href}><a className="link" href={s.href} rel="me noopener">{s.label}</a></li>)}
             </ul>
           ) : (
-            <p className="mt-2 text-paper">{site.city}, {site.country}</p>
+            <p className="mt-2">{site.city}, {site.country}</p>
           )}
         </div>
         <div className="lg:text-right">
-          <p>© {new Date().getFullYear()} {site.fullName}</p>
-          <a href="#main" className="ul mt-2 inline-block text-paper">Back to the cover</a>
+          <a href={bookingHref} data-book="footer" className="link">Book a free call</a>
+          <p className="mt-2 text-dim">© {new Date().getFullYear()} {site.fullName}</p>
         </div>
       </div>
+      <Link href="/" aria-label={`${site.name}, back to top`} className="wrap mt-16 block">
+        <span className="display block whitespace-nowrap text-[clamp(56px,18.2vw,330px)] leading-[0.8] pb-[0.14em] text-fg/95" aria-hidden="true">{site.name}</span>
+      </Link>
     </footer>
   );
 }

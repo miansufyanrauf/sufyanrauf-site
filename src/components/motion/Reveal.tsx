@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { getGsap, prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
+import { getGsap } from "@/lib/gsap";
 
 type Props = {
   lines: string[];

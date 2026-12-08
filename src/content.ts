@@ -28,7 +28,7 @@ export const site = {
 export const bookingHref = "/#book";
 
 export const offer = {
-  cta: "Get a free lead-leak check",
+  cta: "Book a free call",
   short: "Free lead-leak check",
   body: "Send me your website and I'll show you, on a short call, where your enquiries are getting lost and what to fix first. You keep the plan, even if we never work together.",
 };
@@ -73,6 +73,9 @@ export type Project = {
   before?: Flow;
   after: Flow;
   tags: string[];
+  // Real screenshot of the live work. frame: show it inside a browser frame (raw screenshots only).
+  shot?: { src: string; w: number; h: number; alt: string; frame?: boolean };
+  logo?: string;
 };
 
 export const projects: Project[] = [
@@ -189,6 +192,8 @@ export const projects: Project[] = [
     result: { big: "$80K+", small: "in revenue for the business in 90 days" },
     after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
     tags: ["Paid ads", "Web design", "CRO", "CRM"],
+    shot: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, frame: true, alt: "Cabinets Liquidators homepage: Transform your kitchen with premium cabinets built to last, with a Book us today button" },
+    logo: "/images/clients/cabinets-liquidators.webp",
   },
   {
     slug: "excelerate-you",
@@ -202,6 +207,8 @@ export const projects: Project[] = [
     result: { big: "$110K+", small: "in revenue and 200+ clients for the business in 120 days" },
     after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
     tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
+    shot: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop: The obvious secret to starting and growing a successful business" },
+    logo: "/images/clients/accelerate-you.webp",
   },
   {
     slug: "done-by-one",
@@ -215,6 +222,8 @@ export const projects: Project[] = [
     result: { big: "$70K+", small: "in revenue in 2 months, with 150+ clients and 60%+ repeat clients" },
     after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
     tags: ["Branding", "Funnels", "CRM", "Automation"],
+    shot: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, frame: true, alt: "Done By One demo booking page: Book your live demo today, with a calendar to pick a day" },
+    logo: "/images/clients/done-by-one.webp",
   },
 ];
 
@@ -322,7 +331,7 @@ export const gallery: { src: string; w: number; h: number; alt: string; kind: st
 ];
 
 // While there are no videos yet, show empty frames so the space is visible. Set to false to hide the section instead.
-export const showVideoPlaceholders = true;
+export const showVideoPlaceholders = false;
 
 // Client video testimonials. Each one replaces an empty frame.
 // Each entry: a short vertical MP4 in /public/videos (or any https URL) plus a poster image.
