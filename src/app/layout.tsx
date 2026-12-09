@@ -4,14 +4,28 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./x.css";
 import { site, projects } from "@/content";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 
 const hanken = localFont({
   src: "../fonts/hanken-grotesk-latin-wght-normal.woff2",
   variable: "--font-hanken",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+const mono = localFont({
+  src: "../fonts/geist-mono-variable.woff2",
+  variable: "--font-xmono",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+});
+// Geist for headlines and reading: the same family as the Geist Mono labels.
+const display = localFont({
+  src: "../fonts/geist-latin-wght.woff2",
+  variable: "--font-xdisplay",
   weight: "100 900",
   display: "swap",
   adjustFontFallback: "Arial",
@@ -38,20 +52,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: `${site.name}, ${site.role}: 64+ companies across 7 countries` }],
     locale: "en",
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/images/og.jpg"],
+    images: ["/og/home.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080b",
+  themeColor: "#050608",
   colorScheme: "dark",
 };
 
@@ -67,13 +81,12 @@ const personLd = {
   email: `mailto:${site.email}`,
   image: `${site.url}/images/me.jpg`,
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
-  worksFor: { "@type": "Organization", name: "Graydots", url: "https://graydots.com" },
   knowsAbout: ["Lead generation", "GoHighLevel", "Google Ads", "Meta Ads", "Marketing automation", "Funnels", "CRM"],
+  sameAs: [site.linkedin, site.upwork],
   hasCredential: [
     "HubSpot Digital Marketing certification",
     "HubSpot Social Media Marketing certification",
   ].map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
-  sameAs: site.socials.map((s) => s.href),
 };
 
 const serviceLd = {
@@ -84,10 +97,10 @@ const serviceLd = {
   url: site.url,
   description: site.description,
   email: site.email,
-  image: `${site.url}/images/og.jpg`,
+  image: `${site.url}/og/home.jpg`,
   founder: { "@id": `${site.url}/#person` },
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
-  areaServed: ["AU", "US", "GB", "CA", "PK"].map((c) => ({ "@type": "Country", name: c })),
+  areaServed: ["United States", "Canada", "United Kingdom", "Australia", "Netherlands", "United Arab Emirates", "Pakistan"].map((name) => ({ "@type": "Country", name })),
   serviceType: ["Google Ads management", "Meta Ads management", "GoHighLevel CRM setup", "Marketing automation", "Website and funnel design"],
   knowsAbout: projects.flatMap((p) => p.tags).filter((t, i, a) => a.indexOf(t) === i),
 };
@@ -97,7 +110,7 @@ const boot = `(function(){var h=document.documentElement;h.classList.add('js');t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${hanken.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${hanken.variable} ${instrument.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
@@ -106,16 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <JsonLd data={[personLd, serviceLd]} />
-        <div id="loader" aria-hidden="true">
-          <div className="loader-name">{site.name}</div>
-          <div className="loader-count" />
-          <div className="loader-bar" />
-        </div>
-        <div id="curtain" aria-hidden="true" />
-        <Header />
         {children}
-        <Footer />
-        <div className="cursor" aria-hidden="true" />
         <Script src="/motion/engine.js" strategy="afterInteractive" />
         <Analytics />
         <CalBooking />

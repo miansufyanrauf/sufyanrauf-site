@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75, 85],
   },
+  async redirects() {
+    return [
+      { source: "/preview", destination: "/", permanent: true },
+      { source: "/preview/work/:slug", destination: "/work/:slug", permanent: true },
+      { source: "/work/forged-demolition", destination: "/work/forge-demolition", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

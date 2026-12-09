@@ -164,7 +164,7 @@
 
   /* ---------- Page transitions: a curtain closes, the next page opens it ---------- */
   function leave(url) {
-    if (reduce) { location.href = url; return; }
+    if (reduce || !D.getElementById("curtain")) { location.href = url; return; }
     H.classList.add("leaving");
     setTimeout(function () { location.href = url; }, 620);
   }

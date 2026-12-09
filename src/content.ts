@@ -8,24 +8,28 @@ export const site = {
   url: "https://sufyanrauf.com",
   title: "Sufyan Rauf | Lead Generation, GoHighLevel CRM & Google Ads Specialist",
   description:
-    "Sufyan Rauf builds the system that turns ad clicks into customers: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. Clients in Australia, the US, the UK and Canada.",
+    "Sufyan Rauf builds the system that turns ad clicks into booked calls and sales: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. 64+ companies across 7 countries.",
   pitch: "I build the system that turns your ad clicks into customers.",
   headline: "Your ads are working. Your follow-up isn't.",
   subhead:
     "Google and Meta ads, websites, GoHighLevel CRM and instant follow-up, built as one system. You work with me directly.",
-  email: "sufyan@getsufyanrauf.com",
+  email: "hello@sufyanrauf.com",
   // Cal.com booking page. Every "book" button opens it as a popup; the contact section embeds it inline.
   cal: { link: "sufyanrauf/chat", url: "https://cal.com/sufyanrauf/chat", namespace: "chat" },
   city: "Islamabad",
   country: "Pakistan",
   timeZone: "Asia/Karachi",
-  // TODO(Sufyan): add profile links (LinkedIn, Upwork, ...). Empty entries are hidden.
-  socials: [] as { label: string; href: string }[],
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/miansufyanrauf" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~019454b48a20aefa4e" },
+  ] as { label: string; href: string }[],
+  upwork: "https://www.upwork.com/freelancers/~019454b48a20aefa4e",
+  linkedin: "https://www.linkedin.com/in/miansufyanrauf",
 };
 
 // Every "book" button carries data-book: with JavaScript it opens the Cal.com popup,
 // without it the link falls back to the booking section at the bottom of the home page.
-export const bookingHref = "/#book";
+export const bookingHref = "/#book-call";
 
 export const offer = {
   cta: "Book a free call",
@@ -46,7 +50,7 @@ export const proof = {
     { n: "5" },
     { t: " countries." },
   ],
-  countries: ["Australia", "United States", "United Kingdom", "Canada", "Pakistan"],
+  countries: ["United States", "Canada", "United Kingdom", "Australia", "Netherlands", "UAE", "Pakistan"],
 };
 
 export const credentials = [
@@ -135,48 +139,47 @@ export const projects: Project[] = [
     sector: "Demolition",
     where: "Australia",
     accent: "#FFB238",
-    dek: "Lost enquiries found and fixed, ads relaunched",
+    dek: "Lead system set up from scratch, leads from Google Ads",
     summary:
-      "The website form had silently stopped sending enquiries. I fixed it, wired it straight into GoHighLevel, relaunched Google Ads, added Meta Ads and set up a Monday lead report.",
+      "I set up the lead system from scratch. The website form had silently stopped sending enquiries, so I fixed it, wired it straight into GoHighLevel, ran Google Ads and set up a Monday lead report. Every lead comes from Google Ads.",
     problem:
       "A broken reCAPTCHA meant the website form looked fine but never delivered. Enquiries were being lost and nobody knew.",
     work: [
       "Found and fixed the broken reCAPTCHA on the website form",
       "Connected the form straight into GoHighLevel by webhook",
-      "Relaunched Google Ads",
-      "Added Meta Ads",
+      "Set up and ran Google Ads",
       "Set up a Monday lead report",
     ],
-    result: { big: "~34", small: "quote requests and calls a month" },
-    stats: [{ n: "~34", t: "quote requests and calls a month" }],
+    result: { big: "~34", small: "quote requests and calls a month, from Google Ads" },
+    stats: [{ n: "~34", t: "quote requests and calls a month, from Google Ads" }],
     before: [{ label: "Website form" }, { label: "Broken reCAPTCHA", bad: true }, { label: "Enquiries lost", bad: true }],
     after: [
-      { label: "Google + Meta ads" },
+      { label: "Google Ads" },
       { label: "Form" },
       { label: "Webhook" },
       { label: "GoHighLevel" },
       { label: "Monday lead report" },
     ],
-    tags: ["Google Ads", "Meta Ads", "GoHighLevel", "Webhooks", "Reporting"],
+    tags: ["Google Ads", "GoHighLevel", "Webhooks", "Reporting"],
   },
   {
-    slug: "forged-demolition",
-    name: "Forged Demolition",
+    slug: "forge-demolition",
+    name: "Forge Demolition",
     sector: "Demolition",
     where: "Australia",
     accent: "#FF7A59",
-    dek: "Full lead system: ads, CRM pipeline, automated follow-up",
+    dek: "Lead system set up from scratch, leads from Google Ads",
     summary:
-      "The same lead system as Monash: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold.",
+      "I set up the lead system from scratch: Google Ads bringing in quote requests, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold. Every lead comes from Google Ads.",
     work: [
-      "Ran the ads that bring in enquiries",
+      "Set up and ran the Google Ads that bring in quote requests",
       "Built the GoHighLevel pipeline",
       "Set up automated follow-up for every new lead",
     ],
-    result: { big: "~60", small: "leads a month" },
-    stats: [{ n: "~60", t: "leads a month" }],
-    after: [{ label: "Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
-    tags: ["Ads", "GoHighLevel", "Automation"],
+    result: { big: "60", small: "quote requests a month, from Google Ads" },
+    stats: [{ n: "60", t: "quote requests a month, from Google Ads" }],
+    after: [{ label: "Google Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
+    tags: ["Google Ads", "GoHighLevel", "Automation"],
   },
   {
     slug: "smog-king",
@@ -184,18 +187,20 @@ export const projects: Project[] = [
     sector: "Automotive education",
     where: "United States",
     accent: "#ff9f2e",
-    dek: "Whole GoHighLevel account audited and rebuilt",
+    dek: "GoHighLevel account and organic funnels built from day one",
     summary:
-      "A coach who helps students open their own smog check stations, through courses and mentorship. Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
+      "A coach who helps students open their own smog check stations, through courses and mentorship. I built the GoHighLevel account from day one and the organic funnels that feed it, mapped and rebuilt every workflow as it grew, and wrote the SMS and email copy for the phone setter, DM setter and closer.",
     work: [
-      "Audited and mapped every workflow in the account",
+      "Built the GoHighLevel account from day one",
+      "Built the organic funnels that capture the leads",
+      "Mapped every workflow in the account",
       "Rebuilt the workflows into a clean structure",
       "Rewrote SMS and email copy for the phone setter, DM setter and closer",
     ],
-    result: { big: "6,383", small: "leads in the GoHighLevel account I ran" },
+    result: { big: "6,383", small: "leads captured through the CRM and organic funnels I built" },
     before: [{ label: "Unmapped workflows", bad: true }],
     after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
-    tags: ["GoHighLevel", "Workflows", "SMS and email copy"],
+    tags: ["GoHighLevel", "Organic funnels", "Workflows", "SMS and email copy"],
   },
   {
     slug: "rouge-ink-ora-studios",
@@ -271,7 +276,7 @@ export const process = [
 export const faq = [
   {
     q: "Who do you work with?",
-    a: "Businesses that grow through enquiries, calls, bookings and online sales: coaching and course businesses, SaaS, e-commerce, solar, real estate, finance, legal document services and trades. Clients in Australia, the US, the UK, Canada and Pakistan.",
+    a: "Businesses that grow through enquiries, calls, bookings and online sales: coaching and course businesses, SaaS, e-commerce, solar, real estate, finance, legal document services, demolition and trades. 64+ companies across the US, Canada, the UK, Australia, the Netherlands, the UAE and Pakistan.",
   },
   {
     q: "I'm in Australia or the US. Is the time difference a problem?",

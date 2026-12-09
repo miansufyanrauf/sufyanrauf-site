@@ -5678,3 +5678,148 @@ html:not(.js) .x-map-cc li {
 .x .x-notes-list button em {
   color: #66686d;
 }
+
+/* Stat art: a project's real result as type, for projects without a screenshot */
+.x-wm-stat {
+  display: grid;
+  place-items: center;
+}
+.x-stat-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9% 10%;
+  color: #0d0e10;
+  overflow: hidden;
+}
+.x-cs-stage .x-stat-art {
+  color: #f3f2ee;
+}
+.x-stat-art b {
+  position: relative;
+  font-family: var(--display);
+  font-size: clamp(64px, 7.4vw, 132px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.x-cs-stage .x-stat-art b {
+  font-size: clamp(80px, 13vw, 220px);
+}
+.x-stat-k,
+.x-stat-s {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.x-stat-k {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #0d0e10;
+  color: #fff;
+}
+.x-stat-s {
+  max-width: 30ch;
+  line-height: 1.5;
+}
+.x-cs-stage .x-stat-s {
+  font-size: 12px;
+  color: #d6d6d2;
+}
+.x-stat-rings {
+  position: absolute;
+  right: -18%;
+  top: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+}
+.x-stat-rings i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: x-stat-ring 4.5s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.x-stat-rings i:nth-child(2) { animation-delay: 1.5s; }
+.x-stat-rings i:nth-child(3) { animation-delay: 3s; }
+@keyframes x-stat-ring {
+  0% { transform: scale(0.15); opacity: 0.55; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+.x-cs-stage.x-wm-stat {
+  aspect-ratio: 21 / 9;
+}
+@media (max-width: 767px) {
+  .x-cs-stage.x-wm-stat {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-stat-rings i {
+    animation: none;
+  }
+}
+
+/* Contact and footer: profile links */
+.x-ct-social {
+  display: flex;
+  gap: 18px;
+}
+.x-ct-social a,
+.x-foot-links a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.3s, color 0.3s;
+}
+.x-ct-social a:hover,
+.x-foot-links a:hover {
+  text-decoration-color: var(--amber);
+  color: var(--amber);
+}
+.x-foot-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
+}
+.x-foot-links .x-top {
+  text-decoration: none;
+}
+.x-ext {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+}
+.x-ext svg {
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 4px;
+  rotate: -45deg;
+  vertical-align: -0.05em;
+}
+.x-ext:hover {
+  color: var(--amber);
+}
+@media (max-width: 767px) {
+  .x-foot-links {
+    justify-content: center;
+  }
+}
+
+.x-wcard .x-stat-k {
+  display: none;
+}
+.x-wcard .x-stat-art {
+  padding-top: 17%;
+}

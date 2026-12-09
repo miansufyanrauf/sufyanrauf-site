@@ -1,5 +1,5 @@
 import { bookingHref, projects, type Project } from "@/content";
-import { Arrow, CrmMock, Foot, Line, Mono, Nav } from "./XPage";
+import { Arrow, Foot, Line, Mono, Nav } from "./XPage";
 
 /*
  * A case study in the new design. Same chapters as the homepage: dark title, light results,
@@ -13,8 +13,8 @@ const niche: Record<string, string> = {
   "excelerate-you": "Coaching",
   "cabinets-liquidators": "Retail",
   "done-by-one": "SaaS",
-  "monash-demolition": "Construction",
-  "forged-demolition": "Construction",
+  "monash-demolition": "Demolition",
+  "forge-demolition": "Demolition",
   "smog-king": "Automotive education",
   "rouge-ink-ora-studios": "Tattoo studio",
   "next-lvl-peptides": "E-commerce",
@@ -44,11 +44,7 @@ function Media({ p }: { p: Project }) {
       </div>
     );
   }
-  return (
-    <div className="x-cs-stage x-wm-flow" style={css({ "--ac": p.accent })}>
-      <CrmMock />
-    </div>
-  );
+  return null;
 }
 
 export function XCase({ slug }: { slug: string }) {
@@ -72,7 +68,7 @@ export function XCase({ slug }: { slug: string }) {
         {/* Title */}
         <section className="x-cs-hero x-dark" aria-labelledby="x-title">
           <div className="x-cs-top">
-            <a href="/preview#work" className="x-cs-back"><Arrow /> All work</a>
+            <a href="/#work" className="x-cs-back"><Arrow /> All work</a>
             <Mono className="x-note-niche x-cs-niche">{niche[p.slug] ?? p.sector}</Mono>
           </div>
           <h1 id="x-title" className="x-cs-h1" data-x-split>
@@ -84,7 +80,7 @@ export function XCase({ slug }: { slug: string }) {
             </dl>
             <p className="x-cs-sum">{p.summary}</p>
           </div>
-          <div className="x-cs-media" data-x-reveal-img><Media p={p} /></div>
+          {p.shot && <div className="x-cs-media" data-x-reveal-img><Media p={p} /></div>}
         </section>
 
         {/* Results */}
@@ -147,11 +143,11 @@ export function XCase({ slug }: { slug: string }) {
           <p className="x-lede x-dim">Start with a free lead-leak audit, website mockup, CRM review or automation plan. You keep it either way.</p>
           <div className="x-cs-cta-row">
             <a href={bookingHref} data-book="x_case" className="x-hero-btn" data-x-mag><span>Book a free call</span><Arrow /></a>
-            <Line href="/preview#contact">See the free starting points</Line>
+            <Line href="/#contact">See the free starting points</Line>
           </div>
         </section>
 
-        <a href={`/preview/work/${next.slug}`} className="x-cs-next x-dark" data-x-cursor="Next">
+        <a href={`/work/${next.slug}`} className="x-cs-next x-dark" data-x-cursor="Next">
           <Mono className="x-dim">Next case · {niche[next.slug] ?? next.sector}</Mono>
           <span className="x-cs-next-n">{next.name} <Arrow /></span>
           {next.result && <span className="x-cs-next-r">{next.result.big} {next.result.small}</span>}

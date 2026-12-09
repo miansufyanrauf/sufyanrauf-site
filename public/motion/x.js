@@ -1,5 +1,5 @@
 /*
- * sufyanrauf.com next version (/preview). Plain JS, no build step.
+ * sufyanrauf.com motion. Plain JS, no build step.
  * - Hero and contact: a field of short lines. Move to stir it; hold and release to launch a lead (a blast plus an amber streak).
  * - Rotating last word in the hero, split and blur text reveals, scroll-scrubbed statement, velocity marquee.
  * - Stripe wipes between dark and light chapters, a curved ribbon of builds.
@@ -796,18 +796,16 @@
   })();
 
 
-  /* ---------- Reach map: beams from Islamabad to every client company, counter climbs as they land ---------- */
+  /* ---------- Reach map: beams from Islamabad to the seven client countries, which light up as they land ---------- */
   (function () {
     var card = $("[data-x-map]");
     if (!card) return;
     var cv = $("canvas", card), ctx = cv.getContext("2d"), nEl = $("[data-x-map-n]", card);
-    var M = {"W":158,"H":54,"land":"AACAH/MH4P8HAIAAINj/////H4D//79BGQf8PwAA/g/E3f//////L/////+FD/8BAMD/5//+///////j////v+mBD/AA+H7/////////f/7///8DBsABAIDP//////////8PPvz/f4AHAAAA4Af/////////EQAG/P8/4A8AAEDA+P///////wAHAAD8/3/4BwAAMBz///////8P4AAAAPz/f/8HAACP/////////x8YAAAA/////wAAAPf/////////CwAAAAD+///FAAAA//////////8AAAAAwP///wEAAOD/f5//////nwAAAADw//9/AAAA8PvB+/////8DAAAAAPz//wMAAMBPeeD8////PwgAAAAA//9/AAAA8JD2f////38HAQAAAID//w8AAAA8EPmf////DwEAAAAA4P//AwAAAPAB4P////9HDAAAAADg/z8AAACAfwD8/////yEAAAAAAOj/BwAAAPD/XP//////AAAAAAAA/AcCAAAA/P//7////z8AAAAAAAD8gAAAAMD//+/n////BwAAAAAAAD4gAAAA8P//+wv+//8CAAAAAAAADwwAAAD+///9D///DwAAAAAAAMBjGAAAgP//f/+BP34BAAAAAAAAwA8CAADg//+/P8CDHwgAAAAAAABAD0AAAPj//88DcIAPAgAAAAAAAIADAAAA/v//NwAc4IMBAAAAAAAAgGAAAID///8jAAboAAAAAAAAAABA/QEAwP///weAABAgAAAAAAAAAID/AADg////AYAAAAgAAAAAAAAA4P8BALD4/z8AAFAgAAAAAAAAAAD4fwAAAPj/BwAACA4AAAAAAAAAAP8fAAAA/v8AAADGWwAAAAAAAADA/z8AAID/HwAAAHdCAAAAAAAAAPD/fwAA4P8DAACAkeADAAAAAAAA/P8/AADw/wAAAEAA6AUAAAAAAAD//w8AAPw/AAAAgBGQAAAAAAAAgP//AwAA/h8AAAAAAAAAAAAAAADA/38AAMD/BwAAAAAwAgAAAAAAAPD/HwAA8P8RAAAAgI8AAAAAAAAA8P8HAAD8PwcAAADgfwAAAAAAAAD8/wAAAP+HAQAAAPwfAAAAAAAAAP4/AACA/zAAAADg/w8IAAAAAADA/wMAAOA/DAAAAPz/BwAAAAAAAPA/AAAA+AcAAAAA//8DAAAAAAAA/A8AAAD8AQAAAMD//wAAAAAAAAD/AwAAAD8AAAAA4P8/AAAAAAAAwH8AAACABwAAAAB4+A8AAAAAAADwCwAAACAAAAAAAAL4AQAAAAAAAP4BAAAAAAAAAAAAAHwAAAAAAACADwAAAAAAAAAAAAAAAIABAAAAAOABAAAAAAAAAAAAAAADIAAAAAAAeAAAAAAAAAAAAAAAAAAEAAAAAAAPAAAAAAAAAAAAAAAAwAA=","home":2795,"c":{"us":[1601,2396,2409,2393,2550,2565,2710,2560,1763,1934,1927,2395,2239,2242,2566,2237,2407],"ca":[1453,1454,1292,1282,1135,1287,1308,1450,1148,1444],"uk":[1339,1498,1497,1022,1181,1496,1180,1338],"au":[6455,7565,7724,6615,6458,7238,7882,7246,7568,6774,7564,6927,7245,7090],"pk":[2795,3266,2794,2637,3425,2638,3106,2953,3265,3267,3110,3109,3108,3426,3107]}};
-    var W = M.W, H = M.H, raw = atob(M.land), land = [];
+    var M = {"W":158,"H":54,"land":"/AP0//8/4P8HAIAAINj/////H8D////vvx/8PwAA/g/E3f////////////+PH/8BAMD/5//+//////////////uDD/AA+H7/////////f/7///9Hf8ABAIDP///////////Pf////4A3AAAA4Af/////////EQAH/P//4B8AAODA+P///////wAHeAD+///9DwAAOBz///////8P4AABAP////8HAADf/////////x8YAAAA/////wEAAPf/////////CwAAAID////vAAAA//////////8AAAAAwP///28AAOD/f5//////nwAAAADw////AQAA8PvB+/////8DAAAAAP7//wcAAMBPeeD8////PwgAAAAA////AAAA8JD2f////38HAQAAAMD//x8AAAA8EPmf////DwEAAAAA4P//AwAAAPAB4P////9HDAAAAADw/38AAACAfwD8/////yEAAAAAAOj/DwAAAPD/XP//////AAAAAAAA/L8DAAAA/P//7////z8AAAAAAAD8gAAAAMD//+/n////BwAAAAAAAD4gAAAA8P//+8////8CAAAAAAAADwwAAAD+///9D///DwAAAIAAAMBjGAAAgP//f/+BP34BAAAAAAAAwA8CAADg//+/P8CDHwgAAAAAAABAD0AAAPj//88DcIAPAgAAAAAAAIADAAAA/v//NwAc4IMBAAAAAAAAgGAAAID///8jAAboAAAAAAAAAABA/QEAwP///weAABAgAAAAAAAAAID/AADg////AYAAAAgAAAAAAAAA4P8BALD4/z8AAFAgAAAAAAAAAAD4fwAAAPj/BwAACA4AAAAAAAAAAP8fAAAA/v8AAADGWwAAAAAAAADA/z8AAID/HwAAAHdCAAAAAAAAAPD/fwAA4P8DAACAkeADAAAAAAAA/P8/AADw/wAAAEAA6AUAAAAAAAD//w8AAPw/AAAAgBGQAAAAAAAAgP//AwAA/h8AAAAAQAkAAAAAAADA/38AAMD/BwAAAAB4AwAAAAAAAPD/HwAA8P8RAAAAgN8BAAAAAAAA8P8HAAD8PwcAAADwfwAAAAAAAAD8/wAAAP+HAQAAAP8/AAAAAAAAAP4/AACA/zAAAADw/x8IAAAAAADA/wMAAOA/DAAAAPz/DwAAAAAAAPA/AAAA+AcAAAAA//8DAAAAAAAA/A8AAAD8AQAAAMD//wEAAAAAAAD/AwAAAD8AAAAA8P8/AAAAAAAAwH8AAACABwAAAAD4/Q8AAAAAAADwCwAAACAAAAAAAAf+AQAAAAAAAP4BAAAAAAAAAAAAAH4AAAAAAACADwAAAAAAAAAAAAAADoABAAAAAOABAAAAAAAAAAAAAAADIAAAAAAAeAAAAAAAAAAAAAAAwAAEAAAAAAAPAAAAAAAAAAAAAAAAwAA=","home":2795,"k":{"us":{"c":[2,3,4,5,6,7,8,9,158,159,160,161,162,163,164,165,166,167,168,169,170,316,317,318,319,320,321,322,323,324,325,326,327,328,474,475,476,477,478,479,480,481,482,483,484,485,486,633,634,635,636,637,638,639,640,641,642,643,644,790,791,792,793,794,795,796,797,798,800,801,802,803,804,952,953,954,962,963,964,1107,1108,1109,1110,1121,1122,1123,1264,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1616,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,1769,1770,1771,1772,1773,1774,1775,1776,1782,1783,1916,1917,1918,1919,1920,1921,1922,1923,1924,1925,1926,1927,1928,1929,1930,1931,1932,1933,1934,1937,1938,1939,1940,1941,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2232,2233,2234,2235,2236,2237,2238,2239,2240,2241,2242,2243,2244,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2390,2391,2392,2393,2394,2395,2396,2397,2398,2399,2400,2401,2402,2403,2404,2405,2406,2407,2408,2409,2410,2411,2412,2549,2550,2551,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2568,2569,2708,2709,2710,2711,2712,2713,2714,2715,2716,2717,2718,2719,2720,2721,2722,2723,2724,2725,2726,2869,2870,2871,2872,2873,2874,2875,2876,2877,2878,2879,2880,2881,2882,2883,3030,3031,3032,3033,3034,3035,3036,3037,3039,3040,3041,3191,3199,3357,3639],"t":2402},"ca":{"c":[18,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,189,190,191,192,193,194,195,196,197,199,200,201,202,203,204,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,359,360,361,362,363,364,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,515,516,517,518,519,520,521,644,645,646,647,648,649,650,651,652,653,654,655,656,657,658,659,660,661,662,663,664,665,666,670,672,673,674,675,676,677,678,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822,823,831,832,833,834,836,837,963,964,965,966,967,968,969,970,971,972,973,974,975,976,977,978,979,980,981,982,983,989,990,991,992,993,994,995,996,1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138,1139,1140,1141,1142,1143,1144,1146,1147,1148,1149,1150,1151,1152,1153,1154,1155,1280,1281,1282,1283,1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299,1300,1301,1302,1303,1304,1305,1306,1307,1308,1309,1310,1311,1312,1313,1314,1440,1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1469,1470,1471,1472,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616,1617,1618,1619,1620,1621,1622,1623,1624,1625,1626,1627,1629,1630,1631,1775,1776,1777,1778,1779,1780,1781,1782,1783,1784,1785,1786,1787,1789,1790,1935,1936,1937,1938,1939,1941,1942,1943,1944,2092,2093,2094],"t":1936},"uk":{"c":[1021,1022,1023,1179,1180,1181,1338,1339,1340,1496,1497,1498],"t":1339},"au":{"c":[5982,5984,5987,6139,6140,6141,6142,6144,6145,6295,6296,6297,6298,6299,6300,6302,6303,6304,6452,6453,6454,6455,6456,6457,6458,6459,6460,6461,6462,6608,6609,6610,6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,6764,6765,6766,6767,6768,6769,6770,6771,6772,6773,6774,6775,6776,6777,6778,6779,6780,6922,6923,6924,6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935,6936,6937,6938,6939,7080,7081,7082,7083,7084,7085,7086,7087,7088,7089,7090,7091,7092,7093,7094,7095,7096,7097,7238,7239,7240,7241,7242,7243,7244,7245,7246,7247,7248,7249,7250,7251,7252,7253,7254,7255,7256,7396,7397,7398,7399,7400,7401,7402,7403,7404,7405,7406,7407,7408,7409,7410,7411,7412,7413,7555,7556,7557,7558,7559,7560,7562,7563,7564,7565,7566,7567,7568,7569,7570,7571,7712,7713,7714,7721,7722,7723,7724,7725,7726,7727,7728,7881,7882,7883,7884,7885,7886,8041,8042,8043,8200,8201,8358,8359],"t":7568},"nl":{"c":[1342,1343,1500],"t":1342},"ae":{"c":[3418,3419,3576,3577],"t":3419},"pk":{"c":[2637,2638,2639,2794,2795,2796,2950,2951,2952,2953,2954,3106,3107,3108,3109,3110,3111,3264,3265,3266,3267,3268,3422,3423,3424,3425,3426],"t":2795}}};
+    var W = M.W, H = M.H, raw = atob(M.land), land = [], hi = {};
     for (var i = 0; i < W * H; i++) if ((raw.charCodeAt(i >> 3) >> (i & 7)) & 1) land.push(i);
-    var clients = [];
-    ["us", "uk", "au", "ca", "pk"].forEach(function (k) { M.c[k].forEach(function (idx) { clients.push({ k: k, i: idx, h: (idx * 7919) % 211 }); }); });
-    // interleave countries so the beams sweep the globe instead of one country at a time
-    clients.sort(function (a, b) { return a.h - b.h; });
+    var order = ["us", "uk", "au", "ca", "nl", "ae", "pk"], C = [];
+    order.forEach(function (k, n) { C.push({ k: k, t: M.k[k].t, cells: M.k[k].c, n: n }); M.k[k].c.forEach(function (c) { hi[c] = k; }); });
     var home = M.home, cell = 1, dpr = 1, cw = 0, ch = 0, t0 = 0, run = false, raf = 0, mx = -1e3, my = -1e3, started = false;
     var chips = {};
     $$("[data-cc]", card).forEach(function (c) { chips[c.getAttribute("data-cc")] = c; });
@@ -819,60 +817,71 @@
       cv.style.height = ch + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    var STEP = 70, FLY = 950, pings = [];
+    var STEP = 420, FLY = 1150, TOTAL = 400 + STEP * (C.length - 1) + FLY, pings = [];
     function curve(a, b, k) {
       var d = Math.hypot(b[0] - a[0], b[1] - a[1]);
       var cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - d * 0.32, u = 1 - k;
       return [u * u * a[0] + 2 * u * k * cx + k * k * b[0], u * u * a[1] + 2 * u * k * cy + k * k * b[1]];
     }
     function beam(a, b, p, rgb, w) {
-      var s = Math.max(0, p - 0.28);
-      for (var j = 0; j < 14; j++) {
-        var p1 = curve(a, b, s + (p - s) * (j / 14)), p2 = curve(a, b, s + (p - s) * ((j + 1) / 14));
-        ctx.strokeStyle = "rgba(" + rgb + "," + (((j + 1) / 14) * 0.9).toFixed(3) + ")";
+      var s = Math.max(0, p - 0.3);
+      for (var j = 0; j < 16; j++) {
+        var p1 = curve(a, b, s + (p - s) * (j / 16)), p2 = curve(a, b, s + (p - s) * ((j + 1) / 16));
+        ctx.strokeStyle = "rgba(" + rgb + "," + (((j + 1) / 16) * 0.95).toFixed(3) + ")";
         ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
       }
       var h = curve(a, b, p);
-      ctx.fillStyle = "rgb(" + rgb + ")"; ctx.beginPath(); ctx.arc(h[0], h[1], w * 1.6, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "rgb(" + rgb + ")"; ctx.beginPath(); ctx.arc(h[0], h[1], w * 1.7, 0, 6.283); ctx.fill();
     }
     var AMB = "255,159,46", WHT = "243,242,238";
+    function landedAt(k) { var c = C[order.indexOf(k)]; return 400 + c.n * STEP + FLY; }
     function frame(now) {
       var t = reduce ? 1e9 : now - t0;
       ctx.clearRect(0, 0, cw, ch);
-      var sm = cw < 520, R = cell * 7, r0 = cell * (sm ? 0.36 : 0.26), base = "rgba(255,255,255,0.16)";
-      ctx.fillStyle = base;
+      var sm = cw < 520, R = cell * 7, r0 = cell * (sm ? 0.34 : 0.26);
       for (var i = 0; i < land.length; i++) {
-        var p = xy(land[i]), d = Math.hypot(p[0] - mx, p[1] - my), r = r0;
-        if (d < R) { var f = 1 - d / R; r = r0 * (1 + 1.6 * f * f); ctx.fillStyle = "rgba(255,255,255," + (0.16 + 0.5 * f * f).toFixed(3) + ")"; }
-        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill();
-        if (d < R) ctx.fillStyle = base;
-      }
-      var hp = xy(home), landed = 0;
-      for (var c = 0; c < clients.length; c++) {
-        var cl = clients[c], st = 400 + c * STEP, k = (t - st) / FLY, tp = xy(cl.i), us = cl.k === "us";
-        if (k <= 0) continue;
-        if (k < 1) { beam(hp, tp, 1 - Math.pow(1 - k, 3), us ? AMB : WHT, 1.1); continue; }
-        landed++;
-        if (!cl.done) { cl.done = 1; if (chips[cl.k]) chips[cl.k].classList.add("on"); }
-        var age = t - st - FLY, pop = Math.min(1, age / 260), rr = cell * (sm ? 0.85 : 0.5) * (pop < 1 ? 0.4 + 0.9 * Math.sin(pop * 1.9) : 1);
-        if (age < 900) {
-          ctx.strokeStyle = "rgba(" + (us ? AMB : WHT) + "," + (0.7 * (1 - age / 900)).toFixed(3) + ")"; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.arc(tp[0], tp[1], cell * (0.6 + 2.2 * age / 900), 0, 6.283); ctx.stroke();
+        var idx = land[i], p = xy(idx), d = Math.hypot(p[0] - mx, p[1] - my), f = d < R ? 1 - d / R : 0, r = r0 * (1 + 1.6 * f * f);
+        var k = hi[idx], lit = 0;
+        if (k) {
+          var c = C[order.indexOf(k)], tp = xy(c.t), age = t - landedAt(k) - Math.hypot(p[0] - tp[0], p[1] - tp[1]) * 9;
+          lit = Math.max(0, Math.min(1, age / 500));
         }
-        ctx.fillStyle = us ? "#ff9f2e" : "#f3f2ee"; ctx.beginPath(); ctx.arc(tp[0], tp[1], rr, 0, 6.283); ctx.fill();
+        if (lit > 0) {
+          ctx.fillStyle = "rgba(" + (k === "us" ? AMB : WHT) + "," + (0.25 + 0.7 * lit).toFixed(3) + ")";
+          r = r * (1 + 0.45 * lit);
+        } else ctx.fillStyle = "rgba(255,255,255," + (0.15 + 0.5 * f * f).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill();
       }
-      if (nEl) { var n = landed >= clients.length ? "64+" : String(landed); if (nEl.__n !== n) { nEl.__n = n; nEl.textContent = n; } }
+      var hp = xy(home);
+      for (var c2 = 0; c2 < C.length; c2++) {
+        var cc = C[c2], st = 400 + cc.n * STEP, kk = (t - st) / FLY, tp2 = xy(cc.t), us = cc.k === "us";
+        if (kk <= 0 || cc.k === "pk") { if (cc.k === "pk" && kk > 1 && chips.pk) chips.pk.classList.add("on"); continue; }
+        if (kk < 1) { beam(hp, tp2, 1 - Math.pow(1 - kk, 3), us ? AMB : WHT, sm ? 1.3 : 1.6); continue; }
+        if (!cc.done) { cc.done = 1; if (chips[cc.k]) chips[cc.k].classList.add("on"); }
+        var age2 = t - st - FLY;
+        if (age2 < 1200) {
+          ctx.strokeStyle = "rgba(" + (us ? AMB : WHT) + "," + (0.8 * (1 - age2 / 1200)).toFixed(3) + ")"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(tp2[0], tp2[1], cell * (0.8 + 5 * age2 / 1200), 0, 6.283); ctx.stroke();
+        }
+      }
+      if (nEl) {
+        var q = Math.min(1, Math.max(0, t / TOTAL)), n = q >= 1 ? "64+" : String(Math.round(64 * (1 - Math.pow(1 - q, 2))));
+        if (nEl.__n !== n) { nEl.__n = n; nEl.textContent = n; }
+      }
       // after the launch, leads keep travelling home to Islamabad
-      if (landed >= clients.length && !reduce) {
-        if (!pings.length || now - pings[pings.length - 1].s > 650) pings.push({ s: now, c: clients[(Math.random() * clients.length) | 0] });
-        pings = pings.filter(function (q) { return now - q.s < 1500; });
-        pings.forEach(function (q) { beam(xy(q.c.i), hp, (now - q.s) / 1500, AMB, 1.3); });
+      if (t > TOTAL && !reduce) {
+        if (!pings.length || now - pings[pings.length - 1].s > 700) {
+          var src = C[(Math.random() * (C.length - 1)) | 0];
+          pings.push({ s: now, c: src.cells[(Math.random() * src.cells.length) | 0] });
+        }
+        pings = pings.filter(function (g) { return now - g.s < 1600; });
+        pings.forEach(function (g) { beam(xy(g.c), hp, (now - g.s) / 1600, AMB, sm ? 1.1 : 1.3); });
       }
       var pulse = reduce ? 0 : (now / 1400) % 1;
       ctx.strokeStyle = "rgba(" + AMB + "," + (0.8 * (1 - pulse)).toFixed(3) + ")"; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * (0.8 + 3 * pulse), 0, 6.283); ctx.stroke();
-      ctx.fillStyle = "#ff9f2e"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.62, 0, 6.283); ctx.fill();
-      ctx.fillStyle = "#0b0b0c"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.24, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#ff9f2e"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.7, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#0b0b0c"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.26, 0, 6.283); ctx.fill();
       if (run && !reduce) raf = requestAnimationFrame(frame);
     }
     function start() {
