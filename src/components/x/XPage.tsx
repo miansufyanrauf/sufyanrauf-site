@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { bookingHref, brands, builds, credentials, faq, site } from "@/content";
+import { bookingHref, brands, builds, credentials, faq, site, videoTestimonials } from "@/content";
 import { Clock, VisitorTime } from "@/components/Clock";
 
 /*
@@ -10,13 +9,13 @@ import { Clock, VisitorTime } from "@/components/Clock";
  */
 
 const css = (o: Record<string, string | number>) => o as React.CSSProperties;
-const Arrow = () => <svg className="x-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
+export const Arrow = () => <svg className="x-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
-function Mono({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Mono({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <p className={`x-mono ${className}`}>{children}</p>;
 }
 
-function Line({ href, children, book, ext }: { href: string; children: React.ReactNode; book?: string; ext?: boolean }) {
+export function Line({ href, children, book, ext }: { href: string; children: React.ReactNode; book?: string; ext?: boolean }) {
   return (
     <a href={href} className="x-line-link" data-book={book} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>
       <span>{children}</span>
@@ -26,14 +25,31 @@ function Line({ href, children, book, ext }: { href: string; children: React.Rea
 }
 
 /* ---------- Nav + menu ---------- */
-function Nav() {
+const menuItems = [
+  ["Work", "#work", "Projects and results"],
+  ["Clients", "#clients", "In their own words"],
+  ["Services", "#services", "Ads, sites, CRM, automation"],
+  ["Industries", "#industries", "Your niche, your system"],
+  ["Process", "#process", "How we start"],
+  ["About", "#about", "Who you'd work with"],
+  ["FAQ", "#faq", "Straight answers"],
+  ["Contact", "#contact", "Free audit and call"],
+];
+// The SR mark: one stroke, drawn like a signature. It re-signs itself every few seconds,
+// with the amber lead riding the pen.
+const LOGO_D = "M2 15c2.2 2 9 2.4 9-1.8C11 9 2.5 11 2.5 6.4 2.5 2.6 8.6 2.3 10.6 4.2M15 18V2.5h5.2a4.2 4.2 0 0 1 0 8.4H15m5.2 0L26 18";
+export function Nav() {
   return (
     <>
       <header className="x-nav" data-x-nav>
-        <Link href="/preview" className="x-logo" aria-label={`${site.name}, home`}>
-          <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 15c2.2 2 9 2.4 9-1.8C11 9 2.5 11 2.5 6.4 2.5 2.6 8.6 2.3 10.6 4.2M15 18V2.5h5.2a4.2 4.2 0 0 1 0 8.4H15m5.2 0L26 18" /></svg>
-          <span>Sufyan Rauf</span>
-        </Link>
+        <a href="/preview" className="x-logo" aria-label={`${site.name}, home`}>
+          <svg viewBox="0 0 28 20" aria-hidden="true">
+            <path className="x-logo-ghost" d={LOGO_D} />
+            <path className="x-logo-ink" d={LOGO_D} pathLength={1} />
+            <circle className="x-logo-pen" r="1.6" style={css({ offsetPath: `path("${LOGO_D}")` })} />
+          </svg>
+          <span className="x-logo-name"><span>Sufyan Rauf</span><span aria-hidden="true">Sufyan Rauf</span></span>
+        </a>
         <div className="x-nav-r">
           <a href={bookingHref} data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
           <button type="button" className="x-pill" data-x-menu-btn data-x-mag aria-expanded="false" aria-controls="x-menu">
@@ -41,15 +57,21 @@ function Nav() {
           </button>
         </div>
       </header>
+      <div className="x-menu-veil" data-x-menu-veil aria-hidden="true" />
       <div id="x-menu" className="x-menu" data-x-menu hidden>
         <nav aria-label="Main">
-          {[["Work", "#work"], ["Results", "#facts"], ["Services", "#services"], ["Process", "#process"], ["About", "#about"], ["FAQ", "#faq"], ["Contact", "#contact"]].map(([t, h], i) => (
-            <a key={t} href={h} data-x-menu-link style={css({ "--i": i })}><sup>0{i + 1}</sup>{t}</a>
+          {menuItems.map(([t, h, d], i) => (
+            <a key={t} href={`/preview${h}`} data-x-menu-link style={css({ "--i": i })}>
+              <sup>0{i + 1}</sup>
+              <span className="x-menu-t">{t}</span>
+              <em>{d}</em>
+            </a>
           ))}
         </nav>
         <div className="x-menu-foot">
+          <a href={bookingHref} data-book="x_menu" className="x-menu-book">Book a free call <Arrow /></a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span>{site.city}, <Clock zone={site.timeZone} /></span>
+          <span>{site.city} · <Clock zone={site.timeZone} /></span>
         </div>
       </div>
     </>
@@ -62,17 +84,30 @@ const rotating = ["bring leads.", "book calls.", "fill calendars.", "close sales
 
 // One real result per niche, cycling, so nobody reads this as a site for one trade.
 const heroProofs = [
-  { slug: "excelerate-you", big: "$110K+", t: "total earnings, 200+ clients", who: "Excelerate You · Coaching" },
-  { slug: "monash-demolition", big: "~34", t: "enquiries and calls a month", who: "Monash Demolition · Construction" },
-  { slug: "done-by-one", big: "60%+", t: "repeat clients, 150+ clients", who: "Done By One · SaaS" },
-  { slug: "cabinets-liquidators", big: "$80K+", t: "total earnings in 90 days", who: "Cabinets Liquidators · Retail" },
+  { href: "/preview/work/excelerate-you", big: "$110K+", t: "total earnings, 200+ clients", who: "Excelerate You · Coaching" },
+  { href: "#work", big: "64+", t: "companies worked with", who: "Across 5 countries" },
+  { href: "/preview/work/done-by-one", big: "60%+", t: "repeat clients, 150+ clients", who: "Done By One · SaaS" },
+  { href: "/preview/work/cabinets-liquidators", big: "$80K+", t: "total earnings in 90 days", who: "Cabinets Liquidators · Retail" },
+];
+// Typed one after another under the name.
+const taglines = [
+  "Lead generation for any business that sells",
+  "Google and Meta Ads that bring buyers",
+  "Websites and funnels that convert",
+  "GoHighLevel CRM, set up properly",
+  "Follow-up that replies in seconds",
+  "From first click to booked call",
 ];
 
 function Hero() {
   return (
     <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-gl aria-hidden="true" />
-      <p className="x-hero-id x-mono"><span>{site.name}</span><i aria-hidden="true" data-x-lead-home />Lead generation for any business that sells</p>
+      <p className="x-hero-id x-mono">
+        <span>{site.name}</span><i aria-hidden="true" data-x-lead-home />
+        <span className="x-sr">{taglines[0]}</span>
+        <span className="x-type" aria-hidden="true" data-x-type={JSON.stringify(taglines)}>{taglines[0]}</span><b className="x-caret" aria-hidden="true" />
+      </p>
       <h1 id="x-title" className="x-h1">
         <span className="x-sr">{site.name}, lead generation specialist. Built to bring leads, book calls, fill calendars and close sales.</span>
         <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
@@ -88,45 +123,46 @@ function Hero() {
       </div>
       <div className="x-hero-proofs" data-x-proofs>
         {heroProofs.map((h, i) => (
-          <Link key={h.slug} href={`/work/${h.slug}`} className={i === 0 ? "x-hero-proof is-on" : "x-hero-proof"} tabIndex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? undefined : true}>
+          <a key={h.who} href={h.href} className={i === 0 ? "x-hero-proof is-on" : "x-hero-proof"} tabIndex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? undefined : true}>
             <b>{h.big}</b>
             <span>{h.t}<br /><em>{h.who}</em></span>
             <Arrow />
-          </Link>
+          </a>
         ))}
       </div>
       <p className="x-hold" aria-hidden="true">
         <span data-x-hold-a><span className="x-hold-fine">Drag to spin</span><span className="x-hold-touch">Tap the light</span></span>
         <span data-x-hold-b>Hold to <b>launch a lead</b></span>
       </p>
-      <div className="x-hero-card">
-        <div className="x-badge">
-          <span className="x-badge-l">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-            <em>5 countries</em>
-          </span>
-          <span className="x-badge-r">{site.city}<br /><Clock zone={site.timeZone} /></span>
-        </div>
-        <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into customers.</p>
-      </div>
+      <a href="#book-call" className="x-hero-card" data-x-tz>
+        <span className="x-tz">
+          <span className="x-tz-row"><em>Your time</em><b><Clock /></b></span>
+          <span className="x-tz-row"><em>Mine · {site.city}</em><b><Clock zone={site.timeZone} /></b></span>
+          <span className="x-tz-bar" aria-hidden="true"><i /></span>
+        </span>
+        <span className="x-tz-foot">
+          <span className="x-tz-where">Clients in <b data-x-cycle={JSON.stringify(["Australia", "the US", "the UK", "Canada", "Pakistan"])}>Australia</b></span>
+          <span className="x-tz-go">Pick a time that suits you <Arrow /></span>
+        </span>
+      </a>
       <a href="#about-intro" className="x-scroll" aria-label="Scroll down"><i /></a>
     </section>
   );
 }
 
-/* ---------- 2. Statement ---------- */
+/* ---------- 2. Statement: the short version ---------- */
 function Statement() {
   return (
     <section id="about-intro" className="x-statement x-dark" aria-labelledby="x-st-title">
-      <Mono className="x-st-label">About</Mono>
+      <Mono className="x-st-label">The short version</Mono>
       <h2 id="x-st-title" className="x-st-text" data-x-scrub-words>
-        I&apos;m an independent lead generation specialist. I build the system that turns ad clicks into booked calls and paying customers, for businesses in any niche, in Australia, the US, the UK and Canada.
+        Most businesses don&apos;t have a lead problem. They have a leak problem. I find where buyers slip away, then build the ads, pages, CRM and follow-up that turn them into booked calls and sales.
       </h2>
       <div className="x-st-foot">
         <Mono>One person. One system.<br />No hand-offs.</Mono>
         <div>
-          <p>My job is simple: every enquiry you pay for gets answered in seconds, followed up and booked, and you can see it all in one place.</p>
-          <Line href="#about">More about me</Line>
+          <p>I run the ads, build the website or funnel, set up the CRM, write the follow-up and report the numbers. One person owns every step, so nothing falls between three agencies.</p>
+          <Line href="#about">Who you&apos;d work with</Line>
         </div>
       </div>
     </section>
@@ -162,22 +198,31 @@ function Wipe({ to }: { to: "light" | "dark" }) {
 }
 
 /* ---------- 4. Key facts ---------- */
+const earn = [
+  { n: "Excelerate You", v: 110 },
+  { n: "Cabinets Liquidators", v: 80 },
+  { n: "Done By One", v: 70 },
+];
 function Facts() {
   return (
     <section id="facts" className="x-facts x-light" aria-labelledby="x-facts-title">
-      <h2 id="x-facts-title" className="x-h2 x-center" data-x-split>Proof, not promises</h2>
+      <h2 id="x-facts-title" className="x-h2 x-center" data-x-split>Proof, not <em className="x-it">promises</em></h2>
       <p className="x-sub x-center">Three numbers you can check,<br />then the work behind them.</p>
       <div className="x-cards" data-x-cards>
         <article className="x-card x-card-dark">
-          <Mono>One client · One month</Mono>
-          <span className="x-card-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={css({ "--i": i })} />)}</span>
-          <p>Enquiries and calls a month for Monash Demolition, after fixing a form that had silently stopped sending.</p>
-          <b data-count>~34</b>
+          <Mono>Three client projects</Mono>
+          <span className="x-card-earn" aria-hidden="true">
+            {earn.map((e, i) => (
+              <span key={e.n} style={css({ "--v": e.v / 110, "--i": i })}><i /><em>{e.n}</em><b>${e.v}K+</b></span>
+            ))}
+          </span>
+          <p>Total earnings across Excelerate You, Cabinets Liquidators and Done By One.</p>
+          <b data-count>$260K+</b>
         </article>
         <article className="x-card x-card-mid">
-          <Mono>US companies</Mono>
-          <span className="x-card-ring"><b data-count>17+</b></span>
-          <p>US companies worked with, across ads, funnels and GoHighLevel.</p>
+          <Mono>Companies</Mono>
+          <span className="x-card-ring"><b data-count>64+</b></span>
+          <p>Companies worked with, 17+ of them in the US, across ads, funnels and CRM.</p>
         </article>
         <article className="x-card x-card-dark">
           <Mono>Countries</Mono>
@@ -204,15 +249,52 @@ function Facts() {
 }
 
 /* ---------- 5. Selected work: horizontal on desktop ---------- */
-type Card = { slug: string; name: string; dek: string; res?: string; img?: { src: string; w: number; h: number; alt: string }; big?: string; tag: string };
+type Card = {
+  key: string; name: string; tag: string; dek: string; res?: string; href?: string; ac: string;
+  kind: "photo" | "browser" | "flow"; img?: { src: string; w: number; h: number; alt: string };
+};
 const work: Card[] = [
-  { slug: "excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", dek: "Funnels, Facebook ads, webinar and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
-  { slug: "monash-demolition", name: "Monash Demolition", tag: "Construction · Australia", dek: "Found the broken form, wired it into GoHighLevel, relaunched Google Ads and added Meta Ads.", big: "~34", res: "enquiries and calls a month" },
-  { slug: "cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
-  { slug: "smog-king", name: "Smog King", tag: "GoHighLevel ops · US", dek: "Audited and mapped every workflow in the GoHighLevel account, rebuilt them and rewrote the setter and closer copy.", big: "GHL", res: "whole account rebuilt" },
-  { slug: "done-by-one", name: "Done By One", tag: "SaaS · With Graydots", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
-  { slug: "forged-demolition", name: "Forged Demolition", tag: "Construction · Australia", dek: "Ads, a GoHighLevel pipeline and automated follow-up for every new lead.", big: "~60", res: "leads a month" },
+  { key: "ey", href: "/preview/work/excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", ac: "#9B8CFF", kind: "photo", dek: "Funnels, Facebook ads, webinar setup and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
+  { key: "cl", href: "/preview/work/cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", ac: "#F2C14E", kind: "browser", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
+  { key: "sk", href: "/preview/work/smog-king", name: "Smog King", tag: "GoHighLevel ops · US", ac: "#ff9f2e", kind: "flow", dek: "Every workflow in the account audited, mapped and rebuilt. Setter and closer copy rewritten.", res: "Whole GoHighLevel account rebuilt" },
+  { key: "db", href: "/preview/work/done-by-one", name: "Done By One", tag: "SaaS · With Graydots", ac: "#5FD38D", kind: "browser", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
+  { key: "rp", name: "Raf Power", tag: "Solar · Australia", ac: "#ff6a3d", kind: "browser", dek: "Instant quote funnel for a solar installer, built with the Graydots team.", res: "Quote funnel", img: { src: "/images/work/real-rafpower.webp", w: 1100, h: 676, alt: "Raf Power solar website with an instant quote form" } },
+  { key: "km", name: "Kingsmen", tag: "Luxury transport · US", ac: "#c9a96e", kind: "browser", dek: "Website for an elite protection and luxury transport company, built with the Graydots team.", res: "Brand website", img: { src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, alt: "Kingsmen website: elite protection, luxury transportation" } },
+  { key: "fh", name: "Fast Home Buyer", tag: "Real estate", ac: "#4d7cff", kind: "browser", dek: "Cash offer lead page with the form above the fold, built with the Graydots team.", res: "Lead page", img: { src: "/images/work/real-fasthome.webp", w: 1100, h: 763, alt: "Fast Home Buyer cash offer page" } },
 ];
+
+// Smog King has no screenshot to show, so the card draws what the work was: workflows, rebuilt.
+export function FlowArt() {
+  const nodes = [["Trigger", 20, 40], ["Wait 2 min", 120, 40], ["SMS", 220, 40], ["Replied?", 220, 120], ["Setter", 120, 120], ["Closer", 20, 120], ["Booked", 120, 200]] as const;
+  return (
+    <svg className="x-flow" viewBox="0 0 300 240" aria-hidden="true">
+      <path className="x-flow-l" d="M80 56H120M180 56H220M250 72V120M220 136H180M120 136H80M50 152V200H120" />
+      {nodes.map(([t, x, y], i) => (
+        <g key={t} className="x-flow-n" style={css({ "--i": i })} transform={`translate(${x} ${y})`}>
+          <rect width="60" height="32" rx="6" />
+          <text x="30" y="20">{t}</text>
+        </g>
+      ))}
+      <circle className="x-flow-dot" r="4" style={css({ offsetPath: 'path("M50 56H250V136H50V216H150")' })} />
+    </svg>
+  );
+}
+
+function WorkMedia({ w }: { w: Card }) {
+  return (
+    <>
+      {w.kind === "photo" && w.img && <img className="x-wm-img" src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />}
+      {w.kind === "browser" && w.img && (
+        <span className="x-bw">
+          <span className="x-bw-bar"><i /><i /><i /><em>{w.name}</em></span>
+          <img src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />
+        </span>
+      )}
+      {w.kind === "flow" && <FlowArt />}
+      <Mono className="x-wcard-tag">{w.tag}</Mono>
+    </>
+  );
+}
 
 function Work() {
   return (
@@ -221,31 +303,61 @@ function Work() {
       <div className="x-work-track" data-x-work-track>
         <div className="x-work-intro">
           <h2 id="x-work-title" className="x-h2" data-x-blur>Selected work &amp; results</h2>
-          <Mono className="x-work-hint">Scroll to explore · {work.length} projects</Mono>
+          <Mono className="x-work-hint">Seven businesses · Seven niches</Mono>
         </div>
         {work.map((w) => (
-          <article key={w.slug} className="x-wcard" data-x-cursor="View">
-            <Link href={`/work/${w.slug}`} className="x-wcard-media" tabIndex={-1} aria-hidden="true">
-              {w.img ? (
-                <img src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />
-              ) : (
-                <span className="x-wcard-type"><b>{w.big}</b><em>{w.res}</em></span>
-              )}
-              <Mono className="x-wcard-tag">{w.tag}</Mono>
-            </Link>
+          <article key={w.key} className="x-wcard" data-x-cursor={w.href ? "View" : ""} style={css({ "--ac": w.ac })}>
+            {w.href ? (
+              <a href={w.href} className={`x-wcard-media x-wm-${w.kind}`} tabIndex={-1} aria-hidden="true"><WorkMedia w={w} /></a>
+            ) : (
+              <div className={`x-wcard-media x-wm-${w.kind}`} aria-hidden="true"><WorkMedia w={w} /></div>
+            )}
             <h3>{w.name}</h3>
             <p>{w.dek}</p>
             <div className="x-wcard-foot">
-              {w.img && w.res ? <Mono className="x-wcard-res">{w.res}</Mono> : <span />}
-              <Line href={`/work/${w.slug}`}>Explore project<span className="x-sr">: {w.name}</span></Line>
+              {w.res ? <Mono className="x-wcard-res">{w.res}</Mono> : <span />}
+              {w.href ? <Line href={w.href}>Explore project<span className="x-sr">: {w.name}</span></Line> : <Mono className="x-wcard-gd">Built with Graydots</Mono>}
             </div>
           </article>
         ))}
         <div className="x-work-end">
-          <p>Those are the highlights. Next: every client, and exactly what I did for each.</p>
-          <Line href="#notes">Every client, in short</Line>
+          <p>Coaching, retail, SaaS, solar, real estate. The niche changes. The system doesn&apos;t.</p>
+          <Line href="#clients">Hear it from clients</Line>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------- Video testimonials ---------- */
+// Five frames. Each real video from content.ts (videoTestimonials) fills one; until then the frame says so.
+function Testimonials() {
+  const slots = Array.from({ length: Math.max(5, videoTestimonials.length) }, (_, i) => videoTestimonials[i]);
+  return (
+    <section id="clients" className="x-vt x-light" aria-labelledby="x-vt-title" data-x-vt>
+      <div className="x-vt-head">
+        <Mono>Clients, on camera</Mono>
+        <h2 id="x-vt-title" className="x-h2" data-x-split>Don&apos;t take <em className="x-it">my word</em> for it.</h2>
+        <p className="x-sub">Unscripted videos from the people<br />I&apos;ve built for. Press play.</p>
+      </div>
+      <ol className="x-vt-row" data-x-cards>
+        {slots.map((v, i) => (
+          <li key={i} className={v ? "x-vt-card" : "x-vt-card is-soon"} style={css({ "--i": i })}>
+            {v ? (
+              <>
+                <video src={v.src} poster={v.poster} preload="none" playsInline controls aria-label={`${v.name}, ${v.company}`} />
+                <div className="x-vt-meta"><p>&ldquo;{v.quote}&rdquo;</p><Mono>{v.name} · {v.company}</Mono></div>
+              </>
+            ) : (
+              <>
+                <span className="x-vt-wave" aria-hidden="true">{Array.from({ length: 18 }, (_, k) => <i key={k} style={css({ "--k": k })} />)}</span>
+                <span className="x-vt-play" aria-hidden="true"><Arrow /></span>
+                <div className="x-vt-meta"><Mono>Client video 0{i + 1}</Mono><Mono className="x-dim">Coming soon</Mono></div>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -302,37 +414,40 @@ function Services() {
 }
 
 /* ---------- 7. The work, in short (instead of testimonials, until real ones arrive) ---------- */
-const noteSlugs = ["smog-king", "monash-demolition", "next-lvl-peptides", "rouge-ink-ora-studios", "forged-demolition", "pro-elite-service"];
 const notes = [
-  { n: "Smog King", w: "United States", t: "Ops manager for the whole GoHighLevel account. I audited and mapped every workflow, rebuilt them into a clean structure and rewrote the SMS and email copy for the phone setter, DM setter and closer." },
-  { n: "Monash Demolition", w: "Construction · Australia", t: "The website form looked fine but a broken reCAPTCHA meant it never delivered. I fixed it, wired it straight into GoHighLevel by webhook, relaunched Google Ads, added Meta Ads and set up a Monday lead report." },
-  { n: "Next LVL Peptides", w: "E-commerce", t: "Built the homepage in GoHighLevel from the Figma design and connected Stripe payments." },
-  { n: "Rouge Ink / Ora Studios", w: "United States", t: "Set up GoHighLevel and built a flow that passes every new contact straight into Flodesk." },
-  { n: "Forged Demolition", w: "Construction · Australia", t: "The same lead system: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold. Around 60 leads a month." },
-  { n: "Pro Elite Service", w: "Legal document services", t: "Built a case studies page in GoHighLevel." },
+  { slug: "excelerate-you", n: "Excelerate You", w: "Coaching", t: "Funnels, social media, video editing, UI design, CRM, Facebook ads and the webinar setup, with the strategy behind them. $110K+ total earnings and 200+ clients in 120 days." },
+  { slug: "smog-king", n: "Smog King", w: "GoHighLevel ops · US", t: "Ops manager for the whole GoHighLevel account. I audited and mapped every workflow, rebuilt them into a clean structure and rewrote the SMS and email copy for the phone setter, DM setter and closer." },
+  { slug: "rouge-ink-ora-studios", n: "Rouge Ink / Ora Studios", w: "Tattoo studio · US", t: "Set up GoHighLevel and built a flow that passes every new contact straight into Flodesk, so no enquiry sits unanswered." },
+  { slug: "done-by-one", n: "Done By One", w: "SaaS", t: "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. $70K+ total earnings, 150+ clients and 60%+ repeat clients." },
+  { slug: "next-lvl-peptides", n: "Next LVL Peptides", w: "E-commerce", t: "Built the homepage in GoHighLevel from the Figma design and connected Stripe payments." },
+  { slug: "cabinets-liquidators", n: "Cabinets Liquidators", w: "Retail", t: "Website and web design, paid marketing, KPI tracking, lead generation, conversion rate optimisation and CRM setup. $80K+ total earnings in 90 days." },
+  { slug: "pro-elite-service", n: "Pro Elite Service", w: "Legal documents", t: "Built a case studies page in GoHighLevel that shows the work before asking for the enquiry." },
+  { slug: "monash-demolition", n: "Monash Demolition", w: "Construction · Australia", t: "The website form looked fine but a broken reCAPTCHA meant it never delivered. I fixed it, wired it into GoHighLevel by webhook, relaunched Google Ads, added Meta Ads and set up a Monday lead report." },
+  { slug: "forged-demolition", n: "Forged Demolition", w: "Construction · Australia", t: "Ads bringing in enquiries, a GoHighLevel pipeline to track every one and automated follow-up so no lead goes cold. Around 60 leads a month." },
 ];
 
 function Notes() {
   return (
     <section id="notes" className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes data-x-cursor="">
       <div className="x-notes-head">
-        <h2 id="x-notes-title" className="x-h2" data-x-split>The work, in short</h2>
-        <p className="x-sub">What I actually did,<br />client by client.</p>
+        <h2 id="x-notes-title" className="x-h2" data-x-split>Every client, <em className="x-it">every niche</em></h2>
+        <p className="x-sub">Nine businesses, nine different markets.<br />What I actually did for each.</p>
       </div>
       <hr className="x-rule" />
       <div className="x-notes-body">
         <div className="x-notes-list" role="tablist" aria-label="Clients">
           {notes.map((n, i) => (
-            <button key={n.n} type="button" role="tab" id={`x-tab-${i}`} aria-selected={i === 0} aria-controls={`x-note-${i}`} tabIndex={i === 0 ? 0 : -1} data-x-note-btn={i}>{n.n}<Arrow /></button>
+            <button key={n.n} type="button" role="tab" id={`x-tab-${i}`} aria-selected={i === 0} aria-controls={`x-note-${i}`} tabIndex={i === 0 ? 0 : -1} data-x-note-btn={i}><span>{n.n}</span><em>{n.w}</em><Arrow /></button>
           ))}
         </div>
         <div className="x-notes-panels">
           {notes.map((n, i) => (
             <div key={n.n} id={`x-note-${i}`} role="tabpanel" aria-labelledby={`x-tab-${i}`} className={i === 0 ? "x-note is-on" : "x-note"} data-x-note={i}>
-              <p className="x-note-t">{n.t}</p>
+              <Mono className="x-note-niche">{n.w}</Mono>
+              <p className="x-note-t">{n.t.split(" ").map((wd, k) => <span key={k} style={css({ "--k": k })}>{wd} </span>)}</p>
               <div className="x-note-foot">
-                <Mono>{n.n} · {n.w}</Mono>
-                <Line href={`/work/${noteSlugs[i]}`}>Read the case study<span className="x-sr">: {n.n}</span></Line>
+                <Mono>{n.n}</Mono>
+                <Line href={`/preview/work/${n.slug}`}>Read the case study<span className="x-sr">: {n.n}</span></Line>
               </div>
             </div>
           ))}
@@ -411,28 +526,50 @@ const caps = [
   { n: "Follow up", t: "Answer in seconds. Book the call.", items: ["GoHighLevel CRM", "SMS & email automation", "AI agents & chatbots", "ManyChat DM automation", "Email marketing", "Webhooks & integrations"] },
   { n: "Brand & measure", t: "Look the part. Know your numbers.", items: ["Branding", "UI/UX design", "Video editing", "KPI dashboards", "Tracking & analytics", "Weekly lead reports"] },
 ];
+// A hologram: a projector beams the active group onto a floating glass panel,
+// while a ring of every skill orbits it. Groups cycle on their own; click to pick one.
 function Caps() {
+  const all = caps.flatMap((c, gi) => c.items.map((it) => ({ it, gi })));
   return (
-    <section className="x-caps x-dark" aria-labelledby="x-caps-title">
+    <section className="x-caps x-dark" aria-labelledby="x-caps-title" data-x-holo>
       <div className="x-caps-head">
         <Mono className="x-dim">Full capabilities</Mono>
-        <h2 id="x-caps-title" className="x-h2" data-x-split>Everything a lead touches.</h2>
+        <h2 id="x-caps-title" className="x-h2" data-x-split>Everything a lead <em className="x-it">touches.</em></h2>
         <p className="x-lede x-dim">If it sits between a stranger and a sale, I build it. Pick one piece, or hand me the whole system.</p>
       </div>
-      <ol className="x-caps-list" data-x-cards>
-        {caps.map((c, i) => (
-          <li key={c.n} className="x-cap" style={css({ "--i": i })}>
-            <span className="x-cap-no">0{i + 1}</span>
-            <div className="x-cap-name">
-              <h3>{c.n}</h3>
-              <p>{c.t}</p>
+      <div className="x-holo">
+        <div className="x-holo-tabs" role="tablist" aria-label="Capability groups">
+          {caps.map((c, i) => (
+            <button key={c.n} type="button" role="tab" id={`x-holot-${i}`} aria-selected={i === 0} aria-controls={`x-holop-${i}`} tabIndex={i === 0 ? 0 : -1} className="x-holo-tab" data-x-holo-tab={i}>
+              <span className="x-holo-no">0{i + 1}</span>
+              <span className="x-holo-tn">{c.n}</span>
+              <em>{c.t}</em>
+              <i className="x-holo-prog" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <div className="x-holo-stage" data-x-holo-stage>
+          <div className="x-holo-ring" aria-hidden="true">
+            <div className="x-holo-spin">
+              {all.map((a, i) => (
+                <span key={a.it} data-g={a.gi} style={css({ "--a": `${(i * 360) / all.length}deg` })}>{a.it}</span>
+              ))}
             </div>
-            <ul className="x-cap-items">
-              {c.items.map((it) => <li key={it}>{it}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ol>
+          </div>
+          <div className="x-holo-beam" aria-hidden="true" />
+          <div className="x-holo-base" aria-hidden="true"><i /><i /><i /></div>
+          <div className="x-holo-panel" data-x-holo-core>
+            {caps.map((c, i) => (
+              <div key={c.n} id={`x-holop-${i}`} role="tabpanel" aria-labelledby={`x-holot-${i}`} className={i === 0 ? "x-holo-p is-on" : "x-holo-p"} data-x-holo-p={i}>
+                <Mono>0{i + 1} / 04 · {c.n}</Mono>
+                <h3>{c.t}</h3>
+                <ul>{c.items.map((it, k) => <li key={it} style={css({ "--k": k })}>{it}</li>)}</ul>
+              </div>
+            ))}
+            <span className="x-holo-scan" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -531,7 +668,7 @@ const inds: Ind[] = [
 ];
 function Industries() {
   return (
-    <section className="x-ind x-dark" aria-labelledby="x-ind-title" data-x-ind data-x-cursor="">
+    <section id="industries" className="x-ind x-dark" aria-labelledby="x-ind-title" data-x-ind data-x-cursor="">
       <div className="x-ind-head">
         <Mono className="x-dim">Who I build for</Mono>
         <h2 id="x-ind-title" className="x-h2" data-x-split>Pick your industry.</h2>
@@ -593,13 +730,19 @@ function Faq() {
 }
 
 /* ---------- 10. Contact ---------- */
+const offers = [
+  { t: "Free lead-leak audit", b: "Your ads, site, forms and follow-up checked. You get the list of where buyers slip away." },
+  { t: "Free website mockup", b: "A homepage mockup that shows how your site could turn more visits into enquiries." },
+  { t: "Free CRM review", b: "Your pipeline reviewed stage by stage, with what to fix so no lead sits untouched." },
+  { t: "Free automation plan", b: "Which follow-ups to automate first, what they should say and when they should go out." },
+];
 function Contact() {
   return (
     <section id="contact" className="x-contact x-dark" aria-labelledby="x-ct-title" data-x-cursor="Hold">
       <canvas className="x-field x-field-soft" data-x-field="soft" aria-hidden="true" />
-      <Mono className="x-ct-label">Let&apos;s get your leads booked</Mono>
+      <Mono className="x-ct-label">Free, no strings</Mono>
       <div className="x-ct-head">
-        <h2 id="x-ct-title" className="x-ct-title" data-x-split>Ready to stop losing leads?</h2>
+        <h2 id="x-ct-title" className="x-ct-title" data-x-split>Your first win is <em className="x-it">on me.</em></h2>
         <a href={bookingHref} data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="x-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
@@ -608,6 +751,18 @@ function Contact() {
           <span className="x-round-c"><Arrow /></span>
         </a>
       </div>
+      <ol className="x-offers" data-x-cards>
+        {offers.map((o, i) => (
+          <li key={o.t} style={css({ "--i": i })}>
+            <a href={bookingHref} data-book={`x_offer_${i}`} className="x-offer">
+              <span className="x-offer-no">0{i + 1}</span>
+              <h3>{o.t}</h3>
+              <p>{o.b}</p>
+              <span className="x-offer-go">Claim it <Arrow /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
       <div className="x-ct-grid">
         <div className="x-ct-links">
           <Line href={bookingHref} book="x_contact">Book a free call</Line>
@@ -619,7 +774,7 @@ function Contact() {
           <Mono>Based in</Mono>
           <span>{site.city}, {site.country}</span>
         </div>
-        <p className="x-ct-offer">On the free call I look at your ads, your website and your follow-up, and show you where enquiries are slipping away. You keep the plan, even if we never work together.</p>
+        <p className="x-ct-offer">Pick one on the call, or ask for all four. You keep everything I send, even if we never work together.</p>
       </div>
       <div className="x-cal" id="book-call" data-x-cursor="">
         <div className="x-cal-head">
@@ -634,7 +789,7 @@ function Contact() {
   );
 }
 
-function Foot() {
+export function Foot() {
   return (
     <footer className="x-foot x-dark">
       <div className="x-foot-row">
@@ -660,13 +815,14 @@ export function XPage() {
         <Wipe to="light" />
         <Facts />
         <Work />
-        <Notes />
-        <Ribbon />
+        <Testimonials />
         <Wipe to="dark" />
-        <Industries />
         <Services />
         <Caps />
+        <Industries />
         <Wipe to="light" />
+        <Notes />
+        <Ribbon />
         <Process />
         <Why />
         <Wipe to="dark" />
