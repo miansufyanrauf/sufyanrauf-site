@@ -58,14 +58,27 @@ function Nav() {
 }
 
 /* ---------- 1. Hero: a field of lines you can stir, and launch ---------- */
-const rotating = ["book jobs.", "bring leads.", "fill calendars.", "never miss a call."];
+// The headline, the giant word in the field and the example lead all move through the same four stages.
+const rotating = ["bring leads.", "never miss a call.", "fill calendars.", "book jobs."];
+const flow = [
+  { s: "Lead in", t: "New enquiry", m: "just now", b: "“Quote for a full house demo, can someone call me?” Google Ads, then your website form." },
+  { s: "Answered", t: "SMS and email sent", m: "seconds later", b: "“Hi Sam, thanks for reaching out. Grab a time for a quick call here.” Sent automatically." },
+  { s: "Booked", t: "Call booked", m: "Thu, 10:00", b: "In your calendar, with reminders going out on their own so Sam shows up." },
+  { s: "Won", t: "Job won", m: "this week", b: "Moved to Won in GoHighLevel, and counted in Monday’s lead report." },
+];
+const flowIc = [
+  <path key="0" d="M12 3v12M7 10l5 5 5-5M4 19h16" />,
+  <path key="1" d="M4 5h16v11H9l-5 4z" />,
+  <path key="2" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />,
+  <path key="3" d="M4 12.5l5 5L20 6.5" />,
+];
 
 function Hero({ name }: P) {
   return (
     <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-field aria-hidden="true" />
       <h1 id="x-title" className="x-h1">
-        <span className="x-sr">{site.name}, lead generation specialist. Built to book jobs, bring leads, fill calendars and never miss a call.</span>
+        <span className="x-sr">{site.name}, lead generation specialist. Built to bring leads, never miss a call, fill calendars and book jobs.</span>
         <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
         <span className="x-h1-l x-rot" data-x-rot aria-hidden="true">
           {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w}</span>)}
@@ -79,9 +92,34 @@ function Hero({ name }: P) {
         <a href="#work" className="x-hero-sub">See the work</a>
       </div>
       <p className="x-hold" aria-hidden="true">
-        <span data-x-hold-a>Drag to stir</span>
+        <span data-x-hold-a>Click to advance</span>
         <span data-x-hold-b>Hold to <b>launch a lead</b></span>
       </p>
+      <div className="x-flow" data-x-flow>
+        <div className="x-flow-head">
+          <Mono>Example: one lead, start to finish</Mono>
+          <Mono className="x-flow-tip">Tap a stage</Mono>
+        </div>
+        <div className="x-flow-cards" aria-live="polite">
+          {flow.map((f, i) => (
+            <div key={f.s} className={i === 0 ? "x-flow-card is-on" : "x-flow-card"} data-x-flow-card={i}>
+              <span className="x-flow-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{flowIc[i]}</svg></span>
+              <div>
+                <p className="x-flow-t">{f.t}<em>{f.m}</em></p>
+                <p className="x-flow-b">{f.b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="x-flow-steps" role="group" aria-label="Lead stages">
+          {flow.map((f, i) => (
+            <button key={f.s} type="button" className={i === 0 ? "is-on" : ""} data-x-step={i} aria-pressed={i === 0}>
+              <i><b /></i>
+              <span>0{i + 1}</span> {f.s}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="x-hero-card">
         <div className="x-badge">
           <span className="x-badge-l">
@@ -92,7 +130,6 @@ function Hero({ name }: P) {
         </div>
         <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into booked jobs.</p>
       </div>
-      <a href="#about-intro" className="x-scroll" aria-label="Scroll down"><i /></a>
     </section>
   );
 }
@@ -427,6 +464,15 @@ const reasons = [
   { t: "Numbers you can read", b: "A plain weekly report: what came in, what it cost, where it went. No dashboard you need a manual for." },
   { t: "Proven in 5 countries", b: "17+ US companies, plus businesses in Australia, the UK, Canada and Pakistan. 100% job success on Upwork." },
 ];
+// Little line pictures, drawn in when the grid appears, then gently alive.
+const whyIc = [
+  <g key="0"><path className="d" pathLength={1} d="M28 28L11 13M28 28L45 13M28 28L11 43M28 28L45 43" /><circle className="d" pathLength={1} cx="28" cy="28" r="5" /><circle className="n" cx="11" cy="13" r="3.5" /><circle className="n" cx="45" cy="13" r="3.5" /><circle className="n" cx="45" cy="43" r="3.5" /><circle className="n" cx="11" cy="43" r="3.5" /></g>,
+  <g key="1"><path className="d" pathLength={1} d="M8 14h40L34 30v11l-12 6V30z" /><circle className="drop" cx="28" cy="6" r="2.5" /><circle className="drop drop2" cx="20" cy="6" r="2" /><circle className="drop drop3" cx="36" cy="6" r="2" /></g>,
+  <g key="2"><circle className="d" pathLength={1} cx="28" cy="31" r="17" /><path className="d" pathLength={1} d="M23 7h10M28 7v7M42 17l3-3" /><path className="hand" d="M28 31V19" /></g>,
+  <g key="3"><path className="d" pathLength={1} d="M4 16h30a12 12 0 0 1 12 12v6M4 26h28a4 4 0 0 1 4 4v4" /><path className="d" pathLength={1} d="M34 34h14" /><circle className="drip" cx="41" cy="38" r="2.2" /></g>,
+  <g key="4"><path className="d" pathLength={1} d="M6 48h44" /><path className="bar" d="M13 45V34" /><path className="bar" d="M23 45V26" /><path className="bar" d="M33 45V30" /><path className="bar bar-a" d="M43 45V14" /></g>,
+  <g key="5"><circle className="d" pathLength={1} cx="28" cy="28" r="19" /><path className="d" pathLength={1} d="M9 28h38M28 9c7 7 7 31 0 38M28 9c-7 7-7 31 0 38" /><circle className="pin" cx="17" cy="19" r="2" /><circle className="pin" cx="38" cy="22" r="2" /><circle className="pin" cx="33" cy="36" r="2" /><circle className="pin" cx="20" cy="34" r="2" /><circle className="pin" cx="41" cy="31" r="2" /></g>,
+];
 function Why() {
   return (
     <section className="x-why x-light" aria-labelledby="x-why-title">
@@ -434,10 +480,13 @@ function Why() {
         <h2 id="x-why-title" className="x-h2" data-x-split>Why owners hire&nbsp;me</h2>
         <p className="x-sub">Six reasons.<br />All of them checkable.</p>
       </div>
-      <ol className="x-why-grid" data-x-cards>
+      <ol className="x-why-grid" data-x-cards data-x-spot>
         {reasons.map((r, i) => (
           <li key={r.t} style={css({ "--i": i })}>
-            <span className="x-why-no">0{i + 1}</span>
+            <div className="x-why-top">
+              <span className="x-why-no">0{i + 1}</span>
+              <svg className="x-why-ic" viewBox="0 0 56 56" aria-hidden="true">{whyIc[i]}</svg>
+            </div>
             <h3>{r.t}</h3>
             <p>{r.b}</p>
           </li>
@@ -478,33 +527,53 @@ function Process() {
 }
 
 /* ---------- Round 3: industries ---------- */
-const inds: [string, string?][] = [
-  ["Demolition", "Monash, Forged"],
-  ["Trades & home services"],
-  ["Solar", "New Earth Solar"],
-  ["Real estate"],
-  ["Coaching & courses", "Excelerate You"],
-  ["E-commerce", "Next LVL Peptides"],
-  ["Legal document services", "Pro Elite Service"],
-  ["SaaS", "Done By One"],
-  ["Finance", "Kingdom Credit"],
+type Ind = { n: string; h: string; path: string[]; proof?: string };
+const inds: Ind[] = [
+  { n: "Demolition", h: "Quote requests that never go missing.", path: ["Google + Meta Ads", "Quote form into GoHighLevel", "Instant SMS + email", "Monday lead report"], proof: "Monash Demolition: around 34 quote requests and calls a month. Also Forged Demolition." },
+  { n: "Trades & home services", h: "Every call and form answered, even while you're on the tools.", path: ["Google Ads + Business Profile", "Calls and forms in one pipeline", "Missed-call text back", "Weekly lead report"] },
+  { n: "Solar", h: "Leads qualified before your rep picks up the phone.", path: ["Meta Ads lead forms", "Landing page with qualifying questions", "SMS follow-up + booking", "Pipeline by stage"] },
+  { n: "Real estate", h: "Appraisal requests booked straight into the calendar.", path: ["Meta + Google Ads", "Appraisal landing page", "Auto-reply with booking link", "Long-term nurture emails"] },
+  { n: "Coaching & courses", h: "Funnels and webinars that fill themselves.", path: ["Meta Ads", "Funnel + webinar sign-up", "Reminders and replays", "Sales calls booked"], proof: "Excelerate You: funnels, webinar setup, Facebook ads and CRM, built with the Graydots team." },
+  { n: "E-commerce", h: "A storefront that sells, then follows up.", path: ["Meta Ads + email", "GoHighLevel store + Stripe", "Follow-up emails", "Sales tracking"], proof: "Next LVL Peptides: homepage built in GoHighLevel from a Figma design, with Stripe payments." },
+  { n: "Legal document services", h: "Trust first, then the enquiry.", path: ["Google Ads + SEO", "Case studies page + form", "Instant reply + booking", "Pipeline by case type"], proof: "Pro Elite Service: case studies page built in GoHighLevel." },
+  { n: "SaaS", h: "Demos booked, trials followed up.", path: ["Ads + content", "Landing page + demo booking", "Onboarding emails", "KPI dashboard"], proof: "Done By One: strategy, branding, funnels, CRM and automation, built with the Graydots team." },
+  { n: "Finance", h: "Applications sorted and followed up the same day.", path: ["Google + Meta Ads", "Application form into the CRM", "Routed by type + SMS reply", "Weekly report"] },
 ];
 function Industries() {
   return (
-    <section className="x-ind x-dark" aria-labelledby="x-ind-title">
+    <section className="x-ind x-dark" aria-labelledby="x-ind-title" data-x-ind data-x-cursor="">
       <div className="x-ind-head">
         <Mono className="x-dim">Who I build for</Mono>
-        <h2 id="x-ind-title" className="x-sr">Industries</h2>
-        <p className="x-lede x-dim">Any business that grows through enquiries, calls and bookings. These are the ones I know best.</p>
+        <h2 id="x-ind-title" className="x-h2" data-x-split>Pick your industry.</h2>
+        <p className="x-lede x-dim">See how the system would run for a business like yours. Same parts every time, set up for how your customers buy.</p>
       </div>
-      <ul className="x-ind-list" data-x-cards>
-        {inds.map(([n, p], i) => (
-          <li key={n} style={css({ "--i": i })}>
-            <span className="x-ind-n">{n}</span>
-            {p && <span className="x-ind-p">{p}</span>}
-          </li>
+      <div className="x-ind-grid">
+        {inds.map((d, i) => (
+          <div key={d.n} className={i === 0 ? "x-ind-item is-on" : "x-ind-item"} data-x-ind-item={i}>
+            <button type="button" className="x-ind-btn" id={`x-indb-${i}`} aria-expanded={i === 0} aria-controls={`x-indp-${i}`} data-x-ind-btn={i}>
+              <span className="x-ind-no">0{i + 1}</span>
+              <span className="x-ind-n">{d.n}</span>
+              <Arrow />
+            </button>
+            <div className="x-ind-panel" id={`x-indp-${i}`} role="region" aria-labelledby={`x-indb-${i}`}>
+              <div className="x-ind-in">
+                <Mono className="x-dim">The system for {d.n.toLowerCase()}</Mono>
+                <h3>{d.h}</h3>
+                <ol className="x-ind-path">
+                  {d.path.map((st, k) => (
+                    <li key={st} style={css({ "--k": k })}>
+                      <i />
+                      <span className="x-mono">{["Find", "Capture", "Follow up", "Measure"][k]}</span>
+                      <b>{st}</b>
+                    </li>
+                  ))}
+                </ol>
+                {d.proof ? <p className="x-ind-proof"><em>Proof</em>{d.proof}</p> : <p className="x-ind-proof x-ind-proof-n"><em>Plan</em>Built from the same parts as my demolition systems.</p>}
+              </div>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

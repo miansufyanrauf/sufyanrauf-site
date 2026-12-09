@@ -97,6 +97,73 @@
     if (l !== navLight) { navLight = l; nav.classList.toggle("is-light", l); }
   }
 
+  /* ---------- Hero stages: headline word, field word and the example lead move together ---------- */
+  var rot = $("[data-x-rot]"), heroS = $("[data-x-hero]"), flowEl = $("[data-x-flow]");
+  var stage = { i: 0, go: function () {} };
+  if (rot && heroS) {
+    var rw = $$("span", rot), sBtns = flowEl ? $$("[data-x-step]", flowEl) : [], sCards = flowEl ? $$("[data-x-flow-card]", flowEl) : [];
+    var DUR = 4600, sT = 0, sVis = true, sHover = false;
+    var go = function (n) {
+      var prev = stage.i; n = (n + rw.length) % rw.length; stage.i = n;
+      if (n !== prev) {
+        var a = rw[prev], b = rw[n];
+        a.classList.remove("is-on", "is-in");
+        if (!reduce) { a.classList.add("is-out"); setTimeout(function () { a.classList.remove("is-out"); }, 800); }
+        b.classList.add("is-on"); if (!reduce) b.classList.add("is-in");
+        heroS.dispatchEvent(new CustomEvent("x-word", { detail: n }));
+      }
+      sBtns.forEach(function (bt, k) {
+        bt.classList.toggle("is-on", k === n); bt.classList.toggle("is-done", k < n);
+        bt.setAttribute("aria-pressed", String(k === n));
+        var bar = bt.querySelector("b"); if (k === n && bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+      });
+      sCards.forEach(function (c, k) { c.classList.toggle("is-on", k === n); });
+      plan();
+    };
+    var plan = function () {
+      clearTimeout(sT);
+      var run = !reduce && sVis && !sHover && !D.hidden;
+      if (flowEl) flowEl.classList.toggle("is-paused", !run);
+      if (run) sT = setTimeout(function () { go(stage.i + 1); }, DUR);
+    };
+    stage.go = go;
+    if (flowEl) flowEl.style.setProperty("--dur", DUR + "ms");
+    sBtns.forEach(function (bt, k) { bt.addEventListener("click", function () { go(k); }); });
+    heroS.addEventListener("x-next", function () { go(stage.i + 1); });
+    // before the field has started (phones wait a moment), a plain tap still moves the story on
+    heroS.addEventListener("click", function (e) { if (!(heroS.__pd && performance.now() - heroS.__pd < 1500) && !e.target.closest("a, button, [data-x-flow]")) go(stage.i + 1); });
+    if (flowEl && fine) {
+      flowEl.addEventListener("pointerenter", function () { sHover = true; plan(); });
+      flowEl.addEventListener("pointerleave", function () { sHover = false; go(stage.i); });
+    }
+    new IntersectionObserver(function (es) { sVis = es[0].isIntersecting; if (sVis) go(stage.i); else plan(); }).observe(heroS);
+    D.addEventListener("visibilitychange", function () { D.hidden ? plan() : go(stage.i); });
+    if (reduce && flowEl) flowEl.classList.add("is-paused");
+  }
+
+  /* ---------- Industries picker ---------- */
+  var indEl = $("[data-x-ind]");
+  if (indEl) {
+    var iItems = $$("[data-x-ind-item]", indEl), iBtns = $$("[data-x-ind-btn]", indEl), iT = 0;
+    var pick = function (n) {
+      iItems.forEach(function (it, k) { it.classList.toggle("is-on", k === n); });
+      iBtns.forEach(function (bt, k) { bt.setAttribute("aria-expanded", String(k === n)); });
+    };
+    iBtns.forEach(function (bt, k) {
+      bt.addEventListener("click", function () { pick(k); });
+      if (fine && desk) bt.addEventListener("pointerenter", function () { clearTimeout(iT); iT = setTimeout(function () { pick(k); }, 90); });
+    });
+  }
+
+  /* ---------- Spotlight cards (why section) ---------- */
+  if (fine) $$("[data-x-spot] > li").forEach(function (li) {
+    li.addEventListener("pointermove", function (e) {
+      var r = li.getBoundingClientRect();
+      li.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+      li.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+    });
+  });
+
   if (reduce) {
     addEventListener("scroll", navCheck, { passive: true });
     $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { el.classList.add("in"); });
@@ -109,32 +176,19 @@
   $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }); });
   if (!desk) $$(".x-scard").forEach(function (el) { el.classList.add("x-m-in"); seen(el, function (t) { t.classList.add("in"); }); });
 
-  /* ---------- Hero rotating word ---------- */
-  var rot = $("[data-x-rot]");
-  if (rot) {
-    var rw = $$("span", rot), ri = 0, rhost = rot.closest("[data-x-hero]");
-    setInterval(function () {
-      if (D.hidden || rot.getBoundingClientRect().bottom < 0) return;
-      var a = rw[ri]; ri = (ri + 1) % rw.length; var b = rw[ri];
-      a.classList.remove("is-on", "is-in"); a.classList.add("is-out");
-      b.classList.add("is-on", "is-in");
-      if (rhost) rhost.dispatchEvent(new CustomEvent("x-word", { detail: ri }));
-      setTimeout(function () { a.classList.remove("is-out"); }, 800);
-    }, 3600);
-  }
-
   /* ---------- Line field ---------- */
   function field(cv, still) {
     var soft = cv.dataset.xField === "soft";
     var host = cv.parentElement, ctx = cv.getContext("2d");
     var dpr = Math.min(devicePixelRatio || 1, 1.5), w = 0, h = 0, L = [], t0 = performance.now();
-    var mx = -9999, my = -9999, tx = -9999, ty = -9999, down = 0, charge = 0, comets = [], on = false, raf = 0;
+    var downAt = 0, mx = -9999, my = -9999, tx = -9999, ty = -9999, down = 0, charge = 0, comets = [], on = false, raf = 0;
     // Hero only: a second set of lines that spell the word the headline is on (JOBS, LEADS, BOOKED, CALLS).
-    var isHero = host.hasAttribute("data-x-hero"), WD = ["JOBS", "LEADS", "BOOKED", "CALLS"], wi = 0, WP = [], wcache = [], fontOk = false;
+    var isHero = host.hasAttribute("data-x-hero"), WD = ["LEADS", "CALLS", "BOOKED", "JOBS"], wi = 0, WP = [], wcache = [], fontOk = false;
     function wordPts(txt) {
-      var r0 = host.getBoundingClientRect(), te = host.querySelector("[data-x-wtop]"), be = host.querySelector(".x-hero-card");
-      var y0 = (te ? te.getBoundingClientRect().bottom - r0.top : h * 0.42) + (w < 700 ? 30 : 40);
-      var y1 = (be ? be.getBoundingClientRect().top - r0.top : h * 0.8) - (w < 700 ? 26 : 36);
+      var r0 = host.getBoundingClientRect(), te = host.querySelector("[data-x-wtop]"), y1 = h * 0.8;
+      $$(".x-hero-card, [data-x-flow]", host).forEach(function (el) { var bb = el.getBoundingClientRect(); if (bb.height) y1 = Math.min(y1, bb.top - r0.top); });
+      var y0 = (te ? te.getBoundingClientRect().bottom - r0.top : h * 0.42) + (w < 700 ? 26 : 40);
+      y1 -= w < 700 ? 22 : 36;
       if (y1 - y0 < 90) { y0 = h * 0.46; y1 = h * 0.8; }
       var padX = parseFloat(getComputedStyle(host).paddingLeft) || 24, bw = w - padX * 2, bh = y1 - y0;
       var sc = w < 700 ? 0.5 : 0.28, oc = D.createElement("canvas"), ox = oc.getContext("2d");
@@ -281,7 +335,7 @@
         if (still) draw(2000);
       };
       (D.fonts && D.fonts.ready ? D.fonts.ready : Promise.resolve()).then(fready);
-      host.addEventListener("x-word", function (e) { setWord(e.detail | 0); });
+      host.addEventListener("x-word", function (e) { setWord(e.detail | 0, still); if (still) draw(2000); });
     }
     if (still) { draw(2000); return; }
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(host);
@@ -292,10 +346,17 @@
     host.addEventListener("pointerleave", function () { tx = ty = -9999; down = 0; charge = 0; });
     host.addEventListener("pointerdown", function (e) {
       if (e.target.closest("a,button")) return;
-      pos(e); if (mx < -999) { mx = tx; my = ty; } down = 1;
+      pos(e); if (mx < -999) { mx = tx; my = ty; } down = 1; downAt = host.__pd = performance.now();
     });
     function release() {
       if (!down) return; down = 0;
+      if (isHero && performance.now() - downAt < 260) {
+        // a quick tap or click moves the story on: the word bursts and re-forms as the next one
+        charge = 0; host.__charge = 0;
+        host.dispatchEvent(new CustomEvent("x-next"));
+        if (!fine) { tx = ty = -9999; }
+        return;
+      }
       var k = Math.max(0.35, charge);
       for (var i = 0; i < L.length; i++) {
         var p = L[i], dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -319,6 +380,7 @@
   var wait = desk ? 60 : 2500;
   function arm() { setTimeout(boot, wait); if (!desk) ["touchstart", "scroll"].forEach(function (e) { addEventListener(e, boot, { once: true, passive: true }); }); }
   if (D.readyState === "complete") arm(); else addEventListener("load", arm);
+  setTimeout(boot, desk ? 1500 : 3500);
 
   /* ---------- Services core: a dotted sphere with amber leads orbiting ---------- */
   function sphere(cv, still) {
