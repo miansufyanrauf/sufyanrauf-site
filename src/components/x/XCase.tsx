@@ -30,6 +30,15 @@ function Wipe({ to }: { to: "light" | "dark" }) {
 }
 
 function Media({ p }: { p: Project }) {
+  // Desktop and phone screenshots of the client's live site, on a transparent background.
+  if (p.shot?.caption) {
+    return (
+      <figure className="x-cs-mock" style={css({ "--ac": p.accent })}>
+        <img src={p.shot.src} width={p.shot.w} height={p.shot.h} alt={p.shot.alt} fetchPriority="high" decoding="async" />
+        <figcaption className="x-mono">{p.shot.caption}</figcaption>
+      </figure>
+    );
+  }
   if (p.shot) {
     return (
       <div className="x-cs-stage x-wm-browser" style={css({ "--ac": p.accent })}>
@@ -142,7 +151,7 @@ export function XCase({ slug }: { slug: string }) {
           <h2 id="x-cs-cta" className="x-ct-title" data-x-split>Want this for <em className="x-it">your</em> business?</h2>
           <p className="x-lede x-dim">Start with a free lead-leak audit, website mockup, CRM review or automation plan. You keep it either way.</p>
           <div className="x-cs-cta-row">
-            <a href={bookingHref} data-book="x_case" className="x-hero-btn" data-x-mag><span>Book a free call</span><Arrow /></a>
+            <a href={bookingHref} target="_blank" rel="noopener" data-book="x_case" className="x-hero-btn" data-x-mag><span>Book a free call</span><Arrow /></a>
             <Line href="/#contact">See the free starting points</Line>
           </div>
         </section>

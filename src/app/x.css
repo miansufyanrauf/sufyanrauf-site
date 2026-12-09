@@ -5823,3 +5823,211 @@ html:not(.js) .x-map-cc li {
 .x-wcard .x-stat-art {
   padding-top: 17%;
 }
+
+/* Booking: fallback when the Cal.com embed can't load on the visitor's network */
+.cal-failed {
+  display: none;
+}
+#cal-inline[data-failed] .cal-fallback,
+#cal-inline[data-failed] > :not(.cal-failed) {
+  display: none;
+}
+#cal-inline[data-failed] .cal-failed,
+.cal-dialog .cal-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(28px, 5vw, 56px);
+}
+#cal-inline[data-failed] {
+  min-height: 0;
+}
+.cal-failed h2,
+.cal-failed h3 {
+  font-family: var(--font-xdisplay), system-ui, sans-serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0;
+}
+.cal-failed .cal-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--amber, #ff9f2e);
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+}
+.cal-failed .cal-open:hover {
+  background: #ffb55c;
+}
+.cal-failed .cal-open svg {
+  width: 18px;
+  height: 18px;
+}
+.cal-failed p {
+  color: #a6a7ab;
+  font-size: 15px;
+  margin: 0;
+}
+.cal-failed p a {
+  color: var(--amber, #ff9f2e);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-book][aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.75;
+}
+.cal-dialog {
+  --amber: #ff9f2e;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(520px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid #26262b;
+  border-radius: 18px;
+  background: #0f0f11;
+  color: #ececec;
+  box-shadow: 0 40px 120px -40px rgba(255, 159, 46, 0.3);
+}
+.cal-dialog::backdrop {
+  background: rgba(5, 6, 8, 0.72);
+  backdrop-filter: blur(4px);
+}
+.cal-dialog-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #a6a7ab;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Client site mockups (desktop + phone screenshots, transparent background) */
+.x-cs-mock {
+  position: relative;
+  margin: 0;
+  padding: clamp(18px, 4vw, 56px) clamp(12px, 4vw, 64px) clamp(10px, 2vw, 28px);
+  border-radius: 20px;
+  background: radial-gradient(120% 90% at 70% 0%, color-mix(in srgb, var(--ac) 45%, #1a1b1f) 0%, #15161a 55%, #0e0f12 100%);
+}
+.x-cs-mock img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.x-cs-mock figcaption {
+  margin-top: clamp(8px, 1.5vw, 18px);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b8c91;
+}
+.x-wm-mockup .x-wm-mock {
+  position: absolute;
+  inset: 12% 3% 3%;
+}
+.x-wcard-media.x-wm-mockup .x-wm-mock img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.35));
+  transition: transform 1.1s var(--ease);
+}
+.x-wcard:hover .x-wcard-media.x-wm-mockup .x-wm-mock img {
+  transform: translateY(-6px);
+}
+/* Two sites on one card: Monash behind on the left, Forge in front on the right */
+.x-wcard-media.x-wm-mockup .x-wm-mock2 img:first-child {
+  inset: 4% 22% 16% -2%;
+  width: 80%;
+  height: 80%;
+}
+.x-wcard-media.x-wm-mockup .x-wm-mock2 img:last-child {
+  inset: 26% -2% -6% 22%;
+  width: 80%;
+  height: 80%;
+}
+
+/* Phones and tablets: every link and button is at least 44px tall. The extra height is padding,
+   cancelled by a negative margin, so the text size and the layout stay the same. */
+@media (max-width: 1023px) {
+  .x .x-line-link {
+    padding-top: 19px;
+    margin-top: -19px;
+    min-height: 44px;
+  }
+  .x .x-ext,
+  .x .x-ct-social a,
+  .x .x-ct-info a,
+  .x .x-logo,
+  .x .x-cs-back,
+  .x .x-hero-sub {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .x .x-ext svg {
+    margin-left: 6px;
+  }
+  .x .x-foot-links a,
+  .x .x-foot-links .x-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+  .x .x-scroll {
+    /* Same 22px ring, drawn inside a 44px tap area */
+    width: 44px;
+    height: 44px;
+    left: calc(var(--pad) - 11px);
+    bottom: 23px;
+    border: 0;
+    background: radial-gradient(circle, transparent 10px, var(--hair) 10.5px, var(--hair) 11px, transparent 11.5px);
+  }
+  .x .x-pill,
+  .x .x-holo-tab {
+    min-height: 44px;
+  }
+}
+
+/* Phones: the headline is visible at first paint. The intro animates from visible
+   (a short settle, no fade from transparent), so a slow phone never shows a blank hero. */
+@media (max-width: 1023px) {
+  .x-h1-l > span {
+    animation: x-settle 0.7s var(--ease) both;
+  }
+  .x-rot > span.is-on:not(.is-in) .x-rc {
+    animation: x-settle 0.7s var(--ease) both;
+    animation-delay: 0s;
+  }
+}
+@keyframes x-settle {
+  from {
+    transform: translateY(0.12em);
+  }
+}

@@ -28,8 +28,8 @@ export const site = {
 };
 
 // Every "book" button carries data-book: with JavaScript it opens the Cal.com popup,
-// without it the link falls back to the booking section at the bottom of the home page.
-export const bookingHref = "/#book-call";
+// without it (or before the page has hydrated) the link opens the Cal.com page in a new tab.
+export const bookingHref = site.cal.url;
 
 export const offer = {
   cta: "Book a free call",
@@ -80,7 +80,7 @@ export type Project = {
   after: Flow;
   tags: string[];
   // Real screenshot of the live work. frame: show it inside a browser frame (raw screenshots only).
-  shot?: { src: string; w: number; h: number; alt: string; frame?: boolean };
+  shot?: { src: string; w: number; h: number; alt: string; frame?: boolean; caption?: string };
   logo?: string;
 };
 
@@ -161,6 +161,8 @@ export const projects: Project[] = [
       { label: "Monday lead report" },
     ],
     tags: ["Google Ads", "GoHighLevel", "Webhooks", "Reporting"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop", caption: "Client's live website" },
   },
   {
     slug: "forge-demolition",
@@ -180,6 +182,8 @@ export const projects: Project[] = [
     stats: [{ n: "60", t: "quote requests a month, from Google Ads" }],
     after: [{ label: "Google Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
     tags: ["Google Ads", "GoHighLevel", "Automation"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile", caption: "Client's live website" },
   },
   {
     slug: "smog-king",
@@ -201,6 +205,8 @@ export const projects: Project[] = [
     before: [{ label: "Unmapped workflows", bad: true }],
     after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
     tags: ["GoHighLevel", "Organic funnels", "Workflows", "SMS and email copy"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, alt: "Smog King website on desktop and mobile", caption: "Client's live website" },
   },
   {
     slug: "rouge-ink-ora-studios",
@@ -213,6 +219,8 @@ export const projects: Project[] = [
     result: null,
     after: [{ label: "GoHighLevel" }, { label: "Automation" }, { label: "Flodesk" }],
     tags: ["GoHighLevel", "Flodesk", "Automation"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/rouge-ink-ora-studios-mockup.webp", w: 1600, h: 1000, alt: "Rouge Ink / Ora Studios website on desktop and mobile", caption: "Client's live website" },
   },
   {
     slug: "next-lvl-peptides",
@@ -225,6 +233,8 @@ export const projects: Project[] = [
     result: null,
     after: [{ label: "Figma design" }, { label: "GoHighLevel page" }, { label: "Stripe" }],
     tags: ["GoHighLevel", "Figma", "Stripe"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/next-lvl-peptides-mockup.webp", w: 1600, h: 1000, alt: "Next LVL Peptides website on desktop and mobile", caption: "Client's live website" },
   },
   {
     slug: "pro-elite-service",
@@ -237,6 +247,8 @@ export const projects: Project[] = [
     result: null,
     after: [{ label: "Case studies" }, { label: "GoHighLevel page" }],
     tags: ["GoHighLevel", "Web design"],
+    // Real screenshots of the client's live site, from the case-mockups branch.
+    shot: { src: "/work/mockups/pro-elite-service-mockup.webp", w: 1600, h: 1000, alt: "Pro Elite Service website on desktop and mobile", caption: "Client's live website" },
   },
 ];
 

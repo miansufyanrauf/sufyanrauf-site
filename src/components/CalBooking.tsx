@@ -4,15 +4,20 @@ import { useEffect } from "react";
 import { site } from "@/content";
 import { track } from "@/lib/track";
 
-// Cal.com booking. The embed script is heavy, so it loads only when it is needed:
-// on the first interaction with the page, or when the inline calendar comes near the screen.
-// Every link marked data-book then opens the booking popup. If the script cannot load,
-// the click opens the Cal.com page itself instead.
+// Cal.com booking.
+// - Every link marked data-book opens the Cal.com popup (modal). Its href is the Cal.com page
+//   itself, so a click before the page has hydrated still reaches the calendar, in a new tab.
+// - The inline calendar in #cal-inline loads when it comes near the screen.
+// - Some networks get a Cloudflare check from Cal.com and the browser then blocks embed.js.
+//   Six seconds after the embed starts loading it is checked: if the real script never ran,
+//   the inline box shows a "Pick a time on Cal.com" block and the buttons open Cal.com in a new
+//   tab instead of an empty popup.
 
 const SRC = "https://app.cal.com/embed/embed.js";
+const CHECK_MS = 6000;
 const { link, url, namespace } = site.cal;
 const light = { layout: "month_view", theme: "light" };
-// The new design (/preview) is dark with one amber accent: the calendar follows it.
+// The site is dark with one amber accent: the calendar follows it.
 const dark = { layout: "month_view", theme: "dark" };
 const darkVars = {
   "cal-brand": "#ff9f2e",
@@ -36,7 +41,7 @@ const isDark = () => !!document.querySelector(".x");
 const cfg = () => (isDark() ? dark : light);
 
 type CalApi = ((...args: unknown[]) => void) & { q?: unknown[] };
-type CalFn = CalApi & { loaded?: boolean; ns: Record<string, CalApi>; q: unknown[] };
+type CalFn = CalApi & { loaded?: boolean; version?: string; ns: Record<string, CalApi>; q: unknown[] };
 declare global {
   interface Window {
     Cal?: CalFn;
@@ -45,6 +50,7 @@ declare global {
 
 let state: "idle" | "loading" | "ready" | "failed" = "idle";
 let waiting: Promise<void> | null = null;
+let inlineReady = false;
 
 // Cal.com's standard queue stub: calls made before the script loads are queued and replayed.
 function stub() {
@@ -78,32 +84,61 @@ function stub() {
   w.Cal = w.Cal || cal;
 }
 
+// The stub keeps a .q queue even after the real script runs, so .q alone can't tell them apart.
+// The real embed.js sets Cal.version; the stub never does.
+const realCal = () => !!window.Cal?.version;
+const inlineBox = () => document.getElementById("cal-inline");
+const calFrame = (el: Element | null) => !!el?.querySelector("iframe");
+
+function showInlineFallback() {
+  const box = inlineBox();
+  if (box && !inlineReady) box.setAttribute("data-failed", "");
+}
+
+function fail() {
+  if (state === "failed") return;
+  state = "failed";
+  showInlineFallback();
+}
+
 function load(): Promise<void> {
   if (waiting) return waiting;
   state = "loading";
   stub();
   window.Cal!("init", namespace, { origin: "https://app.cal.com" });
-  // Booking finished inside the Cal.com popup or inline calendar. Cal.com has sent both the
-  // older and the V2 event name, so listen to both and count each booking once.
+  const api = window.Cal!.ns[namespace];
+  // Booking finished in the popup or the inline calendar. Cal.com has sent both the older and
+  // the V2 event name, so listen to both and count each booking once.
   let lastBooking = 0;
   const booked = () => {
     if (Date.now() - lastBooking < 5000) return;
     lastBooking = Date.now();
-    track("cal_booking", { cal_link: link });
+    track("book_call_completed", { cal_link: link, page_path: location.pathname });
   };
-  ["bookingSuccessfulV2", "bookingSuccessful"].forEach((action) =>
-    window.Cal!.ns[namespace]("on", { action, callback: booked }),
-  );
+  ["bookingSuccessfulV2", "bookingSuccessful"].forEach((action) => api("on", { action, callback: booked }));
+  // The booking page inside an iframe has rendered: the calendar really works on this network.
+  api("on", {
+    action: "linkReady",
+    callback: () => {
+      state = "ready";
+      const box = inlineBox();
+      if (box && calFrame(box)) {
+        inlineReady = true;
+        box.removeAttribute("data-failed");
+        box.setAttribute("data-live", "");
+      }
+    },
+  });
   const script = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
   waiting = new Promise((resolve) => {
-    const done = (ok: boolean) => {
-      state = ok ? "ready" : "failed";
+    const settle = () => {
+      if (state === "loading") (realCal() ? (state = "ready") : fail());
       resolve();
     };
-    if (!script) return done(false);
-    script.addEventListener("load", () => done(true), { once: true });
-    script.addEventListener("error", () => done(false), { once: true });
-    setTimeout(() => state === "loading" && done(false), 8000);
+    if (!script) return fail(), resolve();
+    script.addEventListener("load", () => realCal() && settle(), { once: true });
+    script.addEventListener("error", () => (fail(), resolve()), { once: true });
+    setTimeout(settle, CHECK_MS);
   });
   return waiting;
 }
@@ -121,6 +156,30 @@ function openModal() {
   ui();
 }
 
+// Our own small popup with the Cal.com link, for when the embed failed and a new tab could not
+// be opened straight from the click (browsers block window.open after a wait).
+function fallbackDialog() {
+  let d = document.getElementById("cal-fallback-dialog") as HTMLDialogElement | null;
+  if (!d) {
+    d = document.createElement("dialog");
+    d.id = "cal-fallback-dialog";
+    d.className = "cal-dialog";
+    d.setAttribute("aria-labelledby", "cal-dialog-h");
+    d.innerHTML =
+      `<button type="button" class="cal-dialog-x" aria-label="Close">×</button>` +
+      `<div class="cal-failed"><h2 id="cal-dialog-h">Pick a time on Cal.com</h2>` +
+      `<a class="cal-open" href="${url}" target="_blank" rel="noopener">Open the booking calendar</a>` +
+      `<p>or email <a href="mailto:${site.email}">${site.email}</a></p></div>`;
+    const dd = d;
+    dd.addEventListener("click", (e) => {
+      const t = e.target as Element;
+      if (t === dd || t.closest(".cal-dialog-x") || t.closest(".cal-open")) dd.close();
+    });
+    document.body.appendChild(dd);
+  }
+  if (!d.open) d.showModal();
+}
+
 export function CalBooking() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -128,9 +187,18 @@ export function CalBooking() {
       if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       track("book_call_click", { button_location: el.getAttribute("data-book") || "unknown", page_path: location.pathname });
-      if (state === "failed") return void window.open(url, "_blank", "noopener");
-      // After an async wait a new tab would be popup-blocked, so fall back in the same tab.
-      load().then(() => (state === "ready" ? openModal() : location.assign(url)));
+      if (state === "failed") {
+        // Still inside the click, so the new tab is allowed.
+        if (!window.open(url, "_blank", "noopener")) fallbackDialog();
+        return;
+      }
+      if (state === "ready") return openModal();
+      el.setAttribute("aria-busy", "true");
+      load().then(() => {
+        el.removeAttribute("aria-busy");
+        if (state === "ready") openModal();
+        else fallbackDialog();
+      });
     };
     document.addEventListener("click", onClick);
 
@@ -143,8 +211,10 @@ export function CalBooking() {
     evs.forEach((ev) => addEventListener(ev, warm, { passive: true, once: true }));
 
     // Inline calendar in the contact section.
-    const box = document.getElementById("cal-inline");
+    const box = inlineBox();
     let io: IntersectionObserver | undefined;
+    let check: ReturnType<typeof setTimeout> | undefined;
+    let late: ReturnType<typeof setTimeout> | undefined;
     if (box) {
       io = new IntersectionObserver(
         (entries) => {
@@ -153,7 +223,12 @@ export function CalBooking() {
           load();
           window.Cal!.ns[namespace]("inline", { elementOrSelector: "#cal-inline", calLink: link, config: cfg() });
           ui();
-          load().then(() => state === "ready" && box.setAttribute("data-live", ""));
+          // Failed if the real script never ran or no Cal.com iframe was made.
+          check = setTimeout(() => {
+            if (!realCal() || !calFrame(box)) showInlineFallback();
+          }, CHECK_MS);
+          // The iframe itself can be blocked too: if the booking page never renders, offer the link.
+          late = setTimeout(() => !inlineReady && showInlineFallback(), CHECK_MS * 2.5);
         },
         { rootMargin: "2000px 0px" },
       );
@@ -164,6 +239,8 @@ export function CalBooking() {
       document.removeEventListener("click", onClick);
       evs.forEach((ev) => removeEventListener(ev, warm));
       io?.disconnect();
+      clearTimeout(check);
+      clearTimeout(late);
     };
   }, []);
   return null;

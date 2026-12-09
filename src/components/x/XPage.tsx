@@ -17,7 +17,7 @@ export function Mono({ children, className = "" }: { children: React.ReactNode; 
 
 export function Line({ href, children, book, ext }: { href: string; children: React.ReactNode; book?: string; ext?: boolean }) {
   return (
-    <a href={href} className="x-line-link" data-book={book} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>
+    <a href={href} className="x-line-link" data-book={book} {...(ext || book ? { target: "_blank", rel: "noopener" } : {})}>
       <span>{children}</span>
       <Arrow />
     </a>
@@ -50,7 +50,7 @@ export function Nav() {
           <span className="x-logo-name"><span>Sufyan Rauf</span><span aria-hidden="true">Sufyan Rauf</span></span>
         </a>
         <div className="x-nav-r">
-          <a href={bookingHref} data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
+          <a href={bookingHref} target="_blank" rel="noopener" data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
           <button type="button" className="x-pill" data-x-menu-btn data-x-mag aria-expanded="false" aria-controls="x-menu">
             <span>Menu</span><i aria-hidden="true" />
           </button>
@@ -68,7 +68,7 @@ export function Nav() {
           ))}
         </nav>
         <div className="x-menu-foot">
-          <a href={bookingHref} data-book="x_menu" className="x-menu-book">Book a free call <Arrow /></a>
+          <a href={bookingHref} target="_blank" rel="noopener" data-book="x_menu" className="x-menu-book">Book a free call <Arrow /></a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.city} · <Clock zone={site.timeZone} /></span>
         </div>
@@ -115,7 +115,7 @@ function Hero() {
         </span>
       </h1>
       <div className="x-hero-cta">
-        <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
+        <a href={bookingHref} target="_blank" rel="noopener" data-book="x_hero" className="x-hero-btn" data-x-mag>
           <span>Book a free call</span><Arrow />
         </a>
         <a href="#work" className="x-hero-sub">See the work</a>
@@ -249,13 +249,13 @@ function Facts() {
 /* ---------- 5. Selected work: horizontal on desktop ---------- */
 type Card = {
   key: string; name: string; tag: string; dek: string; res?: string; href?: string; ac: string;
-  kind: "photo" | "browser" | "stat"; img?: { src: string; w: number; h: number; alt: string }; stat?: { big: string; small: string; k: string };
+  kind: "photo" | "browser" | "stat" | "mockup"; img?: { src: string; w: number; h: number; alt: string }; img2?: { src: string; w: number; h: number; alt: string }; stat?: { big: string; small: string; k: string };
 };
 const work: Card[] = [
   { key: "ey", href: "/work/excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", ac: "#9B8CFF", kind: "photo", dek: "Funnels, Facebook ads, webinar setup and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
   { key: "cl", href: "/work/cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", ac: "#F2C14E", kind: "browser", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
-  { key: "sk", href: "/work/smog-king", name: "Smog King", tag: "Automotive education · US", ac: "#ff9f2e", kind: "stat", stat: { big: "6,383", small: "leads captured through the CRM and organic funnels I built", k: "Leads captured" }, dek: "GoHighLevel account and organic funnels built from day one, plus the setter and closer copy.", res: "6,383 leads captured" },
-  { key: "dm", href: "/work/monash-demolition", name: "Monash & Forge Demolition", tag: "Demolition · Australia", ac: "#e0473c", kind: "stat", stat: { big: "90+", small: "quote requests a month combined, from Google Ads alone", k: "Two demolition companies" }, dek: "Two lead systems set up from scratch: Google Ads, GoHighLevel pipeline and instant follow-up.", res: "Monash ~34 · Forge 60 a month" },
+  { key: "sk", href: "/work/smog-king", name: "Smog King", tag: "Automotive education · US", ac: "#ff9f2e", kind: "mockup", img: { src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, alt: "Smog King website on desktop and mobile" }, dek: "GoHighLevel account and organic funnels built from day one, plus the setter and closer copy.", res: "6,383 leads captured" },
+  { key: "dm", href: "/work/monash-demolition", name: "Monash & Forge Demolition", tag: "Demolition · Australia", ac: "#e0473c", kind: "mockup", img: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop" }, img2: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile" }, dek: "Two lead systems set up from scratch: Google Ads, GoHighLevel pipeline and instant follow-up.", res: "Monash ~34 · Forge 60 a month" },
   { key: "db", href: "/work/done-by-one", name: "Done By One", tag: "SaaS · With Graydots", ac: "#5FD38D", kind: "browser", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
   { key: "rp", name: "Raf Power", tag: "Solar · Australia", ac: "#ff6a3d", kind: "browser", dek: "Instant quote funnel for a solar installer, built with the Graydots team.", res: "Quote funnel", img: { src: "/images/work/real-rafpower.webp", w: 1100, h: 676, alt: "Raf Power solar website with an instant quote form" } },
   { key: "km", name: "Kingsmen", tag: "Luxury transport · US", ac: "#c9a96e", kind: "browser", dek: "Website for an elite protection and luxury transport company, built with the Graydots team.", res: "Brand website", img: { src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, alt: "Kingsmen website: elite protection, luxury transportation" } },
@@ -282,6 +282,12 @@ function WorkMedia({ w }: { w: Card }) {
         <span className="x-bw">
           <span className="x-bw-bar"><i /><i /><i /><em>{w.name}</em></span>
           <img src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />
+        </span>
+      )}
+      {w.kind === "mockup" && w.img && (
+        <span className={`x-wm-mock${w.img2 ? " x-wm-mock2" : ""}`}>
+          <img src={w.img.src} width={w.img.w} height={w.img.h} alt={w.img.alt} loading="lazy" decoding="async" />
+          {w.img2 && <img src={w.img2.src} width={w.img2.w} height={w.img2.h} alt={w.img2.alt} loading="lazy" decoding="async" />}
         </span>
       )}
       {w.kind === "stat" && w.stat && <StatArt {...w.stat} />}
@@ -737,7 +743,7 @@ function Contact() {
       <Mono className="x-ct-label">Free, no strings</Mono>
       <div className="x-ct-head">
         <h2 id="x-ct-title" className="x-ct-title" data-x-split>Your first win is <em className="x-it">on me.</em></h2>
-        <a href={bookingHref} data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
+        <a href={bookingHref} target="_blank" rel="noopener" data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="x-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
             <text textLength="500" lengthAdjust="spacing"><textPath href="#x-circ" textLength="500" lengthAdjust="spacing">Book a free call ✦ Book a free call ✦ Book a free call ✦</textPath></text>
@@ -748,7 +754,7 @@ function Contact() {
       <ol className="x-offers" data-x-cards>
         {offers.map((o, i) => (
           <li key={o.t} style={css({ "--i": i })}>
-            <a href={bookingHref} data-book={`x_offer_${i}`} className="x-offer">
+            <a href={bookingHref} target="_blank" rel="noopener" data-book={`x_offer_${i}`} className="x-offer">
               <span className="x-offer-no">0{i + 1}</span>
               <h3>{o.t}</h3>
               <p>{o.b}</p>
@@ -781,7 +787,12 @@ function Contact() {
           <p>Choose a slot that suits you. It shows in your own time zone.</p>
         </div>
         <div id="cal-inline" className="x-cal-frame">
-          <p className="cal-fallback">Loading the calendar… If it doesn&apos;t appear, <a href={site.cal.url} target="_blank" rel="noopener">open it on Cal.com</a>.</p>
+          <p className="cal-fallback">Loading the calendar…</p>
+          <div className="cal-failed">
+            <h3>Pick a time on Cal.com</h3>
+            <a className="cal-open" href={site.cal.url} target="_blank" rel="noopener">Open the booking calendar <Arrow /></a>
+            <p>or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
         </div>
       </div>
     </section>
