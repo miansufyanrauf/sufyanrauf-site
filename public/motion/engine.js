@@ -139,6 +139,27 @@
     });
   }
 
+  /* ---------- Lead story: the panel plays whichever step is in the middle of the screen ---------- */
+  var sys = D.getElementById("system");
+  if (sys) {
+    var stage = $(".stage", sys), lis = $$("[data-step-i]", sys), ats = $$("[data-at]", stage);
+    var ranges = [[0, 0], [1, 1], [2, 99], [3, 3], [4, 4], [5, 99]];
+    var times = ["0:00", "0:18", "0:19", "0:24", "2:10", "Mon"];
+    var cols = $$("[data-col]", stage), card = $("[data-card]", stage), clock = $("[data-clock]", stage), bars = $$("[data-bar]", stage);
+    var setStep = function (step) {
+      ats.forEach(function (a, k) { a.classList.toggle("on", step >= ranges[k][0] && step <= ranges[k][1]); });
+      var col = step <= 2 ? 0 : step === 3 ? 1 : step === 4 ? 2 : 3;
+      cols.forEach(function (c, i) { c.classList.toggle("is-on", i === col); });
+      if (card) { card.style.left = "calc(" + col * 25 + "% + " + (col ? 2 : 0) + "px)"; card.classList.toggle("is-won", col === 3); }
+      if (clock) clock.textContent = times[step];
+      bars.forEach(function (b, i) { b.classList.toggle("is-on", i <= step); });
+      lis.forEach(function (l, i) { l.classList.toggle("is-on", i === step); });
+    };
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setStep(+e.target.getAttribute("data-step-i")); });
+    }, { rootMargin: desk ? "-48% 0px -48% 0px" : "-72% 0px -24% 0px" });
+    lis.forEach(function (l) { sio.observe(l); });
+  }
 
   /* ---------- Page transitions: a curtain closes, the next page opens it ---------- */
   function leave(url) {
@@ -204,15 +225,6 @@
   } else {
     ["scroll", "touchstart", "pointerdown"].forEach(function (ev) { addEventListener(ev, start, { once: true, passive: true }); });
     setTimeout(start, 6000);
-  }
-
-  // The lead machine (WebGL particles): after the page has loaded, when the browser is idle.
-  if ($("[data-machine]")) {
-    var ric = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
-    var mDone = false, go = function () { if (mDone) return; mDone = true; ric(function () { load("machine.js"); }, { timeout: 1500 }); };
-    if (desk) { if (D.readyState === "complete") go(); else addEventListener("load", go); }
-    // Phones: on the first touch or scroll (a soft glow holds the place until then).
-    else ["scroll", "touchstart", "pointerdown"].forEach(function (ev) { addEventListener(ev, go, { once: true, passive: true }); });
   }
 
   function init() {
@@ -306,6 +318,11 @@
     var foot = $("[data-footer-reveal]");
     if (foot) gsap.fromTo(foot, { yPercent: -35 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: foot, start: "top bottom", end: "bottom bottom", scrub: true } });
 
+    // Hero WebGL ripple (desktop, after the page settles).
+    if (desk && fine && $("[data-gl]")) {
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };
+      idle(function () { load("gl.js"); }, { timeout: 2500 });
+    }
 
     // Fonts and images change heights; re-measure once they settle.
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ST.refresh(); });

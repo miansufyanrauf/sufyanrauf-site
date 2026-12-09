@@ -2,7 +2,7 @@ import { site, projects } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "@/components/v2/Hero";
 import { Proof } from "@/components/v2/Proof";
-import { Machine } from "@/components/v2/Machine";
+import { LeadStory } from "@/components/v2/LeadStory";
 import { Work } from "@/components/v2/Work";
 import { Builds } from "@/components/v2/Builds";
 import { Services } from "@/components/v2/Services";
@@ -24,10 +24,9 @@ export default function Home() {
   return (
     <main id="main">
       <JsonLd data={[itemList]} />
-      <canvas data-machine-canvas aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[1] h-full w-full opacity-0 transition-opacity duration-500" />
       <Hero />
-      <Machine />
       <Proof />
+      <LeadStory />
       <Work />
       <Builds />
       <Services />
