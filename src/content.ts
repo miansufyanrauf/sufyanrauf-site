@@ -335,13 +335,20 @@ export const brands = [
 ];
 
 // More builds (with Graydots). Names and descriptions as on Sufyan's Graydots portfolio; no results claimed.
-export type Build = { name: string; what: string; src: string; w: number; h: number; alt: string; frame?: boolean };
+// mock: a desktop + phone mockup of a client's live site, on a transparent background.
+export type Build = { name: string; what: string; src: string; w: number; h: number; alt: string; frame?: boolean; mock?: boolean };
 export const builds: Build[] = [
+  { name: "Next LVL Peptides", what: "Homepage built in GoHighLevel, Stripe payments", src: "/work/mockups/next-lvl-peptides-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Next LVL Peptides website on desktop and mobile" },
   { name: "Raf Power", what: "Solar quote funnel, Australia", src: "/images/work/real-rafpower.webp", w: 1100, h: 676, frame: true, alt: "Raf Power website: save money and gain energy independence, with an instant quote form" },
+  { name: "Smog King", what: "GoHighLevel account and organic funnels", src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Smog King website on desktop and mobile" },
   { name: "Kingsmen", what: "Luxury protection and transport website", src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, frame: true, alt: "Kingsmen website: elite protection, luxury transportation, with a black SUV" },
+  { name: "Forge Demolition", what: "Google Ads and GoHighLevel lead system", src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Forge Demolition website on desktop and mobile" },
   { name: "Celebrity Experts", what: "Masterclass funnel with automated follow-up", src: "/images/work/m20.webp", w: 900, h: 714, alt: "Celebrity Experts copywriting masterclass page for authors, on a laptop" },
+  { name: "Monash Demolition", what: "Google Ads and GoHighLevel lead system", src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Monash Demolition website on desktop" },
   { name: "Fast Home Buyer", what: "Cash offer lead page", src: "/images/work/real-fasthome.webp", w: 1100, h: 763, frame: true, alt: "Fast Home Buyer page: the fastest way to sell a house, with an offer form" },
+  { name: "Pro Elite Service", what: "Case studies page built in GoHighLevel", src: "/work/mockups/pro-elite-service-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Pro Elite Service website on desktop and mobile" },
   { name: "Book More Leads", what: "Reviews and messaging SaaS", src: "/images/work/m24.webp", w: 900, h: 714, alt: "Book More Leads website on two desktop screens: the reviews and messaging platform for local business" },
+  { name: "Rouge Ink / Ora Studios", what: "GoHighLevel set up, contacts into Flodesk", src: "/work/mockups/rouge-ink-ora-studios-mockup.webp", w: 1600, h: 1000, mock: true, alt: "Rouge Ink / Ora Studios website on desktop and mobile" },
   { name: "Guestpod", what: "Podcast booking platform", src: "/images/work/m40.webp", w: 900, h: 714, alt: "Guestpod homepage on a laptop: bridging experts and top podcasts" },
   { name: "Siri Sustainable", what: "Investment webinar funnel", src: "/images/work/m43.webp", w: 900, h: 714, alt: "Siri Sustainable Investments webinar sign-up page on a laptop" },
   { name: "Bridge", what: "Horticulture online store", src: "/images/work/real-bridge.webp", w: 1100, h: 718, frame: true, alt: "Bridge online store homepage: horticulturist-designed and inspired by nature" },

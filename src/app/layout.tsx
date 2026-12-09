@@ -5,6 +5,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./x.css";
+import "./booking.css";
 import { site, projects } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 

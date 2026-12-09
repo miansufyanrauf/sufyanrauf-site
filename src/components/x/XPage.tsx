@@ -1,5 +1,6 @@
 import { bookingHref, brands, builds, credentials, faq, site, videoTestimonials } from "@/content";
 import { Clock, VisitorTime } from "@/components/Clock";
+import { Booker } from "@/components/booking/Booker";
 
 /*
  * sufyanrauf.com: the whole site in one file of sections.
@@ -470,21 +471,21 @@ function Ribbon() {
   return (
     <section className="x-ribbon x-light" aria-labelledby="x-rib-title" data-x-ribbon>
       <div className="x-rib-pin">
-      <Mono className="x-rib-label">Funnels, websites and pages · Some built with the Graydots team</Mono>
+      <Mono className="x-rib-label">Websites, funnels and client lead systems · Some built with the Graydots team</Mono>
       <h2 id="x-rib-title" className="x-rib-words" aria-label="Built to convert">
         <span data-x-rib-a>Built to</span>
         <span data-x-rib-b>convert</span>
       </h2>
       <div className="x-rib-track" data-x-rib-track>
         {[...builds, ...builds].map((b, i) => (
-          <figure key={i} className="x-rib-card" aria-hidden={i >= builds.length || undefined}>
+          <figure key={i} className={`x-rib-card${b.mock ? " x-rib-mock" : ""}`} aria-hidden={i >= builds.length || undefined}>
             <img src={b.src} width={b.w} height={b.h} alt={i < builds.length ? b.alt : ""} loading="lazy" decoding="async" />
             <figcaption><b>{b.name}</b> {b.what}</figcaption>
           </figure>
         ))}
       </div>
       <div className="x-rib-foot">
-        <Mono>Pages, funnels and dashboards,<br />built for clients across seven countries.</Mono>
+        <Mono>Pages, funnels and lead systems,<br />for clients across seven countries.</Mono>
         <Line href={bookingHref} book="x_ribbon">Get one built for you</Line>
       </div>
       </div>
@@ -787,16 +788,9 @@ function Contact() {
       <div className="x-cal" id="book-call" data-x-cursor="">
         <div className="x-cal-head">
           <Mono>Pick a time · 15 minutes · Free</Mono>
-          <p>Choose a slot that suits you. It shows in your own time zone.</p>
+          <p>Choose a slot that suits you. Times show in your own time zone, and the invite lands in your inbox straight away.</p>
         </div>
-        <div id="cal-inline" className="x-cal-frame">
-          <p className="cal-fallback">Loading the calendar…</p>
-          <div className="cal-failed">
-            <h3>Pick a time on Cal.com</h3>
-            <a className="cal-open" href={site.cal.url} target="_blank" rel="noopener">Open the booking calendar <Arrow /></a>
-            <p>or email <a href={`mailto:${site.email}`}>{site.email}</a></p>
-          </div>
-        </div>
+        <Booker variant="inline" lazy />
       </div>
     </section>
   );
