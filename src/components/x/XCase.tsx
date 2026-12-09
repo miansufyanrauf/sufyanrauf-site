@@ -15,7 +15,7 @@ const niche: Record<string, string> = {
   "done-by-one": "SaaS",
   "monash-demolition": "Construction",
   "forged-demolition": "Construction",
-  "smog-king": "GoHighLevel operations",
+  "smog-king": "Automotive education",
   "rouge-ink-ora-studios": "Tattoo studio",
   "next-lvl-peptides": "E-commerce",
   "pro-elite-service": "Legal documents",

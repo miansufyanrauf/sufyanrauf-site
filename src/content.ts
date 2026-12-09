@@ -181,11 +181,12 @@ export const projects: Project[] = [
   {
     slug: "smog-king",
     name: "Smog King",
+    sector: "Automotive education",
     where: "United States",
     accent: "#7AA2FF",
     dek: "Whole GoHighLevel account audited and rebuilt",
     summary:
-      "Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
+      "A coach who helps students open their own smog check stations, through courses and mentorship. Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
     work: [
       "Audited and mapped every workflow in the account",
       "Rebuilt the workflows into a clean structure",
