@@ -199,14 +199,16 @@
   if (reduce) return;
 
   /* ---------- Libraries for scroll-linked motion ---------- */
+  // Shared with other page scripts (window.__ld), so a library is only ever fetched once.
   function load(src) {
-    return new Promise(function (res, rej) {
+    var L = (window.__ld = window.__ld || {});
+    return L[src] || (L[src] = new Promise(function (res, rej) {
       var s = D.createElement("script");
       s.src = base + src;
       s.onload = res;
       s.onerror = rej;
       D.head.appendChild(s);
-    });
+    }));
   }
   // Desktop: as soon as the browser is idle. Phones: on the first scroll or touch (or after a few
   // seconds), so the libraries never compete with the first paint.
