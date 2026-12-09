@@ -112,15 +112,15 @@
   /* ---------- Hero rotating word ---------- */
   var rot = $("[data-x-rot]");
   if (rot) {
-    var rw = $$("span", rot), ri = 0;
+    var rw = $$("span", rot), ri = 0, rhost = rot.closest("[data-x-hero]");
     setInterval(function () {
       if (D.hidden || rot.getBoundingClientRect().bottom < 0) return;
       var a = rw[ri]; ri = (ri + 1) % rw.length; var b = rw[ri];
       a.classList.remove("is-on", "is-in"); a.classList.add("is-out");
       b.classList.add("is-on", "is-in");
-      rot.setAttribute("aria-label", b.textContent);
+      if (rhost) rhost.dispatchEvent(new CustomEvent("x-word", { detail: ri }));
       setTimeout(function () { a.classList.remove("is-out"); }, 800);
-    }, 3000);
+    }, 3600);
   }
 
   /* ---------- Line field ---------- */
@@ -129,6 +129,49 @@
     var host = cv.parentElement, ctx = cv.getContext("2d");
     var dpr = Math.min(devicePixelRatio || 1, 1.5), w = 0, h = 0, L = [], t0 = performance.now();
     var mx = -9999, my = -9999, tx = -9999, ty = -9999, down = 0, charge = 0, comets = [], on = false, raf = 0;
+    // Hero only: a second set of lines that spell the word the headline is on (JOBS, LEADS, BOOKED, CALLS).
+    var isHero = host.hasAttribute("data-x-hero"), WD = ["JOBS", "LEADS", "BOOKED", "CALLS"], wi = 0, WP = [], wcache = [], fontOk = false;
+    function wordPts(txt) {
+      var r0 = host.getBoundingClientRect(), te = host.querySelector("[data-x-wtop]"), be = host.querySelector(".x-hero-card");
+      var y0 = (te ? te.getBoundingClientRect().bottom - r0.top : h * 0.42) + (w < 700 ? 30 : 40);
+      var y1 = (be ? be.getBoundingClientRect().top - r0.top : h * 0.8) - (w < 700 ? 26 : 36);
+      if (y1 - y0 < 90) { y0 = h * 0.46; y1 = h * 0.8; }
+      var padX = parseFloat(getComputedStyle(host).paddingLeft) || 24, bw = w - padX * 2, bh = y1 - y0;
+      var sc = w < 700 ? 0.5 : 0.28, oc = D.createElement("canvas"), ox = oc.getContext("2d");
+      var fam = getComputedStyle(host.querySelector("h1") || host).fontFamily;
+      ox.font = "700 100px " + fam;
+      var fs = Math.min(bh / 0.74, (bw / ox.measureText(txt).width) * 100);
+      oc.width = Math.max(1, Math.ceil(bw * sc)); oc.height = Math.max(1, Math.ceil(bh * sc));
+      ox.font = "700 " + fs * sc + "px " + fam; ox.fillStyle = "#fff";
+      var tw = ox.measureText(txt).width, left = w >= 1024 ? oc.width - tw : (oc.width - tw) / 2;
+      ox.fillText(txt, left, (oc.height + fs * sc * 0.71) / 2);
+      var d = ox.getImageData(0, 0, oc.width, oc.height).data, pts = [];
+      for (var y = 0; y < oc.height; y++) for (var x = 0; x < oc.width; x++) {
+        if (d[(y * oc.width + x) * 4 + 3] > 140) pts.push([padX + (x + Math.random()) / sc, y0 + (y + Math.random()) / sc]);
+      }
+      for (var i = pts.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp; }
+      return pts;
+    }
+    function setWord(i, snap) {
+      if (!isHero || !fontOk) return;
+      wi = i; var pts = wcache[i] || (wcache[i] = wordPts(WD[i])), n = pts.length;
+      if (!n) return;
+      for (var k = 0; k < WP.length; k++) {
+        var p = WP[k], q = pts[k % n];
+        p.hx = q[0]; p.hy = q[1];
+        if (snap) { p.x = p.hx; p.y = p.hy; p.dl = 0; }
+        else { p.dl = (Math.random() * 22) | 0; p.vx += (Math.random() - 0.5) * 16; p.vy += (Math.random() - 0.5) * 16 - 3; }
+      }
+    }
+    function buildWord() {
+      if (!isHero) return;
+      var n = w < 700 ? 650 : w < 1024 ? 1100 : 1900, ml = w < 700 ? 2.5 : 5, mr = w < 700 ? 3 : 5;
+      if (WP.length !== n) {
+        WP = [];
+        for (var i = 0; i < n; i++) WP.push({ hx: Math.random() * w, hy: Math.random() * h, x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, len: ml + Math.random() * mr, a: 0.5 + Math.random() * 0.5, amb: Math.random() < 0.05, ang: -0.95, dl: 0, sx: Math.random() - 0.5, sy: Math.random() - 0.2 });
+      }
+      wcache = []; setWord(wi);
+    }
     function build() {
       var r = host.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -138,6 +181,7 @@
         var px = x + (Math.random() - 0.5) * gap * 0.9, py = y + (Math.random() - 0.5) * gap * 0.9;
         L.push({ hx: px, hy: py, x: px, y: py, vx: 0, vy: 0, len: 6 + Math.random() * 12, a: 0.05 + Math.random() * 0.22, amb: Math.random() < 0.025, ang: 0 });
       }
+      buildWord();
     }
     function flow(x, y, t) { return Math.sin(x * 0.0032 + t * 0.00011) * 1.1 + Math.cos(y * 0.0041 - t * 0.00008) * 1.1 + 0.75; }
     function draw(t) {
@@ -164,6 +208,39 @@
         var seg = [p.x - c, p.y - s, p.x + c, p.y + s];
         if (p.amb) amb.push(seg);
         else buckets[Math.min(3, Math.floor((p.a + boost * 0.55) * 7))].push(seg);
+      }
+      if (WP.length && fontOk) {
+        // scrolling away scatters the word; it re-forms when you come back
+        var sv = Math.min(1, Math.max(0, (W.scrollY || 0) / (h || 1))), wa = [[], []], wam = [];
+        for (var u = 0; u < WP.length; u++) {
+          var o = WP[u], ox2 = o.x - mx, oy2 = o.y - my, od2 = ox2 * ox2 + oy2 * oy2;
+          var oang = -0.95 + Math.sin(o.hx * 0.01 + t * 0.0012) * 0.22, ob = 0;
+          if (od2 < R2) {
+            var od = Math.sqrt(od2) || 1, of = 1 - od / R;
+            oang = oang * (1 - of) + (Math.atan2(oy2, ox2) + Math.PI / 2 + charge * 1.2) * of; ob = of;
+            o.vx += (ox2 / od) * of * (0.35 + charge * 1.1); o.vy += (oy2 / od) * of * (0.35 + charge * 1.1);
+          }
+          if (o.dl > 0) o.dl--;
+          else {
+            var gx = o.hx + o.sx * sv * w * 0.9, gy = o.hy + o.sy * sv * h * 1.2;
+            o.vx += (gx - o.x) * 0.026; o.vy += (gy - o.y) * 0.026;
+          }
+          o.vx *= 0.86; o.vy *= 0.86; o.x += o.vx; o.y += o.vy;
+          var sp = Math.min(1, Math.abs(o.vx) + Math.abs(o.vy)) * 0.6;
+          o.ang += (oang + sp * Math.atan2(o.vy, o.vx) - o.ang) * 0.2;
+          var ol = o.len * (1 + ob * 0.8 + sp * 1.2), oc2 = Math.cos(o.ang) * ol / 2, os = Math.sin(o.ang) * ol / 2;
+          var sg = [o.x - oc2, o.y - os, o.x + oc2, o.y + os];
+          if (o.amb) wam.push(sg); else wa[o.a > 0.75 ? 1 : 0].push(sg);
+        }
+        var fade = 1 - sv * 0.85;
+        ctx.lineWidth = w < 700 ? 1.2 : 1.35;
+        for (var bb = 0; bb < 2; bb++) {
+          ctx.strokeStyle = "rgba(240,240,236," + ([0.5, 0.92][bb] * fade).toFixed(3) + ")";
+          ctx.beginPath();
+          for (var kk = 0; kk < wa[bb].length; kk++) { var qq = wa[bb][kk]; ctx.moveTo(qq[0], qq[1]); ctx.lineTo(qq[2], qq[3]); }
+          ctx.stroke();
+        }
+        for (var am = 0; am < wam.length; am++) amb.push(wam[am]);
       }
       ctx.lineWidth = 1;
       for (var b = 0; b < 4; b++) {
@@ -196,7 +273,17 @@
     function start() { if (!on && !D.hidden) { on = true; raf = requestAnimationFrame(loop); } }
     function stop() { on = false; cancelAnimationFrame(raf); }
     build();
-    if (still) { draw(0); return; }
+    if (isHero) {
+      var fready = function () {
+        fontOk = true; wcache = [];
+        var cur = $(".x-rot .is-on"), idx = cur ? Array.prototype.indexOf.call(cur.parentNode.children, cur) : 0;
+        setWord(idx < 0 ? 0 : idx, still);
+        if (still) draw(2000);
+      };
+      (D.fonts && D.fonts.ready ? D.fonts.ready : Promise.resolve()).then(fready);
+      host.addEventListener("x-word", function (e) { setWord(e.detail | 0); });
+    }
+    if (still) { draw(2000); return; }
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(host);
     D.addEventListener("visibilitychange", function () { D.hidden ? stop() : start(); });
     var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 200); });
@@ -213,6 +300,10 @@
       for (var i = 0; i < L.length; i++) {
         var p = L[i], dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
         if (d < 420) { var f = (1 - d / 420) * 26 * k; p.vx += dx / d * f; p.vy += dy / d * f; }
+      }
+      for (var q2 = 0; q2 < WP.length; q2++) {
+        var o = WP[q2], ex = o.x - mx, ey = o.y - my, ed = Math.sqrt(ex * ex + ey * ey) || 1;
+        if (ed < 520) { var ef = (1 - ed / 520) * 34 * k; o.vx += ex / ed * ef; o.vy += ey / ed * ef; o.dl = (Math.random() * 30) | 0; }
       }
       comets.push({ x: mx, y: my, vx: 4 + k * 6, vy: -2 + Math.random() * 4, t: 0, ph: Math.random() * 6, tr: [mx, my] });
       charge = 0; host.__charge = 0;
@@ -268,6 +359,7 @@
   var wipes = $$("[data-x-wipe]").map(function (el) { return { el: el, bars: $$("i", el) }; });
   var rib = $("[data-x-ribbon]"), ribCards = rib ? $$(".x-rib-card", rib) : [], ribA = $("[data-x-rib-a]"), ribB = $("[data-x-rib-b]");
   var ribOn = rib && desk;
+  var proc = desk ? $("[data-x-proc]") : null, pcards = proc ? $$("[data-x-pcard]", proc) : [];
   function measure() { if (mq) mqW = mq.firstElementChild.offsetWidth; }
   measure(); addEventListener("resize", measure);
   function tick() {
@@ -313,6 +405,17 @@
         }
         if (ribA) ribA.style.transform = "translate3d(" + (-pr * vw * 0.18).toFixed(1) + "px,0,0)";
         if (ribB) ribB.style.transform = "translate3d(" + (pr * vw * 0.18).toFixed(1) + "px,0,0)";
+      }
+    }
+    if (proc) {
+      // the deck sits stacked and tilted, then deals itself out into four columns as you scroll
+      var pb = proc.getBoundingClientRect();
+      if (pb.top < vh && pb.bottom > 0) {
+        var pp = clamp(0, 1, -pb.top / (pb.height - vh));
+        for (var c = 0; c < pcards.length; c++) {
+          var e = clamp(0, 1, (pp - 0.08 - c * 0.07) / 0.5); e = e * e * (3 - 2 * e);
+          pcards[c].style.setProperty("--p", e.toFixed(4));
+        }
       }
     }
     requestAnimationFrame(tick);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { bookingHref, brands, builds, credentials, site } from "@/content";
+import { bookingHref, brands, builds, credentials, faq, site } from "@/content";
 import { Clock } from "@/components/Clock";
 
 /*
@@ -72,6 +72,12 @@ function Hero({ name }: P) {
         </span>
       </h1>
       {name && <Mono className="x-hero-for">Prepared for <b>{name}</b></Mono>}
+      <div className="x-hero-cta" data-x-wtop>
+        <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
+          <span>Book a free call</span><Arrow />
+        </a>
+        <a href="#work" className="x-hero-sub">See the work</a>
+      </div>
       <p className="x-hold" aria-hidden="true">
         <span data-x-hold-a>Drag to stir</span>
         <span data-x-hold-b>Hold to <b>launch a lead</b></span>
@@ -378,6 +384,155 @@ function About() {
   );
 }
 
+
+/* ---------- Round 3: capabilities index (Halo-style list) ---------- */
+const caps = [
+  { n: "Get found", t: "Be the first business they see.", items: ["Google Ads", "Meta Ads", "SEO", "Local SEO & Google Business Profile", "Content marketing", "Social media management"] },
+  { n: "Convert", t: "Turn the visit into an enquiry.", items: ["Web design", "Landing pages & funnels", "WordPress", "Webflow", "GoHighLevel sites & funnels", "E-commerce & Stripe", "Conversion rate optimisation"] },
+  { n: "Follow up", t: "Answer in seconds. Book the call.", items: ["GoHighLevel CRM", "SMS & email automation", "AI agents & chatbots", "ManyChat DM automation", "Email marketing", "Webhooks & integrations"] },
+  { n: "Brand & measure", t: "Look the part. Know your numbers.", items: ["Branding", "UI/UX design", "Video editing", "KPI dashboards", "Tracking & analytics", "Weekly lead reports"] },
+];
+function Caps() {
+  return (
+    <section className="x-caps x-dark" aria-labelledby="x-caps-title">
+      <div className="x-caps-head">
+        <Mono className="x-dim">Full capabilities</Mono>
+        <h2 id="x-caps-title" className="x-h2" data-x-split>Everything a lead touches.</h2>
+        <p className="x-lede x-dim">If it sits between a stranger and a booked job, I build it. Pick one piece, or hand me the whole system.</p>
+      </div>
+      <ol className="x-caps-list" data-x-cards>
+        {caps.map((c, i) => (
+          <li key={c.n} className="x-cap" style={css({ "--i": i })}>
+            <span className="x-cap-no">0{i + 1}</span>
+            <div className="x-cap-name">
+              <h3>{c.n}</h3>
+              <p>{c.t}</p>
+            </div>
+            <ul className="x-cap-items">
+              {c.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ---------- Round 3: why me (six reasons, every one checkable) ---------- */
+const reasons = [
+  { t: "One person, the whole system", b: "Ads, site, CRM and follow-up built by the same person. Nothing gets lost between three agencies blaming each other." },
+  { t: "Leads, not likes", b: "I judge the work by quotes, calls and sales. Clicks and impressions are only useful if they turn into those." },
+  { t: "Replies in seconds", b: "Every new enquiry gets an SMS and email straight away, at any hour, so the first business to answer is yours." },
+  { t: "I hunt the leaks first", b: "Monash Demolition's form had quietly stopped sending enquiries. Finding leaks like that comes before spending a cent more on ads." },
+  { t: "Numbers you can read", b: "A plain weekly report: what came in, what it cost, where it went. No dashboard you need a manual for." },
+  { t: "Proven in 5 countries", b: "17+ US companies, plus businesses in Australia, the UK, Canada and Pakistan. 100% job success on Upwork." },
+];
+function Why() {
+  return (
+    <section className="x-why x-light" aria-labelledby="x-why-title">
+      <div className="x-why-head">
+        <h2 id="x-why-title" className="x-h2" data-x-split>Why owners hire&nbsp;me</h2>
+        <p className="x-sub">Six reasons.<br />All of them checkable.</p>
+      </div>
+      <ol className="x-why-grid" data-x-cards>
+        {reasons.map((r, i) => (
+          <li key={r.t} style={css({ "--i": i })}>
+            <span className="x-why-no">0{i + 1}</span>
+            <h3>{r.t}</h3>
+            <p>{r.b}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ---------- Round 3: process, four cards that fan out on scroll (MWG-style) ---------- */
+const steps = [
+  { n: "Lead-leak check", tag: "Free", b: "We look at where your enquiries come from today and where they slip away. You leave with notes either way." },
+  { n: "Audit and plan", tag: "Plan", b: "I go through your ads, site, forms, CRM and follow-up, then show you what to fix first and why." },
+  { n: "Build and launch", tag: "Build", b: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end and tested with real enquiries." },
+  { n: "Report and improve", tag: "Every week", b: "A lead report every week, and changes based on what actually turned into jobs, not on clicks." },
+];
+function Process() {
+  return (
+    <section className="x-proc x-light" aria-labelledby="x-proc-title" data-x-proc>
+      <div className="x-proc-pin">
+        <div className="x-proc-head">
+          <Mono>How it works</Mono>
+          <h2 id="x-proc-title" className="x-h2" data-x-split>Four steps. No surprises.</h2>
+        </div>
+        <ol className="x-proc-deck">
+          {steps.map((s, i) => (
+            <li key={s.n} className="x-pcard" data-x-pcard={i} style={css({ "--i": i })}>
+              <div className="x-pcard-top"><span>0{i + 1}</span><span>{s.tag}</span></div>
+              <h3>{s.n}</h3>
+              <p>{s.b}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="x-proc-foot"><Line href={bookingHref} book="x_process">Start with step one</Line></div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Round 3: industries ---------- */
+const inds: [string, string?][] = [
+  ["Demolition", "Monash, Forged"],
+  ["Trades & home services"],
+  ["Solar", "New Earth Solar"],
+  ["Real estate"],
+  ["Coaching & courses", "Excelerate You"],
+  ["E-commerce", "Next LVL Peptides"],
+  ["Legal document services", "Pro Elite Service"],
+  ["SaaS", "Done By One"],
+  ["Finance", "Kingdom Credit"],
+];
+function Industries() {
+  return (
+    <section className="x-ind x-dark" aria-labelledby="x-ind-title">
+      <div className="x-ind-head">
+        <Mono className="x-dim">Who I build for</Mono>
+        <h2 id="x-ind-title" className="x-sr">Industries</h2>
+        <p className="x-lede x-dim">Any business that grows through enquiries, calls and bookings. These are the ones I know best.</p>
+      </div>
+      <ul className="x-ind-list" data-x-cards>
+        {inds.map(([n, p], i) => (
+          <li key={n} style={css({ "--i": i })}>
+            <span className="x-ind-n">{n}</span>
+            {p && <span className="x-ind-p">{p}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- Round 3: FAQ ---------- */
+const faqX = [
+  ...faq,
+  { q: "Do you do SEO as well?", a: "Yes: on-page SEO, local SEO and Google Business Profile, alongside the ads. Ads bring calls this week. SEO builds the enquiries that keep coming without a click cost." },
+];
+function Faq() {
+  return (
+    <section className="x-faq x-dark" aria-labelledby="x-faq-title">
+      <div className="x-faq-head">
+        <h2 id="x-faq-title" className="x-h2" data-x-split>Questions</h2>
+        <p className="x-lede x-dim">Straight answers. Anything else, ask me on the call.</p>
+      </div>
+      <div className="x-faq-list">
+        {faqX.map((f) => (
+          <details key={f.q} className="x-qa">
+            <summary><span>{f.q}</span><i aria-hidden="true" /></summary>
+            <div className="x-qa-a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------- 10. Contact ---------- */
 function Contact({ name }: P) {
   return (
@@ -438,11 +593,16 @@ export function XPage({ name }: P) {
         <Work />
         <Wipe to="dark" />
         <Services />
+        <Caps />
         <Wipe to="light" />
         <Notes />
+        <Why />
+        <Process />
         <Ribbon />
         <Wipe to="dark" />
         <About />
+        <Industries />
+        <Faq />
         <Contact name={name} />
       </main>
       <Foot />
