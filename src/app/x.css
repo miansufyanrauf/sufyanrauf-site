@@ -5957,17 +5957,6 @@ html:not(.js) .x-map-cc li {
 .x-wcard:hover .x-wcard-media.x-wm-mockup .x-wm-mock img {
   transform: translateY(-6px);
 }
-/* Two sites on one card: Monash behind on the left, Forge in front on the right */
-.x-wcard-media.x-wm-mockup .x-wm-mock2 img:first-child {
-  inset: 4% 22% 16% -2%;
-  width: 80%;
-  height: 80%;
-}
-.x-wcard-media.x-wm-mockup .x-wm-mock2 img:last-child {
-  inset: 26% -2% -6% 22%;
-  width: 80%;
-  height: 80%;
-}
 
 /* Phones and tablets: every link and button is at least 44px tall. The extra height is padding,
    cancelled by a negative margin, so the text size and the layout stay the same. */

@@ -249,14 +249,18 @@ function Facts() {
 /* ---------- 5. Selected work: horizontal on desktop ---------- */
 type Card = {
   key: string; name: string; tag: string; dek: string; res?: string; href?: string; ac: string;
-  kind: "photo" | "browser" | "stat" | "mockup"; img?: { src: string; w: number; h: number; alt: string }; img2?: { src: string; w: number; h: number; alt: string }; stat?: { big: string; small: string; k: string };
+  kind: "photo" | "browser" | "stat" | "mockup"; img?: { src: string; w: number; h: number; alt: string }; stat?: { big: string; small: string; k: string };
 };
 const work: Card[] = [
   { key: "ey", href: "/work/excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", ac: "#9B8CFF", kind: "photo", dek: "Funnels, Facebook ads, webinar setup and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
   { key: "cl", href: "/work/cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", ac: "#F2C14E", kind: "browser", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
   { key: "sk", href: "/work/smog-king", name: "Smog King", tag: "Automotive education · US", ac: "#ff9f2e", kind: "mockup", img: { src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, alt: "Smog King website on desktop and mobile" }, dek: "GoHighLevel account and organic funnels built from day one, plus the setter and closer copy.", res: "6,383 leads captured" },
-  { key: "dm", href: "/work/monash-demolition", name: "Monash & Forge Demolition", tag: "Demolition · Australia", ac: "#e0473c", kind: "mockup", img: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop" }, img2: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile" }, dek: "Two lead systems set up from scratch: Google Ads, GoHighLevel pipeline and instant follow-up.", res: "Monash ~34 · Forge 60 a month" },
+  { key: "mo", href: "/work/monash-demolition", name: "Monash Demolition", tag: "Demolition · Australia", ac: "#e0473c", kind: "mockup", img: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop" }, dek: "Lead system set up from scratch: fixed the broken website form, wired it into GoHighLevel and ran Google Ads.", res: "~34 quote requests and calls a month" },
+  { key: "fo", href: "/work/forge-demolition", name: "Forge Demolition", tag: "Demolition · Australia", ac: "#FF7A59", kind: "mockup", img: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile" }, dek: "Lead system set up from scratch: Google Ads, GoHighLevel pipeline and instant follow-up.", res: "60 quote requests a month" },
   { key: "db", href: "/work/done-by-one", name: "Done By One", tag: "SaaS · With Graydots", ac: "#5FD38D", kind: "browser", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
+  { key: "rg", href: "/work/rouge-ink-ora-studios", name: "Rouge Ink / Ora Studios", tag: "Tattoo studio · US", ac: "#E58BB0", kind: "mockup", img: { src: "/work/mockups/rouge-ink-ora-studios-mockup.webp", w: 1600, h: 1000, alt: "Rouge Ink / Ora Studios website on desktop and mobile" }, dek: "GoHighLevel set up, with a flow passing contacts into Flodesk.", res: "GoHighLevel to Flodesk" },
+  { key: "nl", href: "/work/next-lvl-peptides", name: "Next LVL Peptides", tag: "E-commerce", ac: "#6FD3C1", kind: "mockup", img: { src: "/work/mockups/next-lvl-peptides-mockup.webp", w: 1600, h: 1000, alt: "Next LVL Peptides website on desktop and mobile" }, dek: "Homepage built in GoHighLevel from a Figma design, with Stripe payments.", res: "Homepage + Stripe payments" },
+  { key: "pe", href: "/work/pro-elite-service", name: "Pro Elite Service", tag: "Legal documents", ac: "#B9C4F5", kind: "mockup", img: { src: "/work/mockups/pro-elite-service-mockup.webp", w: 1600, h: 1000, alt: "Pro Elite Service website on desktop and mobile" }, dek: "Case studies page built in GoHighLevel.", res: "Case studies page" },
   { key: "rp", name: "Raf Power", tag: "Solar · Australia", ac: "#ff6a3d", kind: "browser", dek: "Instant quote funnel for a solar installer, built with the Graydots team.", res: "Quote funnel", img: { src: "/images/work/real-rafpower.webp", w: 1100, h: 676, alt: "Raf Power solar website with an instant quote form" } },
   { key: "km", name: "Kingsmen", tag: "Luxury transport · US", ac: "#c9a96e", kind: "browser", dek: "Website for an elite protection and luxury transport company, built with the Graydots team.", res: "Brand website", img: { src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, alt: "Kingsmen website: elite protection, luxury transportation" } },
   { key: "fh", name: "Fast Home Buyer", tag: "Real estate", ac: "#4d7cff", kind: "browser", dek: "Cash offer lead page with the form above the fold, built with the Graydots team.", res: "Lead page", img: { src: "/images/work/real-fasthome.webp", w: 1100, h: 763, alt: "Fast Home Buyer cash offer page" } },
@@ -285,9 +289,8 @@ function WorkMedia({ w }: { w: Card }) {
         </span>
       )}
       {w.kind === "mockup" && w.img && (
-        <span className={`x-wm-mock${w.img2 ? " x-wm-mock2" : ""}`}>
+        <span className="x-wm-mock">
           <img src={w.img.src} width={w.img.w} height={w.img.h} alt={w.img.alt} loading="lazy" decoding="async" />
-          {w.img2 && <img src={w.img2.src} width={w.img2.w} height={w.img2.h} alt={w.img2.alt} loading="lazy" decoding="async" />}
         </span>
       )}
       {w.kind === "stat" && w.stat && <StatArt {...w.stat} />}
@@ -303,7 +306,7 @@ function Work() {
       <div className="x-work-track" data-x-work-track>
         <div className="x-work-intro">
           <h2 id="x-work-title" className="x-h2" data-x-blur>Selected work &amp; results</h2>
-          <Mono className="x-work-hint">Eight projects · Seven niches</Mono>
+          <Mono className="x-work-hint">Twelve projects · Eleven niches</Mono>
         </div>
         {work.map((w) => (
           <article key={w.key} className="x-wcard" data-x-cursor={w.href ? "View" : ""} style={css({ "--ac": w.ac })}>
