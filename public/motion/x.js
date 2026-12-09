@@ -102,14 +102,14 @@
   var rot = $("[data-x-rot]"), heroS = $("[data-x-hero]"), flowEl = $("[data-x-flow]");
   var stage = { i: 0, go: function () {} };
   if (rot && heroS) {
-    var rw = $$("span", rot), sBtns = flowEl ? $$("[data-x-step]", flowEl) : [], sCards = flowEl ? $$("[data-x-flow-card]", flowEl) : [];
+    var rw = Array.prototype.slice.call(rot.children), sBtns = flowEl ? $$("[data-x-step]", flowEl) : [], sCards = flowEl ? $$("[data-x-flow-card]", flowEl) : [];
     var DUR = 4600, sT = 0, sVis = true, sHover = false;
     var go = function (n) {
       var prev = stage.i; n = (n + rw.length) % rw.length; stage.i = n;
       if (n !== prev) {
         var a = rw[prev], b = rw[n];
         a.classList.remove("is-on", "is-in");
-        if (!reduce) { a.classList.add("is-out"); setTimeout(function () { a.classList.remove("is-out"); }, 800); }
+        if (!reduce) { a.classList.add("is-out"); setTimeout(function () { a.classList.remove("is-out"); }, 1200); }
         b.classList.add("is-on"); if (!reduce) b.classList.add("is-in");
         heroS.dispatchEvent(new CustomEvent("x-word", { detail: n }));
       }
@@ -184,8 +184,8 @@
     var host = cv.parentElement, ctx = cv.getContext("2d");
     var dpr = Math.min(devicePixelRatio || 1, 1.5), w = 0, h = 0, L = [], t0 = performance.now();
     var downAt = 0, mx = -9999, my = -9999, tx = -9999, ty = -9999, down = 0, charge = 0, comets = [], on = false, raf = 0;
-    // Hero only: a second set of lines that spell the word the headline is on (JOBS, LEADS, BOOKED, CALLS).
-    var isHero = host.hasAttribute("data-x-hero"), WD = ["LEADS", "CALLS", "BOOKED", "JOBS"], wi = 0, WP = [], wcache = [], fontOk = false;
+    // Hero only: a second set of lines that spell the word the headline is on (LEADS, CALLS, BOOKED, SALES).
+    var isHero = host.hasAttribute("data-x-hero"), WD = ["LEADS", "CALLS", "BOOKED", "SALES"], wi = 0, WP = [], wcache = [], fontOk = false;
     function wordPts(txt) {
       var r0 = host.getBoundingClientRect(), te = host.querySelector("[data-x-wtop]"), y1 = h * 0.8;
       $$(".x-hero-card, [data-x-flow]", host).forEach(function (el) { var bb = el.getBoundingClientRect(); if (bb.height) y1 = Math.min(y1, bb.top - r0.top); });
@@ -611,6 +611,108 @@
   }
 
   /* ---------- Desktop pins: horizontal work, services set-piece ---------- */
+  /* ---------- Hero proof chip: one real result per niche, in step with the headline ---------- */
+  var proofs = $$(".x-hero-proof");
+  if (proofs.length > 1 && heroS) heroS.addEventListener("x-word", function (e) {
+    var n = e.detail % proofs.length;
+    proofs.forEach(function (p, k) { var on = k === n; p.classList.toggle("is-on", on); p.tabIndex = on ? 0 : -1; if (on) p.removeAttribute("aria-hidden"); else p.setAttribute("aria-hidden", "true"); });
+  });
+
+  /* ---------- The lead: one amber dot that leaves the hero and travels the whole page ----------
+     It rests on something in every chapter (the 34th dot, the progress bar, the proof tag,
+     the core, the amber bar) and ends inside the booking button. A chapter readout shows
+     where you are and what comes next. */
+  if (!reduce) (function () {
+    var A = [
+      ["[data-x-lead-home]"], [".x-st-label"], [".x-mq-bot"], [".x-card-dots i:last-child"],
+      [".x-work-bar i", "end"], ['.x-notes-list button[aria-selected="true"] .x-arr'], [".x-rib-label"],
+      [".x-ind-item.is-on .x-ind-proof em"], [".x-core"], [".x-cap-no"], ['.x-pcard:first-child .x-pcard-top span'],
+      [".x-why-grid .bar-a"], [".x-about-copy > .x-mono"], [".x-faq-head h2", "start"], [".x-round-c"]
+    ];
+    var home = $("[data-x-lead-home]"); if (!home) return;
+    var dot = D.createElement("div"); dot.className = "x-lead"; dot.setAttribute("aria-hidden", "true"); dot.innerHTML = "<i></i><b></b>";
+    var cv = D.createElement("canvas"); cv.className = "x-trail"; cv.setAttribute("aria-hidden", "true");
+    root.appendChild(cv); root.appendChild(dot); root.classList.add("x-lead-on");
+    var cx = cv.getContext("2d"), dpr = Math.min(2, W.devicePixelRatio || 1), cw = 0, chh = 0;
+    function size() { cw = innerWidth; chh = innerHeight; cv.width = cw * dpr; cv.height = chh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    var hr = home.getBoundingClientRect(), homeOff = Math.max(0, innerHeight * 0.55 - (hr.top + scrollY + hr.height / 2));
+    var px = -99, py = -99, trail = [], lastA = -1, ring = dot.querySelector("b"), roundEl = $(".x-round");
+    function pt(spec) {
+      var el = D.querySelector(spec[0]); if (!el) return null;
+      var r = el.getBoundingClientRect(); if (!r.width && !r.height) return null;
+      var x = spec[1] === "end" ? r.left + r.width : spec[1] === "start" ? r.left - 22 : r.left + r.width / 2;
+      return { x: x, y: r.top + r.height / 2 };
+    }
+    function frame() {
+      requestAnimationFrame(frame);
+      var mid = chh * 0.55, P = [], a = null, b = null, ai = -1;
+      for (var i = 0; i < A.length; i++) { var q = pt(A[i]); if (q) { q.i = i; P.push(q); } }
+      if (!P.length) return;
+      if (P[0].i === 0) { P[0].ry = P[0].y; P[0].y += homeOff; }
+      for (var j = 0; j < P.length; j++) { if (P[j].y <= mid) { a = P[j]; ai = j; } }
+      b = P[ai + 1] || null;
+      var tx, ty;
+      if (!a) { tx = P[0].x; ty = P[0].ry || P[0].y; }
+      else if (!b) { tx = a.x; ty = a.ry || a.y; }
+      else {
+        var t = clamp(0, 1, (mid - a.y) / Math.max(1, b.y - a.y)), e = t * t * (3 - 2 * t);
+        // the path bows sideways between stops, so it reads as a journey, not a ruler line
+        var bow = Math.sin(Math.PI * e) * Math.min(160, cw * 0.12) * (a.i % 2 ? 1 : -1);
+        var ay = a.ry || a.y;
+        tx = clamp(24, cw - 24, a.x + (b.x - a.x) * e + bow); ty = ay + (b.y - ay) * e;
+        // the dot stays on screen while it travels between far-apart stops
+        ty = clamp(28, chh - 28, ty);
+      }
+      if (px < -50) { px = tx; py = ty; }
+      px += (tx - px) * 0.22; py += (ty - py) * 0.22;
+      dot.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
+      // arrival: a ring at each stop, once
+      var near = a && Math.abs(px - a.x) < 3 && Math.abs(py - (a.ry || a.y)) < 3;
+      if (near && a.i !== lastA) {
+        lastA = a.i; ring.style.animation = "none"; void ring.offsetWidth; ring.style.animation = "";
+        if (a.i === A.length - 1 && roundEl) roundEl.classList.add("is-arrived");
+      }
+      if (!near && lastA !== -1 && (!a || a.i !== lastA)) lastA = -1;
+      if (roundEl && (!a || a.i !== A.length - 1)) roundEl.classList.remove("is-arrived");
+      dot.classList.toggle("is-home", !!(a && a.i === 0 && near) || !a);
+      dot.classList.toggle("is-end", !!(a && a.i === A.length - 1 && near));
+      trail.push(px, py); if (trail.length > 64) trail.splice(0, 2);
+      cx.clearRect(0, 0, cw, chh);
+      for (var k = 2; k < trail.length; k += 2) {
+        var f = k / trail.length;
+        cx.strokeStyle = "rgba(255,159,46," + (f * 0.55).toFixed(3) + ")"; cx.lineWidth = 0.5 + f * 1.6;
+        cx.beginPath(); cx.moveTo(trail[k - 2], trail[k - 1]); cx.lineTo(trail[k], trail[k + 1]); cx.stroke();
+      }
+    }
+    requestAnimationFrame(frame);
+
+    /* chapter readout */
+    if (innerWidth < 768) return;
+    var CH = [[".x-hero", "Hello"], ["#about-intro", "Who I am"], ["#facts", "Proof"], ["#work", "The work"], ["#notes", "Every client"], [".x-ribbon", "Builds"], [".x-ind", "Your industry"], ["#services", "What I build"], [".x-caps", "Everything else"], ["#process", "How it works"], [".x-why", "Why me"], ["#about", "About"], ["#faq", "Questions"], ["#contact", "Book a call"]]
+      .map(function (c) { return { el: D.querySelector(c[0]), n: c[1] }; }).filter(function (c) { return c.el; });
+    var hud = D.createElement("div"); hud.className = "x-hud"; hud.setAttribute("aria-hidden", "true");
+    hud.innerHTML = '<span class="x-hud-no"></span><span class="x-hud-now"></span><i><b></b></i><span class="x-hud-next"></span>';
+    root.appendChild(hud);
+    var hNo = hud.children[0], hNow = hud.children[1], hBar = hud.querySelector("b"), hNext = hud.children[3], cur = -1;
+    function hudTick() {
+      requestAnimationFrame(hudTick);
+      var c = 0;
+      for (var i = 0; i < CH.length; i++) if (CH[i].el.getBoundingClientRect().top <= chh * 0.5) c = i;
+      var r = CH[c].el.getBoundingClientRect(), nx = CH[c + 1];
+      var end = nx ? nx.el.getBoundingClientRect().top : r.bottom;
+      hBar.style.transform = "scaleX(" + clamp(0, 1, (chh * 0.5 - r.top) / Math.max(1, end - r.top)).toFixed(3) + ")";
+      if (c === cur) return;
+      cur = c;
+      hud.classList.toggle("is-on", c > 0 && c < CH.length - 1);
+      hud.classList.toggle("is-light", !!CH[c].el.closest(".x-light") || CH[c].el.classList.contains("x-light"));
+      hNo.textContent = (c < 9 ? "0" : "") + (c + 1) + " / " + CH.length;
+      hNow.textContent = hNow.__txt = CH[c].n; hNext.textContent = hNext.__txt = nx ? "Next: " + nx.n : "";
+      scramble(hNow); if (nx) scramble(hNext);
+    }
+    requestAnimationFrame(hudTick);
+  })();
+
   if (!desk) return;
   function pins() {
     var g = W.gsap, ST = W.ScrollTrigger; if (!g || !ST) return;
@@ -642,5 +744,6 @@
     }
     ST.refresh();
   }
+
   load("gsap.min.js").then(function () { return load("ScrollTrigger.min.js"); }).then(pins).catch(function () {});
 })();

@@ -58,18 +58,26 @@ function Nav() {
 
 /* ---------- 1. Hero: a field of lines you can stir, and launch ---------- */
 // Hero: the rotating headline over a real 3D core of light needles (WebGL, /motion/core3d.js). Drag, hold, release.
-const rotating = ["book jobs.", "bring leads.", "fill calendars.", "never miss a call."];
+const rotating = ["bring leads.", "book calls.", "fill calendars.", "close sales."];
+
+// One real result per niche, cycling, so nobody reads this as a site for one trade.
+const heroProofs = [
+  { slug: "excelerate-you", big: "$110K+", t: "total earnings, 200+ clients", who: "Excelerate You · Coaching" },
+  { slug: "monash-demolition", big: "~34", t: "enquiries and calls a month", who: "Monash Demolition · Construction" },
+  { slug: "done-by-one", big: "60%+", t: "repeat clients, 150+ clients", who: "Done By One · SaaS" },
+  { slug: "cabinets-liquidators", big: "$80K+", t: "total earnings in 90 days", who: "Cabinets Liquidators · Retail" },
+];
 
 function Hero() {
   return (
     <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-gl aria-hidden="true" />
-      <p className="x-hero-id x-mono"><span>{site.name}</span><i aria-hidden="true" />Lead generation for service businesses</p>
+      <p className="x-hero-id x-mono"><span>{site.name}</span><i aria-hidden="true" data-x-lead-home />Lead generation for any business that sells</p>
       <h1 id="x-title" className="x-h1">
-        <span className="x-sr">{site.name}, lead generation specialist. Built to book jobs, bring leads, fill calendars and never miss a call.</span>
+        <span className="x-sr">{site.name}, lead generation specialist. Built to bring leads, book calls, fill calendars and close sales.</span>
         <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
         <span className="x-h1-l x-rot" data-x-rot aria-hidden="true">
-          {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w}</span>)}
+          {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w.split("").map((c, k) => <span key={k} className="x-rc" style={css({ "--k": k })}>{c === " " ? "\u00a0" : c}</span>)}</span>)}
         </span>
       </h1>
       <div className="x-hero-cta">
@@ -78,11 +86,15 @@ function Hero() {
         </a>
         <a href="#work" className="x-hero-sub">See the work</a>
       </div>
-      <Link href="/work/monash-demolition" className="x-hero-proof">
-        <b>~34</b>
-        <span>quote requests and calls a month<br /><em>Monash Demolition, Australia</em></span>
-        <Arrow />
-      </Link>
+      <div className="x-hero-proofs" data-x-proofs>
+        {heroProofs.map((h, i) => (
+          <Link key={h.slug} href={`/work/${h.slug}`} className={i === 0 ? "x-hero-proof is-on" : "x-hero-proof"} tabIndex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? undefined : true}>
+            <b>{h.big}</b>
+            <span>{h.t}<br /><em>{h.who}</em></span>
+            <Arrow />
+          </Link>
+        ))}
+      </div>
       <p className="x-hold" aria-hidden="true">
         <span data-x-hold-a><span className="x-hold-fine">Drag to spin</span><span className="x-hold-touch">Tap the light</span></span>
         <span data-x-hold-b>Hold to <b>launch a lead</b></span>
@@ -95,7 +107,7 @@ function Hero() {
           </span>
           <span className="x-badge-r">{site.city}<br /><Clock zone={site.timeZone} /></span>
         </div>
-        <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into booked jobs.</p>
+        <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into customers.</p>
       </div>
       <a href="#about-intro" className="x-scroll" aria-label="Scroll down"><i /></a>
     </section>
@@ -108,7 +120,7 @@ function Statement() {
     <section id="about-intro" className="x-statement x-dark" aria-labelledby="x-st-title">
       <Mono className="x-st-label">About</Mono>
       <h2 id="x-st-title" className="x-st-text" data-x-scrub-words>
-        I&apos;m an independent lead generation specialist. I build the system that turns ad clicks into booked jobs for service businesses in Australia, the US, the UK and Canada.
+        I&apos;m an independent lead generation specialist. I build the system that turns ad clicks into booked calls and paying customers, for businesses in any niche, in Australia, the US, the UK and Canada.
       </h2>
       <div className="x-st-foot">
         <Mono>One person. One system.<br />No hand-offs.</Mono>
@@ -135,7 +147,7 @@ function Marquee() {
     <section className="x-marquee x-dark" aria-label="Ads, websites, CRM, automation">
       <Mono className="x-mq-top">Focused system.<br />Measured results.</Mono>
       <div className="x-mq" data-x-marquee>{["a", "b", "c"].map(row)}</div>
-      <Mono className="x-mq-bot">✦ From click to booked job</Mono>
+      <Mono className="x-mq-bot">✦ From click to customer</Mono>
     </section>
   );
 }
@@ -157,9 +169,9 @@ function Facts() {
       <p className="x-sub x-center">Three numbers you can check,<br />then the work behind them.</p>
       <div className="x-cards" data-x-cards>
         <article className="x-card x-card-dark">
-          <Mono>Monash Demolition</Mono>
+          <Mono>One client · One month</Mono>
           <span className="x-card-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={css({ "--i": i })} />)}</span>
-          <p>Quote requests and calls a month, after fixing a form that had silently stopped sending.</p>
+          <p>Enquiries and calls a month for Monash Demolition, after fixing a form that had silently stopped sending.</p>
           <b data-count>~34</b>
         </article>
         <article className="x-card x-card-mid">
@@ -194,12 +206,12 @@ function Facts() {
 /* ---------- 5. Selected work: horizontal on desktop ---------- */
 type Card = { slug: string; name: string; dek: string; res?: string; img?: { src: string; w: number; h: number; alt: string }; big?: string; tag: string };
 const work: Card[] = [
-  { slug: "monash-demolition", name: "Monash Demolition", tag: "Demolition · Australia", dek: "Found the broken form, wired it into GoHighLevel, relaunched Google Ads and added Meta Ads.", big: "~34", res: "quote requests and calls a month" },
-  { slug: "excelerate-you", name: "Excelerate You", tag: "With Graydots", dek: "Funnels, Facebook ads, webinar and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
-  { slug: "forged-demolition", name: "Forged Demolition", tag: "Demolition · Australia", dek: "Ads, a GoHighLevel pipeline and automated follow-up for every new lead.", big: "~60", res: "leads a month" },
-  { slug: "cabinets-liquidators", name: "Cabinets Liquidators", tag: "With Graydots", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
-  { slug: "done-by-one", name: "Done By One", tag: "With Graydots", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
-  { slug: "smog-king", name: "Smog King", tag: "United States", dek: "Audited and mapped every workflow in the GoHighLevel account, rebuilt them and rewrote the setter and closer copy.", big: "GHL", res: "whole account rebuilt" },
+  { slug: "excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", dek: "Funnels, Facebook ads, webinar and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
+  { slug: "monash-demolition", name: "Monash Demolition", tag: "Construction · Australia", dek: "Found the broken form, wired it into GoHighLevel, relaunched Google Ads and added Meta Ads.", big: "~34", res: "enquiries and calls a month" },
+  { slug: "cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
+  { slug: "smog-king", name: "Smog King", tag: "GoHighLevel ops · US", dek: "Audited and mapped every workflow in the GoHighLevel account, rebuilt them and rewrote the setter and closer copy.", big: "GHL", res: "whole account rebuilt" },
+  { slug: "done-by-one", name: "Done By One", tag: "SaaS · With Graydots", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
+  { slug: "forged-demolition", name: "Forged Demolition", tag: "Construction · Australia", dek: "Ads, a GoHighLevel pipeline and automated follow-up for every new lead.", big: "~60", res: "leads a month" },
 ];
 
 function Work() {
@@ -240,7 +252,7 @@ function Work() {
 
 /* ---------- 6. Services: the four words break, the core appears, cards orbit ---------- */
 const services = [
-  { h: "Ads that ring", p: "Google and Meta ads aimed at people who need the job done now, tracked down to the booked job.", ic: "ads" },
+  { h: "Ads that ring", p: "Google and Meta ads aimed at people ready to buy now, tracked all the way to the sale.", ic: "ads" },
   { h: "Websites that convert", p: "Fast pages and funnels that say one thing clearly, with a form that actually delivers.", ic: "web" },
   { h: "A CRM that never forgets", p: "GoHighLevel set up properly: one pipeline, every lead, every stage, nothing lost in an inbox.", ic: "crm" },
   { h: "Follow-up in seconds", p: "Instant text and email, AI chat and DM replies, day or night, so the lead talks to you first.", ic: "auto" },
@@ -290,13 +302,13 @@ function Services() {
 }
 
 /* ---------- 7. The work, in short (instead of testimonials, until real ones arrive) ---------- */
-const noteSlugs = ["monash-demolition", "forged-demolition", "smog-king", "rouge-ink-ora-studios", "next-lvl-peptides", "pro-elite-service"];
+const noteSlugs = ["smog-king", "monash-demolition", "next-lvl-peptides", "rouge-ink-ora-studios", "forged-demolition", "pro-elite-service"];
 const notes = [
-  { n: "Monash Demolition", w: "Demolition · Australia", t: "The website form looked fine but a broken reCAPTCHA meant it never delivered. I fixed it, wired it straight into GoHighLevel by webhook, relaunched Google Ads, added Meta Ads and set up a Monday lead report." },
-  { n: "Forged Demolition", w: "Demolition · Australia", t: "The same lead system: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold. Around 60 leads a month." },
   { n: "Smog King", w: "United States", t: "Ops manager for the whole GoHighLevel account. I audited and mapped every workflow, rebuilt them into a clean structure and rewrote the SMS and email copy for the phone setter, DM setter and closer." },
-  { n: "Rouge Ink / Ora Studios", w: "United States", t: "Set up GoHighLevel and built a flow that passes every new contact straight into Flodesk." },
+  { n: "Monash Demolition", w: "Construction · Australia", t: "The website form looked fine but a broken reCAPTCHA meant it never delivered. I fixed it, wired it straight into GoHighLevel by webhook, relaunched Google Ads, added Meta Ads and set up a Monday lead report." },
   { n: "Next LVL Peptides", w: "E-commerce", t: "Built the homepage in GoHighLevel from the Figma design and connected Stripe payments." },
+  { n: "Rouge Ink / Ora Studios", w: "United States", t: "Set up GoHighLevel and built a flow that passes every new contact straight into Flodesk." },
+  { n: "Forged Demolition", w: "Construction · Australia", t: "The same lead system: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold. Around 60 leads a month." },
   { n: "Pro Elite Service", w: "Legal document services", t: "Built a case studies page in GoHighLevel." },
 ];
 
@@ -378,7 +390,7 @@ function About() {
             I set up the ads, build the pages, wire the CRM and write the follow-up myself. When something breaks, the person who built it is the person who fixes it.
           </p>
           <p className="x-lede x-dim">
-            I&apos;ve worked with 17+ US companies and with service businesses in Australia, the UK and Canada. Some of the biggest projects here were built with the team at Graydots.
+            I&apos;ve worked with 17+ US companies and with businesses in Australia, the UK and Canada: coaching, SaaS, e-commerce, retail, construction and more. Some of the biggest projects here were built with the team at Graydots.
           </p>
           <dl className="x-about-facts">
             <div><dt>Certified</dt><dd>HubSpot Digital Marketing<br />HubSpot Social Media Marketing</dd></div>
@@ -405,7 +417,7 @@ function Caps() {
       <div className="x-caps-head">
         <Mono className="x-dim">Full capabilities</Mono>
         <h2 id="x-caps-title" className="x-h2" data-x-split>Everything a lead touches.</h2>
-        <p className="x-lede x-dim">If it sits between a stranger and a booked job, I build it. Pick one piece, or hand me the whole system.</p>
+        <p className="x-lede x-dim">If it sits between a stranger and a sale, I build it. Pick one piece, or hand me the whole system.</p>
       </div>
       <ol className="x-caps-list" data-x-cards>
         {caps.map((c, i) => (
@@ -430,7 +442,7 @@ const reasons = [
   { t: "One person, the whole system", b: "Ads, site, CRM and follow-up built by the same person. Nothing gets lost between three agencies blaming each other." },
   { t: "Leads, not likes", b: "I judge the work by quotes, calls and sales. Clicks and impressions are only useful if they turn into those." },
   { t: "Replies in seconds", b: "Every new enquiry gets an SMS and email straight away, at any hour, so the first business to answer is yours." },
-  { t: "I hunt the leaks first", b: "Monash Demolition's form had quietly stopped sending enquiries. Finding leaks like that comes before spending a cent more on ads." },
+  { t: "I hunt the leaks first", b: "Broken forms, slow replies, leads parked in an inbox. On one account the website form had quietly stopped sending anything. Leaks get fixed before a cent more goes on ads." },
   { t: "Numbers you can read", b: "A plain weekly report: what came in, what it cost, where it went. No dashboard you need a manual for." },
   { t: "Proven in 5 countries", b: "17+ US companies, plus businesses in Australia, the UK, Canada and Pakistan. 100% job success on Upwork." },
 ];
@@ -471,7 +483,7 @@ const steps = [
   { n: "Lead-leak check", tag: "Free", b: "We look at where your enquiries come from today and where they slip away. You leave with notes either way." },
   { n: "Audit and plan", tag: "Plan", b: "I go through your ads, site, forms, CRM and follow-up, then show you what to fix first and why." },
   { n: "Build and launch", tag: "Build", b: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end and tested with real enquiries." },
-  { n: "Report and improve", tag: "Every week", b: "A lead report every week, and changes based on what actually turned into jobs, not on clicks." },
+  { n: "Report and improve", tag: "Every week", b: "A lead report every week, and changes based on what actually turned into sales, not on clicks." },
 ];
 // Line drawings for the four steps: a leak found, a plan, a system wired up, a line that climbs.
 const procIc = [
@@ -507,15 +519,15 @@ function Process() {
 /* ---------- Round 3: industries ---------- */
 type Ind = { n: string; h: string; path: string[]; proof?: string };
 const inds: Ind[] = [
-  { n: "Demolition", h: "Quote requests that never go missing.", path: ["Google + Meta Ads", "Quote form into GoHighLevel", "Instant SMS + email", "Monday lead report"], proof: "Monash Demolition: around 34 quote requests and calls a month. Also Forged Demolition." },
-  { n: "Trades & home services", h: "Every call and form answered, even while you're on the tools.", path: ["Google Ads + Business Profile", "Calls and forms in one pipeline", "Missed-call text back", "Weekly lead report"] },
-  { n: "Solar", h: "Leads qualified before your rep picks up the phone.", path: ["Meta Ads lead forms", "Landing page with qualifying questions", "SMS follow-up + booking", "Pipeline by stage"] },
-  { n: "Real estate", h: "Appraisal requests booked straight into the calendar.", path: ["Meta + Google Ads", "Appraisal landing page", "Auto-reply with booking link", "Long-term nurture emails"] },
-  { n: "Coaching & courses", h: "Funnels and webinars that fill themselves.", path: ["Meta Ads", "Funnel + webinar sign-up", "Reminders and replays", "Sales calls booked"], proof: "Excelerate You: funnels, webinar setup, Facebook ads and CRM, built with the Graydots team." },
-  { n: "E-commerce", h: "A storefront that sells, then follows up.", path: ["Meta Ads + email", "GoHighLevel store + Stripe", "Follow-up emails", "Sales tracking"], proof: "Next LVL Peptides: homepage built in GoHighLevel from a Figma design, with Stripe payments." },
-  { n: "Legal document services", h: "Trust first, then the enquiry.", path: ["Google Ads + SEO", "Case studies page + form", "Instant reply + booking", "Pipeline by case type"], proof: "Pro Elite Service: case studies page built in GoHighLevel." },
-  { n: "SaaS", h: "Demos booked, trials followed up.", path: ["Ads + content", "Landing page + demo booking", "Onboarding emails", "KPI dashboard"], proof: "Done By One: strategy, branding, funnels, CRM and automation, built with the Graydots team." },
-  { n: "Finance", h: "Applications sorted and followed up the same day.", path: ["Google + Meta Ads", "Application form into the CRM", "Routed by type + SMS reply", "Weekly report"] },
+  { n: "Coaching & courses", h: "Funnels and webinars that fill themselves.", path: ["Meta Ads", "Funnel + webinar sign-up", "Reminders and replays", "Sales calls booked"], proof: "Excelerate You: $110K+ total earnings and 200+ clients in 120 days, built with the Graydots team." },
+  { n: "SaaS", h: "Demos booked, trials followed up.", path: ["Ads + content", "Landing page + demo booking", "Onboarding emails", "KPI dashboard"], proof: "Done By One: $70K+ total earnings, 150+ clients and 60%+ repeat clients, built with the Graydots team." },
+  { n: "E-commerce & retail", h: "A storefront that sells, then follows up.", path: ["Meta Ads + email", "Store + Stripe checkout", "Follow-up emails", "Sales tracking"], proof: "Cabinets Liquidators: $80K+ total earnings in 90 days. Next LVL Peptides: GoHighLevel store with Stripe." },
+  { n: "Construction & trades", h: "Every call and form answered, even on site.", path: ["Google + Meta Ads", "Form into GoHighLevel", "Instant SMS + email", "Monday lead report"], proof: "Monash Demolition: around 34 enquiries and calls a month. Forged Demolition: around 60 leads a month." },
+  { n: "Local services", h: "The first business to answer gets the customer.", path: ["Google Ads + Business Profile", "Calls and forms in one pipeline", "Missed-call text back", "Weekly lead report"], proof: "Smog King: the whole GoHighLevel account audited and rebuilt, setter and closer copy rewritten." },
+  { n: "Real estate", h: "Appraisal requests booked straight into the calendar.", path: ["Meta + Google Ads", "Appraisal landing page", "Auto-reply with booking link", "Long-term nurture emails"], proof: "Fast Home Buyer cash offer page and real estate investor deal pages, built with the Graydots team." },
+  { n: "Solar & energy", h: "Leads qualified before your rep picks up the phone.", path: ["Meta Ads lead forms", "Landing page with qualifying questions", "SMS follow-up + booking", "Pipeline by stage"], proof: "Raf Power: solar quote funnel in Australia, built with the Graydots team." },
+  { n: "Professional services", h: "Trust first, then the enquiry.", path: ["Google Ads + SEO", "Case studies page + form", "Instant reply + booking", "Pipeline by case type"], proof: "Pro Elite Service: case studies page built in GoHighLevel." },
+  { n: "Finance", h: "Applications sorted and followed up the same day.", path: ["Google + Meta Ads", "Application form into the CRM", "Routed by type + SMS reply", "Weekly report"], proof: "CMG Financial: loan lead page, built with the Graydots team." },
 ];
 function Industries() {
   return (
@@ -523,7 +535,7 @@ function Industries() {
       <div className="x-ind-head">
         <Mono className="x-dim">Who I build for</Mono>
         <h2 id="x-ind-title" className="x-h2" data-x-split>Pick your industry.</h2>
-        <p className="x-lede x-dim">See how the system would run for a business like yours. Same parts every time, set up for how your customers buy.</p>
+        <p className="x-lede x-dim">Nine examples, not a limit. If people find you, ask you something and then buy, the same system works. It is only tuned to how your customers decide.</p>
       </div>
       <div className="x-ind-grid">
         {inds.map((d, i) => (
@@ -546,7 +558,7 @@ function Industries() {
                     </li>
                   ))}
                 </ol>
-                {d.proof ? <p className="x-ind-proof"><em>Proof</em>{d.proof}</p> : <p className="x-ind-proof x-ind-proof-n"><em>Plan</em>Built from the same parts as my demolition systems.</p>}
+                {d.proof ? <p className="x-ind-proof"><em>Proof</em>{d.proof}</p> : <p className="x-ind-proof x-ind-proof-n"><em>Plan</em>Built from the same four parts as every system on this page.</p>}
               </div>
             </div>
           </div>
