@@ -90,8 +90,8 @@ export const projects: Project[] = [
     summary:
       "Funnel building, social media, video editing, UI design, CRM, Facebook ads, webinar setup and strategy. A Graydots project.",
     work: ["Funnel building", "Social media", "Video editing", "UI design", "CRM", "Facebook ads", "Webinar setup", "Strategy"],
-    result: { big: "$110K+", small: "in revenue and 200+ clients for the business in 120 days" },
-    stats: [{ n: "$110K+", t: "in revenue" }, { n: "200+", t: "clients" }, { n: "120", t: "days" }],
+    result: { big: "$110K+", small: "total earnings, 200+ clients, in 120 days" },
+    stats: [{ n: "$110K+", t: "total earnings" }, { n: "200+", t: "clients" }, { n: "120", t: "days" }],
     after: [{ label: "Facebook ads" }, { label: "Funnel" }, { label: "Webinar" }, { label: "CRM" }],
     tags: ["Funnels", "Facebook Ads", "Webinars", "CRM"],
     shot: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop: The obvious secret to starting and growing a successful business" },
@@ -106,8 +106,8 @@ export const projects: Project[] = [
     summary:
       "Website, web design, paid marketing, KPI tracking, lead generation, CRO and CRM setup. A Graydots project.",
     work: ["Website and web design", "Paid marketing", "KPI tracking", "Lead generation", "Conversion rate optimisation", "CRM setup"],
-    result: { big: "$80K+", small: "in revenue for the business in 90 days" },
-    stats: [{ n: "$80K+", t: "in revenue" }, { n: "90", t: "days" }],
+    result: { big: "$80K+", small: "total earnings in 90 days" },
+    stats: [{ n: "$80K+", t: "total earnings" }, { n: "90", t: "days" }],
     after: [{ label: "Paid ads" }, { label: "Website" }, { label: "CRM" }, { label: "KPI tracking" }],
     tags: ["Paid ads", "Web design", "CRO", "CRM"],
     shot: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, frame: true, alt: "Cabinets Liquidators homepage: Transform your kitchen with premium cabinets built to last, with a Book us today button" },
@@ -122,8 +122,8 @@ export const projects: Project[] = [
     summary:
       "Strategy, branding, content, CRM setup, SaaS selling, UI design, funnels and automation. A Graydots project.",
     work: ["Strategy", "Branding", "Content", "CRM setup", "SaaS selling", "UI design", "Funnels", "Automation"],
-    result: { big: "$70K+", small: "in revenue in 2 months, with 150+ clients and 60%+ repeat clients" },
-    stats: [{ n: "$70K+", t: "in revenue" }, { n: "150+", t: "clients" }, { n: "60%+", t: "repeat clients" }, { n: "2", t: "months" }],
+    result: { big: "$70K+", small: "total earnings, 150+ clients and 60%+ repeat clients" },
+    stats: [{ n: "$70K+", t: "total earnings" }, { n: "150+", t: "clients" }, { n: "60%+", t: "repeat clients" }],
     after: [{ label: "Brand" }, { label: "Funnels" }, { label: "CRM" }, { label: "Automation" }],
     tags: ["Branding", "Funnels", "CRM", "Automation"],
     shot: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, frame: true, alt: "Done By One demo booking page: Book your live demo today, with a calendar to pick a day" },

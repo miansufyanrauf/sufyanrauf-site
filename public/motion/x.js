@@ -88,6 +88,7 @@
 
   /* ---------- Nav colour follows the chapter under it ---------- */
   var nav = D.querySelector("[data-x-nav]"), navLight = false;
+  if (nav && reduce) { var navS = function () { nav.classList.toggle("is-scrolled", scrollY > 40); navCheck(); }; addEventListener("scroll", navS, { passive: true }); }
   function navCheck() {
     if (!nav) return;
     var list = D.elementsFromPoint(vw / 2, 34), under = null;
@@ -434,9 +435,20 @@
   var proc = desk ? $("[data-x-proc]") : null, pcards = proc ? $$("[data-x-pcard]", proc) : [];
   function measure() { if (mq) mqW = mq.firstElementChild.offsetWidth; }
   measure(); addEventListener("resize", measure);
+  var lastNY = scrollY, navHid = false, navSc = false;
   function tick() {
     var y = scrollY;
     navCheck(); vel += ((y - lastY) - vel) * 0.2; lastY = y;
+    if (nav) {
+      var dy = y - lastNY;
+      if (Math.abs(dy) > 6) {
+        var hid = dy > 0 && y > vh * 0.6 && !root.classList.contains("x-menu-open") && !nav.contains(D.activeElement);
+        if (hid !== navHid) { navHid = hid; nav.classList.toggle("is-hid", hid); }
+        lastNY = y;
+      }
+      var sc = y > 40;
+      if (sc !== navSc) { navSc = sc; nav.classList.toggle("is-scrolled", sc); }
+    }
     if (statement) {
       var r = statement.getBoundingClientRect(), p = clamp(0, 1, (vh * 0.85 - r.top) / (r.height + vh * 0.35));
       var n = Math.round(p * sWords.length);
@@ -523,7 +535,7 @@
   /* ---------- Scramble: mono labels decode as they arrive ---------- */
   var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+#%&*";
   function scramble(el) {
-    var txt = el.__txt || (el.__txt = el.textContent), n = txt.length, f = 0, total = 16 + Math.min(14, n / 3);
+    var txt = el.__txt || (el.__txt = el.textContent), n = txt.length, f = 0, total = 9 + Math.min(8, n / 4);
     cancelAnimationFrame(el.__raf);
     (function step() {
       var p = f / total, out = "";

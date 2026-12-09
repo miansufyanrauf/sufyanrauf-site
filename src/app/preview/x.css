@@ -1797,7 +1797,7 @@ html.x-cur-on .x iframe {
   border-radius: 50%;
   margin-right: 4vw;
 }
-.x-round svg {
+.x-round > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1831,7 +1831,7 @@ html.x-cur-on .x iframe {
   transform: scale(1.12);
   background: var(--amber);
 }
-.x-round:hover svg {
+.x-round:hover > svg {
   animation-duration: 6s;
 }
 
@@ -2836,5 +2836,500 @@ html:not(.js) .x-why-ic .d {
 @media (max-width: 420px) {
   .x-why-head .x-h2 {
     font-size: 40px;
+  }
+}
+
+/* ---------- Round 7: audit fixes ---------- */
+/* Nav: hides on the way down, returns on the way up, with a soft frosted strip once you leave the top. */
+.x-nav {
+  transition: color 0.4s, transform 0.6s var(--ease);
+}
+.x-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--nb) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.x-nav.is-scrolled::before {
+  opacity: 1;
+}
+.x-nav.is-hid {
+  transform: translateY(-110%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-nav.is-hid {
+    transform: none;
+  }
+}
+
+/* Hero: say who and what before the motion does the talking. */
+.x-hero-id {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(14px, 2.4vh, 26px);
+  color: var(--dim);
+  font-size: 11.5px;
+  pointer-events: none;
+  animation: x-fade 1s 0.3s both;
+}
+.x-hero-id span {
+  color: var(--fg);
+}
+.x-hero-id i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 22%, transparent);
+}
+.x .x-hero-proof {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(22px, 3.4vh, 34px);
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: rgba(8, 9, 12, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: x-fade 1s 0.9s both;
+  transition: border-color 0.3s;
+}
+.x-hero-proof b {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  min-width: 62px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--amber);
+  color: #0a0a0a;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.x-hero-proof span {
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.x-hero-proof em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+.x-hero-proof .x-arr {
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  transition: transform 0.4s var(--ease);
+}
+.x .x-hero-proof:hover {
+  border-color: var(--amber);
+}
+.x-hero-proof:hover .x-arr {
+  transform: translateX(4px);
+}
+.x-hold-touch {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .x-hold-fine {
+    display: none;
+  }
+  .x-hold-touch {
+    display: inline;
+  }
+}
+@media (max-width: 767px) {
+  .x-hero-id {
+    font-size: 10.5px;
+  }
+  .x .x-hero-proof {
+    margin-top: 18px;
+    padding: 8px 12px 8px 8px;
+  }
+  .x-hero-proof b {
+    height: 40px;
+    min-width: 52px;
+    font-size: 19px;
+  }
+  .x-hero-proof span {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 767px) and (max-height: 760px) {
+  .x .x-hero-proof {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-hero-id,
+  .x .x-hero-proof {
+    animation: none;
+  }
+}
+
+/* Facts: 34 dots, one per enquiry, instead of a made-up chart. */
+.x-card-dots {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 7px;
+  width: 72%;
+  margin: auto auto 0 0;
+}
+.x-card-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  transform: scale(0);
+  transition: transform 0.7s var(--ease), background 0.4s;
+  transition-delay: calc(var(--i) * 34ms + 250ms);
+}
+.x-card-dots i:last-child {
+  background: var(--amber);
+}
+.x-cards.in .x-card-dots i {
+  transform: none;
+}
+html:not(.js) .x-card-dots i {
+  transform: none;
+}
+
+/* Work */
+.x-work-hint {
+  color: var(--ink-dim);
+}
+
+/* Notes: each client links to the full case study */
+.x-note-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.x-notes-list button {
+  color: #6b6c70;
+}
+
+/* Ribbon: the label gets its own row instead of hiding behind the cards */
+.x-rib-label {
+  position: absolute;
+  top: clamp(84px, 12vh, 110px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  color: var(--ink-dim);
+}
+@media (max-width: 1023px) {
+  .x-rib-label {
+    position: static;
+    padding: 0 var(--pad) 26px;
+  }
+  .x-ribbon {
+    height: auto;
+    padding: 90px 0 60px;
+  }
+  .x-rib-pin {
+    position: relative;
+    height: auto;
+  }
+  .x-rib-words {
+    position: relative;
+    gap: 0;
+    font-size: 15vw;
+  }
+  .x-rib-track {
+    position: relative;
+    inset: auto;
+    margin: 40px 0 0;
+    height: auto;
+    perspective: none;
+    display: flex;
+    width: max-content;
+    gap: 14px;
+    padding-left: var(--pad);
+    animation: x-marq 80s linear infinite;
+  }
+  .x-rib-card {
+    position: relative;
+    top: auto;
+    width: 260px;
+  }
+  .x-rib-foot {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px var(--pad) 0;
+  }
+}
+
+/* Process: a line drawing fills the empty top of each card */
+.x-pcard-top {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.x-pcard-ic {
+  width: min(62%, 170px);
+  margin: auto 0;
+  padding: 22px 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  overflow: visible;
+}
+.x-pi-flow {
+  stroke-dasharray: 5 6;
+  animation: x-pi-dash 1.6s linear infinite;
+}
+.x-pi-drip {
+  fill: currentColor;
+  stroke: none;
+  animation: x-pi-drip 2s ease-in infinite;
+}
+.x-pi-ring {
+  stroke: var(--amber);
+  stroke-dasharray: 3 5;
+  animation: x-spin 12s linear infinite;
+  transform-origin: 76px 44px;
+}
+.x-pcard:last-child .x-pi-ring {
+  stroke: currentColor;
+}
+.x-pi-tick {
+  stroke: var(--amber);
+  stroke-width: 2.4;
+}
+.x-pcard:last-child .x-pi-tick {
+  stroke: currentColor;
+}
+@keyframes x-pi-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes x-pi-drip {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-pi-flow,
+  .x-pi-drip,
+  .x-pi-ring {
+    animation: none;
+  }
+}
+
+/* Contact: the calendar is on the page, no pop-up needed */
+.x-cal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.6fr) 1.4fr;
+  gap: 32px;
+  margin-top: clamp(60px, 10vh, 110px);
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+.x-cal-head p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c9cacd;
+  max-width: 30ch;
+}
+.x-cal-head .x-mono {
+  color: var(--amber);
+}
+.x-cal-frame {
+  min-height: 620px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+  padding: 8px;
+}
+.x-cal-frame .cal-fallback {
+  padding: 24px;
+  font-size: 14px;
+}
+.x-cal-frame .cal-fallback a {
+  text-decoration: underline;
+}
+@media (max-width: 1023px) {
+  .x-cal {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Round CTA: the arrow always shows in amber */
+.x-round-c {
+  background: var(--amber);
+  color: #0a0a0a;
+}
+.x-round:hover .x-round-c {
+  background: var(--fg);
+}
+
+/* Footer: both clocks, and the name fills in as the page ends */
+.x-foot-row {
+  gap: 16px;
+  align-items: center;
+}
+.x-foot-time i {
+  font-style: normal;
+  padding: 0 4px;
+}
+.x-foot-time time {
+  min-width: 0;
+}
+.x-foot-name {
+  margin: 0;
+  padding-bottom: 0.04em;
+}
+.x-foot-name.in span {
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.92);
+  transition-delay: calc(var(--i) * 70ms + 700ms), calc(var(--i) * 70ms + 700ms), calc(var(--i) * 45ms);
+  transition-duration: 0.9s, 0.9s, 1.3s;
+}
+.x-foot-name.in span:hover {
+  color: var(--amber);
+  -webkit-text-stroke-color: var(--amber);
+  transition-delay: 0s;
+}
+@media (max-width: 767px) {
+  .x-foot-row {
+    flex-wrap: wrap;
+  }
+  .x-foot-time {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* Touch: bigger targets */
+@media (pointer: coarse) {
+  .x .x-pill {
+    height: 40px;
+    padding: 0 16px;
+  }
+  .x-notes-list button {
+    min-height: 44px;
+  }
+  .x-notes-ctrl button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .x-top,
+  .x-foot-row a {
+    padding: 12px 0;
+  }
+}
+
+/* Reduced motion on desktop: services and ribbon become calm, readable layouts */
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .x-svc-stage {
+    height: auto;
+    min-height: 0;
+    padding: 120px var(--pad) 60px;
+  }
+  .x-svc-label {
+    position: static;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .x-svc-words {
+    position: relative;
+    inset: auto;
+  }
+  .x-svc-cards {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 60px;
+  }
+  .x-scard {
+    position: static;
+    width: auto;
+    transform: none !important;
+  }
+  .x-svc-foot {
+    position: static;
+    padding: 40px 0 0;
+  }
+  .x-ribbon {
+    height: auto;
+    padding: 110px 0 70px;
+  }
+  .x-rib-pin {
+    position: relative;
+    height: auto;
+  }
+  .x-rib-label {
+    position: static;
+    padding: 0 var(--pad) 26px;
+  }
+  .x-rib-words {
+    position: relative;
+  }
+  .x-rib-track {
+    position: relative;
+    inset: auto;
+    margin: 40px 0 0;
+    perspective: none;
+    display: flex;
+    gap: 16px;
+    padding: 0 var(--pad) 10px;
+    overflow-x: auto;
+    pointer-events: auto;
+  }
+  .x-rib-card {
+    position: relative;
+    top: auto;
+    flex: none;
+    width: 300px;
+    transform: none !important;
+  }
+  .x-rib-card[aria-hidden="true"] {
+    display: none;
+  }
+  .x-rib-foot {
+    position: static;
+    padding: 40px var(--pad) 0;
+  }
+}
+
+/* Facts cards: the big number gets its own line when cards are narrow */
+@media (max-width: 1023px) {
+  .x-card > b {
+    position: static;
+    margin-top: 10px;
   }
 }

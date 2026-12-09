@@ -2,8 +2,8 @@ import { brands } from "@/content";
 
 // Real numbers only (see CLAUDE.md). Each one says where it comes from.
 const stats = [
-  { n: "$110K+", t: "in revenue in 120 days", s: "Excelerate You, with 200+ clients" },
-  { n: "$80K+", t: "in revenue in 90 days", s: "Cabinets Liquidators" },
+  { n: "$110K+", t: "total earnings in 120 days", s: "Excelerate You, with 200+ clients" },
+  { n: "$80K+", t: "total earnings in 90 days", s: "Cabinets Liquidators" },
   { n: "17+", t: "US companies worked with", s: "Ads, CRM, funnels and automation" },
   { n: "5", t: "countries with clients", s: "Australia, US, UK, Canada, Pakistan" },
 ];

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { bookingHref, brands, builds, credentials, faq, site } from "@/content";
-import { Clock } from "@/components/Clock";
+import { Clock, VisitorTime } from "@/components/Clock";
 
 /*
  * sufyanrauf.com, next version (built at /preview).
@@ -43,7 +43,7 @@ function Nav() {
       </header>
       <div id="x-menu" className="x-menu" data-x-menu hidden>
         <nav aria-label="Main">
-          {[["Work", "#work"], ["Services", "#services"], ["Results", "#facts"], ["About", "#about"], ["Contact", "#contact"]].map(([t, h], i) => (
+          {[["Work", "#work"], ["Results", "#facts"], ["Services", "#services"], ["Process", "#process"], ["About", "#about"], ["FAQ", "#faq"], ["Contact", "#contact"]].map(([t, h], i) => (
             <a key={t} href={h} data-x-menu-link style={css({ "--i": i })}><sup>0{i + 1}</sup>{t}</a>
           ))}
         </nav>
@@ -64,6 +64,7 @@ function Hero() {
   return (
     <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-gl aria-hidden="true" />
+      <p className="x-hero-id x-mono"><span>{site.name}</span><i aria-hidden="true" />Lead generation for service businesses</p>
       <h1 id="x-title" className="x-h1">
         <span className="x-sr">{site.name}, lead generation specialist. Built to book jobs, bring leads, fill calendars and never miss a call.</span>
         <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
@@ -77,8 +78,13 @@ function Hero() {
         </a>
         <a href="#work" className="x-hero-sub">See the work</a>
       </div>
+      <Link href="/work/monash-demolition" className="x-hero-proof">
+        <b>~34</b>
+        <span>quote requests and calls a month<br /><em>Monash Demolition, Australia</em></span>
+        <Arrow />
+      </Link>
       <p className="x-hold" aria-hidden="true">
-        <span data-x-hold-a>Drag to spin</span>
+        <span data-x-hold-a><span className="x-hold-fine">Drag to spin</span><span className="x-hold-touch">Tap the light</span></span>
         <span data-x-hold-b>Hold to <b>launch a lead</b></span>
       </p>
       <div className="x-hero-card">
@@ -147,14 +153,12 @@ function Wipe({ to }: { to: "light" | "dark" }) {
 function Facts() {
   return (
     <section id="facts" className="x-facts x-light" aria-labelledby="x-facts-title">
-      <h2 id="x-facts-title" className="x-h2 x-center" data-x-split>Key facts</h2>
-      <p className="x-sub x-center">A snapshot of the work<br />and the results.</p>
+      <h2 id="x-facts-title" className="x-h2 x-center" data-x-split>Proof, not promises</h2>
+      <p className="x-sub x-center">Three numbers you can check,<br />then the work behind them.</p>
       <div className="x-cards" data-x-cards>
         <article className="x-card x-card-dark">
           <Mono>Monash Demolition</Mono>
-          <svg className="x-card-bars" viewBox="0 0 120 60" aria-hidden="true">
-            {[10, 16, 13, 24, 22, 31, 29, 40, 38, 52].map((h, i) => <rect key={i} x={i * 12 + 1} y={60 - h} width="7" height={h} rx="1" style={css({ "--i": i })} />)}
-          </svg>
+          <span className="x-card-dots" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={css({ "--i": i })} />)}</span>
           <p>Quote requests and calls a month, after fixing a form that had silently stopped sending.</p>
           <b data-count>~34</b>
         </article>
@@ -205,7 +209,7 @@ function Work() {
       <div className="x-work-track" data-x-work-track>
         <div className="x-work-intro">
           <h2 id="x-work-title" className="x-h2" data-x-blur>Selected work &amp; results</h2>
-          <Line href="/#work">View all projects</Line>
+          <Mono className="x-work-hint">Scroll to explore · {work.length} projects</Mono>
         </div>
         {work.map((w) => (
           <article key={w.slug} className="x-wcard" data-x-cursor="View">
@@ -226,8 +230,8 @@ function Work() {
           </article>
         ))}
         <div className="x-work-end">
-          <p>Discover every project: lead systems, funnels, websites and CRM rebuilds.</p>
-          <Line href="/#work">View all projects</Line>
+          <p>Those are the highlights. Next: every client, and exactly what I did for each.</p>
+          <Line href="#notes">Every client, in short</Line>
         </div>
       </div>
     </section>
@@ -286,6 +290,7 @@ function Services() {
 }
 
 /* ---------- 7. The work, in short (instead of testimonials, until real ones arrive) ---------- */
+const noteSlugs = ["monash-demolition", "forged-demolition", "smog-king", "rouge-ink-ora-studios", "next-lvl-peptides", "pro-elite-service"];
 const notes = [
   { n: "Monash Demolition", w: "Demolition · Australia", t: "The website form looked fine but a broken reCAPTCHA meant it never delivered. I fixed it, wired it straight into GoHighLevel by webhook, relaunched Google Ads, added Meta Ads and set up a Monday lead report." },
   { n: "Forged Demolition", w: "Demolition · Australia", t: "The same lead system: ads bringing in enquiries, a GoHighLevel pipeline to track every one, and automated follow-up so no lead goes cold. Around 60 leads a month." },
@@ -297,7 +302,7 @@ const notes = [
 
 function Notes() {
   return (
-    <section className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes data-x-cursor="">
+    <section id="notes" className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes data-x-cursor="">
       <div className="x-notes-head">
         <h2 id="x-notes-title" className="x-h2" data-x-split>The work, in short</h2>
         <p className="x-sub">What I actually did,<br />client by client.</p>
@@ -313,7 +318,10 @@ function Notes() {
           {notes.map((n, i) => (
             <div key={n.n} id={`x-note-${i}`} role="tabpanel" aria-labelledby={`x-tab-${i}`} className={i === 0 ? "x-note is-on" : "x-note"} data-x-note={i}>
               <p className="x-note-t">{n.t}</p>
-              <Mono>{n.n} · {n.w}</Mono>
+              <div className="x-note-foot">
+                <Mono>{n.n} · {n.w}</Mono>
+                <Line href={`/work/${noteSlugs[i]}`}>Read the case study<span className="x-sr">: {n.n}</span></Line>
+              </div>
             </div>
           ))}
           <div className="x-notes-ctrl">
@@ -332,9 +340,9 @@ function Ribbon() {
   return (
     <section className="x-ribbon x-light" aria-labelledby="x-rib-title" data-x-ribbon>
       <div className="x-rib-pin">
+      <Mono className="x-rib-label">Funnels, websites and pages · Some built with the Graydots team</Mono>
       <h2 id="x-rib-title" className="x-rib-words" aria-label="Built to convert">
         <span data-x-rib-a>Built to</span>
-        <Mono className="x-rib-mid">Funnels, websites and pages<br />built with the Graydots team.</Mono>
         <span data-x-rib-b>convert</span>
       </h2>
       <div className="x-rib-track" data-x-rib-track>
@@ -347,7 +355,7 @@ function Ribbon() {
       </div>
       <div className="x-rib-foot">
         <Mono>Pages, funnels and dashboards,<br />built for clients across five countries.</Mono>
-        <Line href="/#work">See the builds</Line>
+        <Line href={bookingHref} book="x_ribbon">Get one built for you</Line>
       </div>
       </div>
     </section>
@@ -440,7 +448,7 @@ function Why() {
     <section className="x-why x-light" aria-labelledby="x-why-title">
       <div className="x-why-head">
         <h2 id="x-why-title" className="x-h2" data-x-split>Why owners hire&nbsp;me</h2>
-        <p className="x-sub">Six reasons.<br />All of them checkable.</p>
+        <p className="x-sub">Six reasons to hire one person<br />instead of an agency.</p>
       </div>
       <ol className="x-why-grid" data-x-cards data-x-spot>
         {reasons.map((r, i) => (
@@ -465,9 +473,16 @@ const steps = [
   { n: "Build and launch", tag: "Build", b: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end and tested with real enquiries." },
   { n: "Report and improve", tag: "Every week", b: "A lead report every week, and changes based on what actually turned into jobs, not on clicks." },
 ];
+// Line drawings for the four steps: a leak found, a plan, a system wired up, a line that climbs.
+const procIc = [
+  <g key="0"><path d="M10 20h60a12 12 0 0 1 12 12v8" /><path d="M10 32h54a6 6 0 0 1 6 6v2" /><path d="M66 40h20" /><circle className="x-pi-drip" cx="76" cy="50" r="3" /><circle className="x-pi-ring" cx="76" cy="44" r="16" /></g>,
+  <g key="1"><rect x="14" y="10" width="56" height="62" rx="4" /><path d="M24 26h26M24 38h34M24 50h20" /><path className="x-pi-tick" d="M80 36l8 8 18-20" /></g>,
+  <g key="2"><circle cx="16" cy="40" r="7" /><circle cx="60" cy="16" r="7" /><circle cx="60" cy="64" r="7" /><circle cx="104" cy="40" r="7" /><path className="x-pi-flow" d="M23 40L53 16M23 40L53 64M67 16L97 40M67 64L97 40" /></g>,
+  <g key="3"><path d="M8 70h104" /><path className="x-pi-flow" d="M10 62L36 50L56 56L80 30L110 12" /><circle cx="110" cy="12" r="4" /></g>,
+];
 function Process() {
   return (
-    <section className="x-proc x-light" aria-labelledby="x-proc-title" data-x-proc>
+    <section id="process" className="x-proc x-light" aria-labelledby="x-proc-title" data-x-proc>
       <div className="x-proc-pin">
         <div className="x-proc-head">
           <Mono>How it works</Mono>
@@ -477,6 +492,7 @@ function Process() {
           {steps.map((s, i) => (
             <li key={s.n} className="x-pcard" data-x-pcard={i} style={css({ "--i": i })}>
               <div className="x-pcard-top"><span>0{i + 1}</span><span>{s.tag}</span></div>
+              <svg className="x-pcard-ic" viewBox="0 0 120 80" aria-hidden="true">{procIc[i]}</svg>
               <h3>{s.n}</h3>
               <p>{s.b}</p>
             </li>
@@ -547,7 +563,7 @@ const faqX = [
 ];
 function Faq() {
   return (
-    <section className="x-faq x-dark" aria-labelledby="x-faq-title">
+    <section id="faq" className="x-faq x-dark" aria-labelledby="x-faq-title">
       <div className="x-faq-head">
         <h2 id="x-faq-title" className="x-h2" data-x-split>Questions</h2>
         <p className="x-lede x-dim">Straight answers. Anything else, ask me on the call.</p>
@@ -575,7 +591,7 @@ function Contact() {
         <a href={bookingHref} data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="x-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-            <text><textPath href="#x-circ">Book a free call ✦ Book a free call ✦ Book a free call ✦ </textPath></text>
+            <text textLength="500" lengthAdjust="spacing"><textPath href="#x-circ" textLength="500" lengthAdjust="spacing">Book a free call ✦ Book a free call ✦ Book a free call ✦</textPath></text>
           </svg>
           <span className="x-round-c"><Arrow /></span>
         </a>
@@ -593,6 +609,15 @@ function Contact() {
         </div>
         <p className="x-ct-offer">On the free call I look at your ads, your website and your follow-up, and show you where enquiries are slipping away. You keep the plan, even if we never work together.</p>
       </div>
+      <div className="x-cal" id="book-call" data-x-cursor="">
+        <div className="x-cal-head">
+          <Mono>Pick a time · 30 minutes · Free</Mono>
+          <p>Choose a slot that suits you. It shows in your own time zone.</p>
+        </div>
+        <div id="cal-inline" className="x-cal-frame">
+          <p className="cal-fallback">Loading the calendar… If it doesn&apos;t appear, <a href={site.cal.url} target="_blank" rel="noopener">open it on Cal.com</a>.</p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -602,6 +627,7 @@ function Foot() {
     <footer className="x-foot x-dark">
       <div className="x-foot-row">
         <span>© {new Date().getFullYear()} {site.fullName}</span>
+        <span className="x-foot-time">{site.city} <Clock zone={site.timeZone} /> <i aria-hidden="true">·</i> <VisitorTime /></span>
         <a href="#x-title" className="x-top">Back to top ↑</a>
       </div>
       <p className="x-foot-name" aria-hidden="true" data-x-foot>
@@ -622,17 +648,17 @@ export function XPage() {
         <Wipe to="light" />
         <Facts />
         <Work />
+        <Notes />
+        <Ribbon />
         <Wipe to="dark" />
+        <Industries />
         <Services />
         <Caps />
         <Wipe to="light" />
-        <Notes />
-        <Why />
         <Process />
-        <Ribbon />
+        <Why />
         <Wipe to="dark" />
         <About />
-        <Industries />
         <Faq />
         <Contact />
       </main>
