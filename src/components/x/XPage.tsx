@@ -36,8 +36,8 @@ function Nav() {
           <span>Sufyan Rauf</span>
         </Link>
         <div className="x-nav-r">
-          <a href={bookingHref} data-book="x_nav" className="x-pill x-pill-solid">Let&apos;s talk</a>
-          <button type="button" className="x-pill" data-x-menu-btn aria-expanded="false" aria-controls="x-menu">
+          <a href={bookingHref} data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
+          <button type="button" className="x-pill" data-x-menu-btn data-x-mag aria-expanded="false" aria-controls="x-menu">
             <span>Menu</span><i aria-hidden="true" />
           </button>
         </div>
@@ -62,7 +62,7 @@ const rotating = ["book jobs.", "bring leads.", "fill calendars.", "never miss a
 
 function Hero({ name }: P) {
   return (
-    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero>
+    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-field aria-hidden="true" />
       <h1 id="x-title" className="x-h1">
         <span className="x-sr">{site.name}, lead generation specialist. Built to book jobs, bring leads, fill calendars and never miss a call.</span>
@@ -73,8 +73,8 @@ function Hero({ name }: P) {
       </h1>
       {name && <Mono className="x-hero-for">Prepared for <b>{name}</b></Mono>}
       <p className="x-hold" aria-hidden="true">
-        <span>Drag to stir</span>
-        <span>Hold to <b>launch a lead</b></span>
+        <span data-x-hold-a>Drag to stir</span>
+        <span data-x-hold-b>Hold to <b>launch a lead</b></span>
       </p>
       <div className="x-hero-card">
         <div className="x-badge">
@@ -196,13 +196,14 @@ const work: Card[] = [
 function Work() {
   return (
     <section id="work" className="x-work x-light" aria-labelledby="x-work-title" data-x-work>
+      <div className="x-work-bar" aria-hidden="true"><i data-x-work-bar /></div>
       <div className="x-work-track" data-x-work-track>
         <div className="x-work-intro">
           <h2 id="x-work-title" className="x-h2" data-x-blur>Selected work &amp; results</h2>
           <Line href="/#work">View all projects</Line>
         </div>
         {work.map((w) => (
-          <article key={w.slug} className="x-wcard">
+          <article key={w.slug} className="x-wcard" data-x-cursor="View">
             <Link href={`/work/${w.slug}`} className="x-wcard-media" tabIndex={-1} aria-hidden="true">
               {w.img ? (
                 <img src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />
@@ -291,7 +292,7 @@ const notes = [
 
 function Notes() {
   return (
-    <section className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes>
+    <section className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes data-x-cursor="">
       <div className="x-notes-head">
         <h2 id="x-notes-title" className="x-h2" data-x-split>The work, in short</h2>
         <p className="x-sub">What I actually did,<br />client by client.</p>
@@ -380,10 +381,19 @@ function About() {
 /* ---------- 10. Contact ---------- */
 function Contact({ name }: P) {
   return (
-    <section id="contact" className="x-contact x-dark" aria-labelledby="x-ct-title">
+    <section id="contact" className="x-contact x-dark" aria-labelledby="x-ct-title" data-x-cursor="Hold">
       <canvas className="x-field x-field-soft" data-x-field="soft" aria-hidden="true" />
       <Mono className="x-ct-label">{name ? <>For {name}</> : <>Let&apos;s get your leads booked</>}</Mono>
-      <h2 id="x-ct-title" className="x-ct-title" data-x-split>Ready to stop losing leads?</h2>
+      <div className="x-ct-head">
+        <h2 id="x-ct-title" className="x-ct-title" data-x-split>Ready to stop losing leads?</h2>
+        <a href={bookingHref} data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="x-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+            <text><textPath href="#x-circ">Book a free call ✦ Book a free call ✦ Book a free call ✦ </textPath></text>
+          </svg>
+          <span className="x-round-c"><Arrow /></span>
+        </a>
+      </div>
       <div className="x-ct-grid">
         <div className="x-ct-links">
           <Line href={bookingHref} book="x_contact">Book a free call</Line>
@@ -408,7 +418,9 @@ function Foot() {
         <span>© {new Date().getFullYear()} {site.fullName}</span>
         <a href="#x-title" className="x-top">Back to top ↑</a>
       </div>
-      <p className="x-foot-name" aria-hidden="true">Sufyan Rauf</p>
+      <p className="x-foot-name" aria-hidden="true" data-x-foot>
+        {"Sufyan Rauf".split("").map((c, i) => <span key={i} style={css({ "--i": i })}>{c === " " ? "\u00a0" : c}</span>)}
+      </p>
     </footer>
   );
 }

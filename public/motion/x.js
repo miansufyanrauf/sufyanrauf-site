@@ -90,21 +90,23 @@
   var nav = D.querySelector("[data-x-nav]"), navLight = false;
   function navCheck() {
     if (!nav) return;
-    var under = D.elementFromPoint(vw / 2, 34), sec = under && under.closest(".x-light, .x-dark");
+    var list = D.elementsFromPoint(vw / 2, 34), under = null;
+    for (var i = 0; i < list.length; i++) if (!nav.contains(list[i]) && !list[i].closest(".x-cur")) { under = list[i]; break; }
+    var sec = under && under.closest(".x-light, .x-dark");
     var l = !!(sec && sec.classList.contains("x-light"));
     if (l !== navLight) { navLight = l; nav.classList.toggle("is-light", l); }
   }
 
   if (reduce) {
     addEventListener("scroll", navCheck, { passive: true });
-    $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img]").forEach(function (el) { el.classList.add("in"); });
+    $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { el.classList.add("in"); });
     $$("[data-x-field]").forEach(function (c) { field(c, true); });
     var core0 = $("[data-x-core]"); if (core0) sphere(core0, true);
     return;
   }
 
   /* ---------- Reveals ---------- */
-  $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }); });
+  $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }); });
   if (!desk) $$(".x-scard").forEach(function (el) { el.classList.add("x-m-in"); seen(el, function (t) { t.classList.add("in"); }); });
 
   /* ---------- Hero rotating word ---------- */
@@ -140,6 +142,8 @@
     function flow(x, y, t) { return Math.sin(x * 0.0032 + t * 0.00011) * 1.1 + Math.cos(y * 0.0041 - t * 0.00008) * 1.1 + 0.75; }
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
+      ctx.globalAlpha = Math.min(1, t / 1800);
+      host.__charge = charge;
       mx += (tx - mx) * 0.14; my += (ty - my) * 0.14;
       if (down) charge = Math.min(1, charge + 0.018);
       var R = 170 + charge * 120, R2 = R * R, buckets = [[], [], [], []], amb = [];
@@ -211,7 +215,8 @@
         if (d < 420) { var f = (1 - d / 420) * 26 * k; p.vx += dx / d * f; p.vy += dy / d * f; }
       }
       comets.push({ x: mx, y: my, vx: 4 + k * 6, vy: -2 + Math.random() * 4, t: 0, ph: Math.random() * 6, tr: [mx, my] });
-      charge = 0;
+      charge = 0; host.__charge = 0;
+      host.dispatchEvent(new CustomEvent("x-launch"));
       if (!fine) { tx = ty = -9999; }
     }
     host.addEventListener("pointerup", release);
@@ -258,7 +263,8 @@
   var core = $("[data-x-core]"); if (core) sphere(core, false);
 
   /* ---------- Scroll-linked: statement words, marquee, wipes, ribbon ---------- */
-  var mq = $("[data-x-marquee]"), mqW = 0, mqX = 0, lastY = scrollY, vel = 0;
+  var mq = $("[data-x-marquee]"), mqW = 0, mqX = 0, mqDir = 1, lastY = scrollY, vel = 0;
+  var workBar = $("[data-x-work-bar]"), wImgs = desk ? $$(".x-wcard-media img") : [];
   var wipes = $$("[data-x-wipe]").map(function (el) { return { el: el, bars: $$("i", el) }; });
   var rib = $("[data-x-ribbon]"), ribCards = rib ? $$(".x-rib-card", rib) : [], ribA = $("[data-x-rib-a]"), ribB = $("[data-x-rib-b]");
   var ribOn = rib && desk;
@@ -273,8 +279,10 @@
       for (var i = 0; i < sWords.length; i++) { var o = i < n ? "var(--fg)" : ""; if (sWords[i].style.color !== o) sWords[i].style.color = o; }
     }
     if (mq && mqW) {
-      mqX -= 0.6 + Math.abs(vel) * 0.25;
+      if (Math.abs(vel) > 0.8) mqDir = vel > 0 ? 1 : -1;
+      mqX -= mqDir * (0.6 + Math.abs(vel) * 0.25);
       if (mqX <= -mqW) mqX += mqW;
+      if (mqX > 0) mqX -= mqW;
       mq.style.transform = "translate3d(" + mqX.toFixed(1) + "px,0,0)";
     }
     wipes.forEach(function (w) {
@@ -282,6 +290,14 @@
       var p = clamp(0, 1, (vh - r.top) / (vh * 0.9));
       w.bars.forEach(function (b, i) { b.style.setProperty("--s", (1 - clamp(0, 1, p * 1.8 - i * 0.09)).toFixed(3)); });
     });
+    if (W.__xWorkST && workBar) {
+      workBar.style.setProperty("--p", W.__xWorkST.progress.toFixed(4));
+      for (var q = 0; q < wImgs.length; q++) {
+        var br = wImgs[q].parentNode.getBoundingClientRect();
+        if (br.right < 0 || br.left > vw) continue;
+        wImgs[q].style.translate = (((br.left + br.width / 2 - vw / 2) / vw) * -46).toFixed(1) + "px 0";
+      }
+    }
     if (ribOn) {
       var rr = rib.getBoundingClientRect();
       if (rr.top < vh && rr.bottom > 0) {
@@ -303,6 +319,110 @@
   }
   requestAnimationFrame(tick);
 
+  /* ---------- Hero: count the leads you launch ---------- */
+  var hero = $("[data-x-hero]"), holdA = $("[data-x-hold-a]"), holdB = $("[data-x-hold-b]"), launched = 0;
+  if (hero && holdA && holdB) hero.addEventListener("x-launch", function () {
+    launched++;
+    holdA.textContent = launched === 1 ? "1 lead launched" : launched + " leads launched";
+    holdB.innerHTML = "Every one <b>answered in seconds</b>";
+    holdA.parentNode.classList.add("is-hot");
+    clearTimeout(holdA.__t); holdA.__t = setTimeout(function () { holdA.parentNode.classList.remove("is-hot"); }, 1400);
+  });
+
+  /* ---------- Notes: autoplay while in view, pause on hover or after a click ---------- */
+  var notesSec = $("[data-x-notes]");
+  if (notesSec && nPanels.length) {
+    var nVis = false, nHold = false, nTimer = 0;
+    var nRun = function () {
+      clearInterval(nTimer);
+      var go = nVis && !nHold;
+      notesSec.classList.toggle("is-paused", !go);
+      if (go) { note(nOn); nTimer = setInterval(function () { note(nOn + 1); }, 7000); }
+    };
+    new IntersectionObserver(function (es) { nVis = es[0].isIntersecting; nRun(); }, { threshold: 0.35 }).observe(notesSec);
+    notesSec.addEventListener("pointerenter", function () { nHold = true; nRun(); });
+    notesSec.addEventListener("pointerleave", function () { nHold = false; nRun(); });
+    nBtns.concat([np, nn]).forEach(function (b) { if (b) b.addEventListener("click", function () { nHold = true; nRun(); }); });
+  }
+
+  /* ---------- Scramble: mono labels decode as they arrive ---------- */
+  var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+#%&*";
+  function scramble(el) {
+    var txt = el.__txt || (el.__txt = el.textContent), n = txt.length, f = 0, total = 16 + Math.min(14, n / 3);
+    cancelAnimationFrame(el.__raf);
+    (function step() {
+      var p = f / total, out = "";
+      for (var i = 0; i < n; i++) {
+        var c = txt[i];
+        out += c === " " || c === "\n" || i / n < p ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      if (++f <= total) el.__raf = requestAnimationFrame(step); else el.textContent = txt;
+    })();
+  }
+  $$(".x-mono, .x-line-link > span").forEach(function (el) {
+    if (el.children.length || el.closest("[data-x-hold-a],[data-x-hold-b],.x-hero-for")) return;
+    var t = el.textContent; if (!t.trim() || t.length > 90) return;
+    seen(el, scramble, "0px 0px -6% 0px");
+  });
+  $$(".x-line-link").forEach(function (a) {
+    var sp = a.firstElementChild; if (!sp || sp.children.length) return;
+    a.addEventListener("pointerenter", function () { scramble(sp); });
+  });
+
+  if (fine) {
+    /* ---------- Magnetic: pills and the round button lean toward the pointer ---------- */
+    $$("[data-x-mag]").forEach(function (el) {
+      var k = el.classList.contains("x-round") ? 0.35 : 0.25;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * k).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * k).toFixed(1) + "px)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transition = "transform .7s cubic-bezier(.16,1,.3,1)"; el.style.transform = ""; setTimeout(function () { el.style.transition = ""; }, 700); });
+    });
+
+    /* ---------- Fact cards tilt ---------- */
+    $$(".x-card").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transition = "transform .25s ease-out";
+        c.style.transform = "rotateY(" + (x * 12).toFixed(2) + "deg) rotateX(" + (-y * 12).toFixed(2) + "deg) translateZ(10px)";
+      });
+      c.addEventListener("pointerleave", function () { c.style.transition = "transform .9s cubic-bezier(.16,1,.3,1)"; c.style.transform = ""; });
+    });
+
+    /* ---------- Cursor: dot + ring, label over [data-x-cursor], charge ring while holding ---------- */
+    var cur = D.createElement("div");
+    cur.className = "x-cur is-off"; cur.setAttribute("aria-hidden", "true");
+    cur.innerHTML = '<div class="x-cur-ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5"/><circle class="c" cx="20" cy="20" r="19.5" pathLength="1"/></svg><b></b></div><div class="x-cur-dot"></div>';
+    root.appendChild(cur);
+    H.classList.add("x-cur-on");
+    var dot = cur.lastChild, ring = cur.firstChild, lab = ring.querySelector("b"), arc = ring.querySelector(".c");
+    var cx = -100, cy = -100, rx = -100, ry = -100, host = null, lastLabel = null, lastLight = null;
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      cx = e.clientX; cy = e.clientY; cur.classList.remove("is-off");
+      var el = e.target;
+      var hz = el.closest && el.closest("[data-x-cursor]");
+      var link = el.closest && el.closest("a, button, [role=tab]");
+      var label = link && !(hz && hz.classList.contains("x-wcard")) ? "" : hz ? hz.dataset.xCursor : "";
+      host = hz && hz.dataset.xCursor === "Hold" ? hz : null;
+      if (label !== lastLabel) { lastLabel = label; lab.textContent = label; cur.classList.toggle("has-label", !!label); }
+      cur.classList.toggle("is-link", !!link && !label);
+      var sec = el.closest && el.closest(".x-light, .x-dark"), light = !!(sec && sec.classList.contains("x-light")) && !el.closest(".x-wcard-type, .x-card-dark");
+      if (light !== lastLight) { lastLight = light; cur.classList.toggle("on-light", light); }
+    }, { passive: true });
+    D.addEventListener("pointerleave", function () { cur.classList.add("is-off"); });
+    (function follow() {
+      rx += (cx - rx) * 0.18; ry += (cy - ry) * 0.18;
+      dot.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+      var ch = host && host.__charge ? host.__charge : 0;
+      arc.style.strokeDashoffset = (1 - ch).toFixed(3);
+      requestAnimationFrame(follow);
+    })();
+  }
+
   /* ---------- Desktop pins: horizontal work, services set-piece ---------- */
   if (!desk) return;
   function pins() {
@@ -311,7 +431,8 @@
     var work = $("[data-x-work]"), track = $("[data-x-work-track]");
     if (work && track) {
       var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
-      g.to(track, { x: function () { return -dist(); }, ease: "none", scrollTrigger: { trigger: work, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+      var wt = g.to(track, { x: function () { return -dist(); }, ease: "none", scrollTrigger: { trigger: work, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+      W.__xWorkST = wt.scrollTrigger;
     }
     var svc = $("[data-x-svc]"), stage = $("[data-x-svc-stage]");
     if (svc && stage) {

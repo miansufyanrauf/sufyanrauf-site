@@ -1622,3 +1622,277 @@ html.js .x-cards.in .x-card {
 @media (prefers-reduced-motion: reduce) {
   html.js .x-card { opacity: 1; transform: none; }
 }
+
+
+/* ================= Round 2 polish ================= */
+
+/* Film grain over everything, very faint */
+.x::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor (desktop, fine pointer) */
+.x-cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 130;
+  pointer-events: none;
+  color: #fff;
+  transition: color 0.3s, opacity 0.3s;
+}
+.x-cur.on-light {
+  color: var(--ink);
+}
+.x-cur.is-off {
+  opacity: 0;
+}
+.x-cur-dot,
+.x-cur-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.x-cur-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: currentColor;
+}
+.x-cur-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: grid;
+  place-items: center;
+  transition: width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease), background 0.3s;
+}
+.x-cur-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.x-cur-ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+.x-cur-ring circle.c {
+  opacity: 1;
+  stroke: var(--amber);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.x-cur-ring b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.x-cur.has-label .x-cur-ring {
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+}
+.x-cur.has-label .x-cur-ring b {
+  opacity: 1;
+}
+.x-cur.has-label .x-cur-dot,
+.x-cur.is-link .x-cur-dot {
+  transform: scale(0);
+}
+.x-cur.is-link .x-cur-ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+}
+.x-cur .x-cur-dot {
+  transition: transform 0.3s var(--ease);
+}
+html.x-cur-on .x,
+html.x-cur-on .x * {
+  cursor: none !important;
+}
+html.x-cur-on .x input,
+html.x-cur-on .x textarea,
+html.x-cur-on .x select,
+html.x-cur-on .x iframe {
+  cursor: auto !important;
+}
+
+/* Hero hold label: shows the count after a launch */
+.x-hold [data-x-hold-b] b {
+  transition: color 0.3s;
+}
+.x-hold.is-hot b {
+  color: var(--amber);
+}
+
+/* Work progress line (desktop) */
+.x-work-bar {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .x-work-bar {
+    display: block;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 26px;
+    height: 1px;
+    background: var(--hair-d);
+    z-index: 2;
+  }
+  .x-work-bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+  .x-wcard-media img {
+    transform: scale(1.18);
+  }
+  .x-wcard:hover .x-wcard-media img {
+    transform: scale(1.12);
+  }
+}
+
+/* Round CTA */
+.x-ct-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 22px 0 auto;
+}
+.x-ct-head .x-ct-title {
+  margin: 0;
+}
+.x-round {
+  position: relative;
+  flex: none;
+  width: clamp(140px, 13vw, 200px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-right: 4vw;
+}
+.x-round svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: x-spin 16s linear infinite;
+}
+.x-round text {
+  fill: var(--fg);
+  font-family: var(--mono);
+  font-size: 13.4px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.x-round-c {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s var(--ease), background 0.3s;
+}
+.x-round-c .x-arr {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.2;
+  transform: rotate(-45deg);
+}
+.x-round:hover .x-round-c {
+  transform: scale(1.12);
+  background: var(--amber);
+}
+.x-round:hover svg {
+  animation-duration: 6s;
+}
+
+/* Footer name: letters rise, fill on hover */
+.x-foot-name span {
+  display: inline-block;
+  transition: color 0.5s, -webkit-text-stroke-color 0.5s, transform 1.3s var(--ease);
+  transition-delay: 0s, 0s, calc(var(--i) * 45ms);
+}
+html.js .x-foot-name:not(.in) span {
+  transform: translateY(70%);
+}
+.x-foot-name span:hover {
+  color: var(--fg);
+  -webkit-text-stroke-color: var(--fg);
+  transition-delay: 0s;
+}
+
+/* Notes: autoplay timer under the active client */
+.x-notes-list button {
+  position: relative;
+}
+.x-notes-list button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  animation: x-prog 7s linear both;
+}
+.x-notes.is-paused .x-notes-list button[aria-selected="true"]::after {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 0.25;
+}
+@keyframes x-prog {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Fact cards tilt toward the pointer */
+.x-cards {
+  perspective: 1200px;
+}
+
+@media (max-width: 767px) {
+  .x-ct-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .x-round {
+    width: 132px;
+    margin: 8px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .x-foot-name:not(.in) span {
+    transform: none;
+  }
+}
