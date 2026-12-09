@@ -627,3 +627,64 @@ html.nomotion .fade {
 @media (prefers-reduced-motion: reduce) {
   .scope-run { animation: none; }
 }
+
+/* ---------- The lead machine ---------- */
+.machine-cap + .machine-cap {
+  margin-top: 48px;
+}
+.rail-dot {
+  background: var(--color-line, #2a2f3a);
+  transition: background 0.4s;
+}
+[data-rail].is-on {
+  color: var(--color-fg);
+}
+[data-rail].is-on .rail-dot {
+  background: var(--color-cobalt);
+}
+html.js .machine {
+  height: 560vh;
+}
+html.js .machine-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+html.js .machine-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.45s, transform 0.9s var(--ease-out-expo);
+  pointer-events: none;
+}
+html.js .machine-cap.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+@media (min-width: 1024px) {
+  html.js .machine-cap {
+    inset: 50% auto auto 0;
+    transform: translateY(calc(-50% + 28px));
+  }
+  html.js .machine-cap.is-on {
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .machine { height: auto; }
+  html.js .machine-stage { position: relative; height: auto; padding-bottom: 80px; }
+  html.js .machine-cap { position: relative; inset: auto; opacity: 1; transform: none; margin-top: 48px; }
+  html.js .machine-caps { display: block; margin-top: 40px; }
+  .machine-rail { display: none !important; }
+}
+
+/* Hero: a soft glow holds the place of the particle core until it starts. */
+.core-glow {
+  transition: opacity 1.2s;
+}
+html.machine-on .core-glow {
+  opacity: 0;
+}

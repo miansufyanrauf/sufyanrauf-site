@@ -1,47 +1,30 @@
 import Image from "next/image";
-import hero from "../../../public/images/hero.jpg";
-import heroCut from "../../../public/images/hero-cut.webp";
+import me from "../../../public/images/me.jpg";
 import { bookingHref, offer, site } from "@/content";
 import { Clock } from "../Clock";
 import { Magnetic } from "../motion/Magnetic";
 import { NameMarquee } from "./NameMarquee";
 
-// Full-bleed photo with Sufyan cut out on a layer above the running name, so the name passes behind him.
+// The hero is the first stage of the lead machine: the particle core (machine.js, on the fixed canvas)
+// sits to the right on desktop and above the copy on phones. Until it starts, a soft glow holds its place.
 // Entrance is CSS (runs before any script); the scroll-away is the motion engine ([data-hero-*]).
 export function Hero() {
   return (
     <section data-hero className="relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-title">
-      <div data-hero-media className="absolute inset-x-0 top-0 -z-10 h-[64svh] origin-[70%_40%] md:inset-0 md:h-auto">
-        <div data-gl className="hero-photo absolute inset-0">
-          <Image
-            src={hero}
-            alt="Sufyan Rauf at his desk, with CRM pipeline and ad dashboards on two monitors"
-            priority
-            placeholder="blur"
-            sizes="100vw"
-            className="h-full w-full object-cover object-[74%_30%] md:object-[70%_center]"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,8,11,.5)_0%,rgba(7,8,11,0)_30%,rgba(7,8,11,.25)_62%,#07080b_100%)] md:bg-[linear-gradient(90deg,#07080b_0%,rgba(7,8,11,.86)_30%,rgba(7,8,11,.15)_62%,rgba(7,8,11,0)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 hidden h-[22%] bg-[linear-gradient(180deg,rgba(7,8,11,0),#07080b)] md:block" />
-        </div>
-      </div>
+      <div className="core-glow pointer-events-none absolute left-1/2 top-[28svh] -z-10 size-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(61,90,254,.35),rgba(61,90,254,0)_65%)] md:left-[74%] md:top-1/2 md:size-[46vw]" aria-hidden="true" />
 
-      <div data-hero-name className="relative mt-10 select-none overflow-hidden pb-4 md:absolute md:inset-x-0 md:bottom-[clamp(16px,3vh,40px)] md:z-0 md:mt-0 md:pb-0" aria-hidden="true">
-        <div className="hero-name display whitespace-nowrap text-[clamp(84px,15.5vw,280px)] leading-[0.86] text-fg">
+      <div data-hero-name className="relative order-last select-none overflow-hidden pb-4 md:absolute md:inset-x-0 md:bottom-[clamp(16px,3vh,40px)] md:z-0 md:pb-0" aria-hidden="true">
+        <div className="hero-name display whitespace-nowrap text-[clamp(84px,15.5vw,280px)] leading-[0.86] text-fg/90">
           <NameMarquee text={site.name} />
         </div>
       </div>
 
-      {/* Depth layer: same photo, only Sufyan, above the name. */}
-      <div data-hero-media className="pointer-events-none absolute inset-0 z-[1] hidden origin-[70%_40%] md:block" aria-hidden="true">
-        <div data-gl-cut className="hero-photo absolute inset-0">
-          <Image src={heroCut} alt="" loading="lazy" sizes="100vw" className="h-full w-full object-cover object-[70%_center] [mask-image:linear-gradient(180deg,#000_80%,transparent_100%)]" />
-        </div>
-      </div>
-
-      <div data-hero-copy className="wrap relative z-[2] order-first mt-auto pb-6 pt-[60svh] md:order-none md:mt-0 md:flex md:flex-1 md:flex-col md:justify-center md:pb-[clamp(150px,15vw,260px)] md:pt-28">
+      <div data-hero-copy className="wrap relative z-[2] mt-auto pb-6 pt-[50svh] md:mt-0 md:flex md:flex-1 md:flex-col md:justify-center md:pb-[clamp(150px,15vw,260px)] md:pt-28">
         <h1 id="hero-title" className="max-w-[640px] md:max-w-[min(860px,56vw)]">
-          <span className="hero-in eyebrow mb-6 flex">{site.name} · Lead generation specialist</span>
+          <span className="hero-in mb-6 flex items-center gap-3">
+            <Image src={me} alt="Sufyan Rauf" width={40} height={40} priority className="size-10 rounded-full object-cover object-top ring-1 ring-white/20" />
+            <span className="eyebrow">{site.name} · Lead generation specialist</span>
+          </span>
           <span className="hero-lines display block text-[clamp(46px,6.4vw,108px)]">
             <span className="hl"><span style={{ "--i": 0 } as React.CSSProperties}>Your ads are</span></span>
             <span className="hl"><span style={{ "--i": 1 } as React.CSSProperties}>working. Your</span></span>
@@ -49,7 +32,7 @@ export function Hero() {
           </span>
         </h1>
         <p className="hero-in lede mt-7 max-w-[44ch] text-fg/80 [--d:420ms]">
-          I build the whole system that turns ad clicks into booked jobs: Google and Meta ads, the website, the CRM and instant follow-up. You work with me directly.
+          I build the whole system that turns ad clicks into customers: Google and Meta ads, websites and funnels, the CRM and instant follow-up. You work with me directly.
         </p>
         <div className="hero-in mt-8 flex flex-wrap items-center gap-3 [--d:520ms]">
           <Magnetic>
@@ -66,6 +49,9 @@ export function Hero() {
           <span>{site.city}, <Clock zone={site.timeZone} className="min-w-[6ch]" /> · working with clients in Australia, the US, the UK and Canada</span>
         </p>
       </div>
+      <p className="pointer-events-none absolute bottom-[clamp(140px,17vw,300px)] right-[var(--pad)] hidden text-right text-[13px] leading-snug text-dim md:block" aria-hidden="true">
+        Every dot is a lead.<br />Scroll to run the machine.
+      </p>
     </section>
   );
 }
