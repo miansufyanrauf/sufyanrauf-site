@@ -57,67 +57,41 @@ function Nav() {
 }
 
 /* ---------- 1. Hero: a field of lines you can stir, and launch ---------- */
-// Hero: the name, and a slow 3D wall of real builds behind it. Every screenshot is a project already shown further down.
-const wallAll = [
-  { n: "Excelerate You", w: "Funnels, ads, webinar and CRM", f: "m22", h: 349 },
-  { n: "Cabinets Liquidators", w: "Website, paid marketing, CRO, CRM", f: "real-cabinets", h: 235 },
-  { n: "Done By One", w: "Strategy, funnels, CRM, automation", f: "real-donebyone", h: 346 },
-  ...builds.map((b) => ({ n: b.name, w: b.what, f: b.src.split("/").pop()!.replace(".webp", ""), h: Math.round((b.h * 440) / b.w) })),
-];
-const wallCols = Array.from({ length: 6 }, (_, c) => Array.from({ length: 6 }, (_, k) => wallAll[(c * 5 + k * 3) % wallAll.length]));
-const heroName = ["Sufyan", "Rauf"];
+// Hero: the rotating headline over a real 3D core of light needles (WebGL, /motion/core3d.js). Drag, hold, release.
+const rotating = ["book jobs.", "bring leads.", "fill calendars.", "never miss a call."];
 
 function Hero() {
-  let d = 0;
   return (
-    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero>
-      <div className="x-wall" aria-hidden="true" data-x-wall data-x-cursor="See work">
-        <div className="x-wall-plane">
-          {wallCols.map((col, c) => (
-            <div key={c} className="x-wall-col" style={css({ "--c": c })}>
-              <div className="x-wall-run">
-                {[...col, ...col].map((it, k) => (
-                  <figure key={k} className="x-wall-card">
-                    <img src={`/x/wall/${it.f}.webp`} width={440} height={it.h} alt="" decoding="async" fetchPriority="low" />
-                    <figcaption><b>{it.n}</b><span>{it.w}</span></figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
+      <canvas className="x-field" data-x-gl aria-hidden="true" />
+      <h1 id="x-title" className="x-h1">
+        <span className="x-sr">{site.name}, lead generation specialist. Built to book jobs, bring leads, fill calendars and never miss a call.</span>
+        <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
+        <span className="x-h1-l x-rot" data-x-rot aria-hidden="true">
+          {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w}</span>)}
+        </span>
+      </h1>
+      <div className="x-hero-cta">
+        <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
+          <span>Book a free call</span><Arrow />
+        </a>
+        <a href="#work" className="x-hero-sub">See the work</a>
       </div>
-      <div className="x-hero-shade" aria-hidden="true" />
-      <div className="x-hero-in" data-x-hero-in>
-        <p className="x-mono x-hero-eye"><i aria-hidden="true" />Lead generation specialist · {site.city} · <Clock zone={site.timeZone} /></p>
-        <h1 id="x-title" className="x-hero-name">
-          <span className="x-sr">{site.name}, lead generation specialist</span>
-          <span className="x-hn" aria-hidden="true">
-            {heroName.map((word) => (
-              <span key={word} className="x-hn-w">
-                {word.split("").map((ch) => <span key={ch + d} style={css({ "--d": d++ })}>{ch}</span>)}
-              </span>
-            ))}
+      <p className="x-hold" aria-hidden="true">
+        <span data-x-hold-a>Drag to spin</span>
+        <span data-x-hold-b>Hold to <b>launch a lead</b></span>
+      </p>
+      <div className="x-hero-card">
+        <div className="x-badge">
+          <span className="x-badge-l">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
+            <em>5 countries</em>
           </span>
-        </h1>
-        <div className="x-hero-row">
-          <div className="x-hero-pitch">
-            <p className="x-hero-lede">I build the system that turns ad clicks into booked jobs. <span>Ads, websites, GoHighLevel CRM and automation, working as one.</span></p>
-            <div className="x-hero-cta">
-              <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
-                <span>Book a free call</span><Arrow />
-              </a>
-              <a href="#work" className="x-hero-sub">See the work</a>
-            </div>
-          </div>
-          <dl className="x-hero-proof">
-            <div><dt>~34</dt><dd>quote requests and calls a month for Monash Demolition</dd></div>
-            <div><dt>17+</dt><dd>US companies worked with</dd></div>
-            <div><dt>5</dt><dd>countries with clients</dd></div>
-            <div><dt>100%</dt><dd>job success on Upwork</dd></div>
-          </dl>
+          <span className="x-badge-r">{site.city}<br /><Clock zone={site.timeZone} /></span>
         </div>
+        <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into booked jobs.</p>
       </div>
+      <a href="#about-intro" className="x-scroll" aria-label="Scroll down"><i /></a>
     </section>
   );
 }

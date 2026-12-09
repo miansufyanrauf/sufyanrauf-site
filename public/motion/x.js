@@ -168,6 +168,7 @@
     addEventListener("scroll", navCheck, { passive: true });
     $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { el.classList.add("in"); });
     $$("[data-x-field]").forEach(function (c) { field(c, true); });
+    $$("[data-x-gl]").forEach(function (c) { core3d(c, true); });
     var core0 = $("[data-x-core]"); if (core0) sphere(core0, true);
     return;
   }
@@ -375,7 +376,16 @@
     host.addEventListener("pointercancel", function () { down = 0; charge = 0; });
   }
   var booted = 0;
-  function boot() { if (booted++) return; $$("[data-x-field]").forEach(function (c) { field(c, false); }); }
+  function core3d(cv, still) {
+    load("core3d.js").then(function () {
+      if (!W.__core3d(cv, { still: still })) { cv.removeAttribute("data-x-gl"); cv.setAttribute("data-x-field", ""); field(cv, still); }
+    }).catch(function () { cv.setAttribute("data-x-field", ""); field(cv, still); });
+  }
+  function boot() {
+    if (booted++) return;
+    $$("[data-x-field]").forEach(function (c) { field(c, false); });
+    $$("[data-x-gl]").forEach(function (c) { core3d(c, false); });
+  }
   // Phones: start the field after the first touch or a short pause, so it never competes with the first paint.
   var wait = desk ? 60 : 2500;
   function arm() { setTimeout(boot, wait); if (!desk) ["touchstart", "scroll"].forEach(function (e) { addEventListener(e, boot, { once: true, passive: true }); }); }
@@ -422,26 +432,11 @@
   var rib = $("[data-x-ribbon]"), ribCards = rib ? $$(".x-rib-card", rib) : [], ribA = $("[data-x-rib-a]"), ribB = $("[data-x-rib-b]");
   var ribOn = rib && desk;
   var proc = desk ? $("[data-x-proc]") : null, pcards = proc ? $$("[data-x-pcard]", proc) : [];
-  // hero wall: swings toward you as you scroll, leans toward the mouse
-  var wallEl = $("[data-x-wall]"), wallHero = wallEl ? wallEl.closest("[data-x-hero]") : null, hpL = -1, wmx = 0, wmy = 0, wtx = 0, wty = 0;
-  if (wallHero) {
-    if (fine) addEventListener("pointermove", function (e) { wtx = e.clientX / vw - 0.5; wty = e.clientY / vh - 0.5; }, { passive: true });
-    new IntersectionObserver(function (es) { wallHero.classList.toggle("is-off", !es[0].isIntersecting); }).observe(wallHero);
-    wallEl.addEventListener("click", function () { var wk = $("#work"); if (wk) wk.scrollIntoView({ behavior: "smooth" }); });
-  }
   function measure() { if (mq) mqW = mq.firstElementChild.offsetWidth; }
   measure(); addEventListener("resize", measure);
   function tick() {
     var y = scrollY;
     navCheck(); vel += ((y - lastY) - vel) * 0.2; lastY = y;
-    if (wallHero && y < vh * 1.3) {
-      var hp = Math.round(clamp(0, 1, y / vh) * 1000) / 1000;
-      if (hp !== hpL) { hpL = hp; wallHero.style.setProperty("--hp", hp); }
-      if (fine) {
-        wmx += (wtx - wmx) * 0.05; wmy += (wty - wmy) * 0.05;
-        wallHero.style.setProperty("--mx", wmx.toFixed(3)); wallHero.style.setProperty("--my", wmy.toFixed(3));
-      }
-    }
     if (statement) {
       var r = statement.getBoundingClientRect(), p = clamp(0, 1, (vh * 0.85 - r.top) / (r.height + vh * 0.35));
       var n = Math.round(p * sWords.length);
