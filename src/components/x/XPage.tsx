@@ -42,7 +42,7 @@ export function Nav() {
   return (
     <>
       <header className="x-nav" data-x-nav>
-        <a href="/preview" className="x-logo" aria-label={`${site.name}, home`}>
+        <a href="/preview" className="x-logo">
           <svg viewBox="0 0 28 20" aria-hidden="true">
             <path className="x-logo-ghost" d={LOGO_D} />
             <path className="x-logo-ink" d={LOGO_D} pathLength={1} />
@@ -203,10 +203,6 @@ const earn = [
   { n: "Cabinets Liquidators", v: 80 },
   { n: "Done By One", v: 70 },
 ];
-// Companies card: 64 dots, the 17 US companies in amber. Industries are the ones in the work below.
-const coUS = new Set([2, 5, 9, 14, 19, 22, 27, 30, 33, 38, 41, 44, 49, 52, 55, 58, 61]);
-const coPing = new Set([12, 35, 46]);
-const coNiches = ["Coaching", "SaaS", "Automotive education", "Solar", "Real estate", "Tattoo studio", "E-commerce", "Retail", "Legal documents", "Construction", "Finance", "Luxury transport"];
 function Facts() {
   return (
     <section id="facts" className="x-facts x-light" aria-labelledby="x-facts-title">
@@ -223,30 +219,20 @@ function Facts() {
           <p>Total earnings across Excelerate You, Cabinets Liquidators and Done By One.</p>
           <b data-count>$260K+</b>
         </article>
-        <article className="x-card x-card-mid x-card-co">
-          <Mono>Companies</Mono>
-          <span className="x-co-grid" aria-hidden="true">
-            {Array.from({ length: 64 }, (_, i) => (
-              <i key={i} className={coUS.has(i) ? "us" : coPing.has(i) ? "ping" : undefined} style={css({ "--d": (i % 8) + Math.floor(i / 8) })} />
-            ))}
-          </span>
-          <span className="x-co-key"><span><i className="us" />17+ in the US</span><span><i />AU · UK · CA · PK</span></span>
-          <span className="x-co-tick" aria-hidden="true">
-            <span>{[...coNiches, ...coNiches].map((n, i) => <em key={i}>{n}</em>)}</span>
-          </span>
-          <p>Businesses I<p>Companies worked with across ads, funnels and CRM.</p>apos;ve run ads, funnels or CRM for.</p>
-          <b data-count>64+</b>
-        </article>
-        <article className="x-card x-card-dark">
-          <Mono>Countries</Mono>
-          <svg className="x-card-globe" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="38" />
-            <ellipse cx="50" cy="50" rx="16" ry="38" />
-            <ellipse cx="50" cy="50" rx="38" ry="13" />
-            <path d="M12 50h76M50 12v76" />
-          </svg>
-          <p>Australia, the US, the UK, Canada and Pakistan.</p>
-          <b data-count>5</b>
+        <article className="x-card x-card-map" data-x-map>
+          <div className="x-map-head">
+            <Mono>Where my clients are</Mono>
+            <Mono className="x-map-live"><i />Run from Islamabad</Mono>
+          </div>
+          <canvas className="x-map-cv" aria-hidden="true" />
+          <div className="x-map-foot">
+            <p className="x-map-big"><b data-x-map-n>64+</b><span>companies worked with</span></p>
+            <p><b>17+</b><span>of them in the US</span></p>
+            <p><b>5</b><span>countries</span></p>
+            <ul className="x-map-cc" aria-label="Countries">
+              {[["us", "United States"], ["ca", "Canada"], ["uk", "United Kingdom"], ["au", "Australia"], ["pk", "Pakistan"]].map(([k, n]) => <li key={k} data-cc={k}><i />{n}</li>)}
+            </ul>
+          </div>
         </article>
       </div>
       <ul className="x-creds" aria-label="Credentials">
@@ -538,7 +524,7 @@ function About() {
             I set up the ads, build the pages, wire the CRM and write the follow-up myself. When something breaks, the person who built it is the person who fixes it.
           </p>
           <p className="x-lede x-dim">
-            I&apos;ve worked with 17+ US companies and with businesses in Australia, the UK and Canada: coaching, SaaS, e-commerce, retail, construction and more. Some of the biggest projects here were built with the team at Graydots.
+            I&apos;ve worked with 64+ companies across five countries, 17+ of them in the US: coaching, SaaS, e-commerce, retail, automotive education, solar and more. Some of the biggest projects here were built with the team at Graydots.
           </p>
           <dl className="x-about-facts">
             <div><dt>Certified</dt><dd>HubSpot Digital Marketing<br />HubSpot Social Media Marketing</dd></div>
@@ -614,7 +600,7 @@ const reasons = [
   { t: "Replies in seconds", b: "Every new enquiry gets an SMS and email straight away, at any hour, so the first business to answer is yours." },
   { t: "I hunt the leaks first", b: "Broken forms, slow replies, leads parked in an inbox. On one account the website form had quietly stopped sending anything. Leaks get fixed before a cent more goes on ads." },
   { t: "Numbers you can read", b: "A plain weekly report: what came in, what it cost, where it went. No dashboard you need a manual for." },
-  { t: "Proven in 5 countries", b: "17+ US companies, plus businesses in Australia, the UK, Canada and Pakistan. 100% job success on Upwork." },
+  { t: "Proven in 5 countries", b: "64+ companies in the US, Australia, the UK, Canada and Pakistan. 100% job success on Upwork." },
 ];
 // Little line pictures, drawn in when the grid appears, then gently alive.
 const whyIc = [

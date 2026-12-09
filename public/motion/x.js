@@ -795,6 +795,109 @@
     requestAnimationFrame(hudTick);
   })();
 
+
+  /* ---------- Reach map: beams from Islamabad to every client company, counter climbs as they land ---------- */
+  (function () {
+    var card = $("[data-x-map]");
+    if (!card) return;
+    var cv = $("canvas", card), ctx = cv.getContext("2d"), nEl = $("[data-x-map-n]", card);
+    var M = {"W":158,"H":54,"land":"AACAH/MH4P8HAIAAINj/////H4D//79BGQf8PwAA/g/E3f//////L/////+FD/8BAMD/5//+///////j////v+mBD/AA+H7/////////f/7///8DBsABAIDP//////////8PPvz/f4AHAAAA4Af/////////EQAG/P8/4A8AAEDA+P///////wAHAAD8/3/4BwAAMBz///////8P4AAAAPz/f/8HAACP/////////x8YAAAA/////wAAAPf/////////CwAAAAD+///FAAAA//////////8AAAAAwP///wEAAOD/f5//////nwAAAADw//9/AAAA8PvB+/////8DAAAAAPz//wMAAMBPeeD8////PwgAAAAA//9/AAAA8JD2f////38HAQAAAID//w8AAAA8EPmf////DwEAAAAA4P//AwAAAPAB4P////9HDAAAAADg/z8AAACAfwD8/////yEAAAAAAOj/BwAAAPD/XP//////AAAAAAAA/AcCAAAA/P//7////z8AAAAAAAD8gAAAAMD//+/n////BwAAAAAAAD4gAAAA8P//+wv+//8CAAAAAAAADwwAAAD+///9D///DwAAAAAAAMBjGAAAgP//f/+BP34BAAAAAAAAwA8CAADg//+/P8CDHwgAAAAAAABAD0AAAPj//88DcIAPAgAAAAAAAIADAAAA/v//NwAc4IMBAAAAAAAAgGAAAID///8jAAboAAAAAAAAAABA/QEAwP///weAABAgAAAAAAAAAID/AADg////AYAAAAgAAAAAAAAA4P8BALD4/z8AAFAgAAAAAAAAAAD4fwAAAPj/BwAACA4AAAAAAAAAAP8fAAAA/v8AAADGWwAAAAAAAADA/z8AAID/HwAAAHdCAAAAAAAAAPD/fwAA4P8DAACAkeADAAAAAAAA/P8/AADw/wAAAEAA6AUAAAAAAAD//w8AAPw/AAAAgBGQAAAAAAAAgP//AwAA/h8AAAAAAAAAAAAAAADA/38AAMD/BwAAAAAwAgAAAAAAAPD/HwAA8P8RAAAAgI8AAAAAAAAA8P8HAAD8PwcAAADgfwAAAAAAAAD8/wAAAP+HAQAAAPwfAAAAAAAAAP4/AACA/zAAAADg/w8IAAAAAADA/wMAAOA/DAAAAPz/BwAAAAAAAPA/AAAA+AcAAAAA//8DAAAAAAAA/A8AAAD8AQAAAMD//wAAAAAAAAD/AwAAAD8AAAAA4P8/AAAAAAAAwH8AAACABwAAAAB4+A8AAAAAAADwCwAAACAAAAAAAAL4AQAAAAAAAP4BAAAAAAAAAAAAAHwAAAAAAACADwAAAAAAAAAAAAAAAIABAAAAAOABAAAAAAAAAAAAAAADIAAAAAAAeAAAAAAAAAAAAAAAAAAEAAAAAAAPAAAAAAAAAAAAAAAAwAA=","home":2795,"c":{"us":[1601,2396,2409,2393,2550,2565,2710,2560,1763,1934,1927,2395,2239,2242,2566,2237,2407],"ca":[1453,1454,1292,1282,1135,1287,1308,1450,1148,1444],"uk":[1339,1498,1497,1022,1181,1496,1180,1338],"au":[6455,7565,7724,6615,6458,7238,7882,7246,7568,6774,7564,6927,7245,7090],"pk":[2795,3266,2794,2637,3425,2638,3106,2953,3265,3267,3110,3109,3108,3426,3107]}};
+    var W = M.W, H = M.H, raw = atob(M.land), land = [];
+    for (var i = 0; i < W * H; i++) if ((raw.charCodeAt(i >> 3) >> (i & 7)) & 1) land.push(i);
+    var clients = [];
+    ["us", "uk", "au", "ca", "pk"].forEach(function (k) { M.c[k].forEach(function (idx) { clients.push({ k: k, i: idx, h: (idx * 7919) % 211 }); }); });
+    // interleave countries so the beams sweep the globe instead of one country at a time
+    clients.sort(function (a, b) { return a.h - b.h; });
+    var home = M.home, cell = 1, dpr = 1, cw = 0, ch = 0, t0 = 0, run = false, raf = 0, mx = -1e3, my = -1e3, started = false;
+    var chips = {};
+    $$("[data-cc]", card).forEach(function (c) { chips[c.getAttribute("data-cc")] = c; });
+    function xy(idx) { return [((idx % W) + 0.5) * cell, (Math.floor(idx / W) + 0.5) * cell]; }
+    function size() {
+      cw = cv.offsetWidth; cell = cw / W; ch = cell * H;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+      cv.style.height = ch + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    var STEP = 70, FLY = 950, pings = [];
+    function curve(a, b, k) {
+      var d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      var cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - d * 0.32, u = 1 - k;
+      return [u * u * a[0] + 2 * u * k * cx + k * k * b[0], u * u * a[1] + 2 * u * k * cy + k * k * b[1]];
+    }
+    function beam(a, b, p, rgb, w) {
+      var s = Math.max(0, p - 0.28);
+      for (var j = 0; j < 14; j++) {
+        var p1 = curve(a, b, s + (p - s) * (j / 14)), p2 = curve(a, b, s + (p - s) * ((j + 1) / 14));
+        ctx.strokeStyle = "rgba(" + rgb + "," + (((j + 1) / 14) * 0.9).toFixed(3) + ")";
+        ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      }
+      var h = curve(a, b, p);
+      ctx.fillStyle = "rgb(" + rgb + ")"; ctx.beginPath(); ctx.arc(h[0], h[1], w * 1.6, 0, 6.283); ctx.fill();
+    }
+    var AMB = "255,159,46", WHT = "243,242,238";
+    function frame(now) {
+      var t = reduce ? 1e9 : now - t0;
+      ctx.clearRect(0, 0, cw, ch);
+      var sm = cw < 520, R = cell * 7, r0 = cell * (sm ? 0.36 : 0.26), base = "rgba(255,255,255,0.16)";
+      ctx.fillStyle = base;
+      for (var i = 0; i < land.length; i++) {
+        var p = xy(land[i]), d = Math.hypot(p[0] - mx, p[1] - my), r = r0;
+        if (d < R) { var f = 1 - d / R; r = r0 * (1 + 1.6 * f * f); ctx.fillStyle = "rgba(255,255,255," + (0.16 + 0.5 * f * f).toFixed(3) + ")"; }
+        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill();
+        if (d < R) ctx.fillStyle = base;
+      }
+      var hp = xy(home), landed = 0;
+      for (var c = 0; c < clients.length; c++) {
+        var cl = clients[c], st = 400 + c * STEP, k = (t - st) / FLY, tp = xy(cl.i), us = cl.k === "us";
+        if (k <= 0) continue;
+        if (k < 1) { beam(hp, tp, 1 - Math.pow(1 - k, 3), us ? AMB : WHT, 1.1); continue; }
+        landed++;
+        if (!cl.done) { cl.done = 1; if (chips[cl.k]) chips[cl.k].classList.add("on"); }
+        var age = t - st - FLY, pop = Math.min(1, age / 260), rr = cell * (sm ? 0.85 : 0.5) * (pop < 1 ? 0.4 + 0.9 * Math.sin(pop * 1.9) : 1);
+        if (age < 900) {
+          ctx.strokeStyle = "rgba(" + (us ? AMB : WHT) + "," + (0.7 * (1 - age / 900)).toFixed(3) + ")"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(tp[0], tp[1], cell * (0.6 + 2.2 * age / 900), 0, 6.283); ctx.stroke();
+        }
+        ctx.fillStyle = us ? "#ff9f2e" : "#f3f2ee"; ctx.beginPath(); ctx.arc(tp[0], tp[1], rr, 0, 6.283); ctx.fill();
+      }
+      if (nEl) { var n = landed >= clients.length ? "64+" : String(landed); if (nEl.__n !== n) { nEl.__n = n; nEl.textContent = n; } }
+      // after the launch, leads keep travelling home to Islamabad
+      if (landed >= clients.length && !reduce) {
+        if (!pings.length || now - pings[pings.length - 1].s > 650) pings.push({ s: now, c: clients[(Math.random() * clients.length) | 0] });
+        pings = pings.filter(function (q) { return now - q.s < 1500; });
+        pings.forEach(function (q) { beam(xy(q.c.i), hp, (now - q.s) / 1500, AMB, 1.3); });
+      }
+      var pulse = reduce ? 0 : (now / 1400) % 1;
+      ctx.strokeStyle = "rgba(" + AMB + "," + (0.8 * (1 - pulse)).toFixed(3) + ")"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * (0.8 + 3 * pulse), 0, 6.283); ctx.stroke();
+      ctx.fillStyle = "#ff9f2e"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.62, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#0b0b0c"; ctx.beginPath(); ctx.arc(hp[0], hp[1], cell * 0.24, 0, 6.283); ctx.fill();
+      if (run && !reduce) raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (run) return;
+      run = true;
+      if (!started) { started = true; t0 = performance.now(); card.classList.add("is-live"); }
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); }
+    size();
+    addEventListener("resize", function () { size(); if (!run) frame(performance.now()); });
+    if (reduce) { Object.keys(chips).forEach(function (k) { chips[k].classList.add("on"); }); card.classList.add("is-live"); frame(0); return; }
+    if (nEl) nEl.textContent = "0";
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { rootMargin: "0px 0px -15% 0px" }).observe(card);
+    if (fine) {
+      card.addEventListener("pointermove", function (e) {
+        var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top;
+        var cb = card.getBoundingClientRect();
+        card.style.setProperty("--rx", (-((e.clientY - cb.top) / cb.height - 0.5) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--ry", (((e.clientX - cb.left) / cb.width - 0.5) * 7).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", function () { mx = my = -1e3; card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+    }
+  })();
+
   if (!desk) return;
   function pins() {
     var g = W.gsap, ST = W.ScrollTrigger; if (!g || !ST) return;
