@@ -16,7 +16,7 @@ const niche: Record<string, string> = {
   "monash-demolition": "Demolition",
   "forge-demolition": "Demolition",
   "smog-king": "Automotive education",
-  "rouge-ink-ora-studios": "Tattoo studio",
+  "rouge-ink-ora-studios": "Beauty studio",
   "next-lvl-peptides": "E-commerce",
   "pro-elite-service": "Legal documents",
 };
