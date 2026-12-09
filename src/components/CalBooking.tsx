@@ -11,7 +11,29 @@ import { track } from "@/lib/track";
 
 const SRC = "https://app.cal.com/embed/embed.js";
 const { link, url, namespace } = site.cal;
-const config = { layout: "month_view", theme: "light" };
+const light = { layout: "month_view", theme: "light" };
+// The new design (/preview) is dark with one amber accent: the calendar follows it.
+const dark = { layout: "month_view", theme: "dark" };
+const darkVars = {
+  "cal-brand": "#ff9f2e",
+  "cal-brand-emphasis": "#ffb55c",
+  "cal-brand-text": "#0a0a0a",
+  "cal-bg": "#0f0f11",
+  "cal-bg-muted": "#151518",
+  "cal-bg-subtle": "#1a1a1e",
+  "cal-bg-emphasis": "#26262b",
+  "cal-border": "#2a2a30",
+  "cal-border-default": "#2a2a30",
+  "cal-border-subtle": "#1f1f24",
+  "cal-border-booker": "#1f1f24",
+  "cal-border-emphasis": "#3a3a40",
+  "cal-text": "#e8e8ea",
+  "cal-text-emphasis": "#ffffff",
+  "cal-text-subtle": "#a6a7ab",
+  "cal-text-muted": "#7d7e83",
+};
+const isDark = () => !!document.querySelector(".x");
+const cfg = () => (isDark() ? dark : light);
 
 type CalApi = ((...args: unknown[]) => void) & { q?: unknown[] };
 type CalFn = CalApi & { loaded?: boolean; ns: Record<string, CalApi>; q: unknown[] };
@@ -87,11 +109,15 @@ function load(): Promise<void> {
 }
 
 function ui() {
-  window.Cal?.ns[namespace]?.("ui", { ...config, hideEventTypeDetails: false, cssVarsPerTheme: { light: { "cal-brand": "#7d1426" } } });
+  window.Cal?.ns[namespace]?.("ui", {
+    ...cfg(),
+    hideEventTypeDetails: false,
+    cssVarsPerTheme: { light: { "cal-brand": "#7d1426" }, dark: darkVars },
+  });
 }
 
 function openModal() {
-  window.Cal?.ns[namespace]?.("modal", { calLink: link, config });
+  window.Cal?.ns[namespace]?.("modal", { calLink: link, config: cfg() });
   ui();
 }
 
@@ -125,11 +151,11 @@ export function CalBooking() {
           if (!entries.some((en) => en.isIntersecting)) return;
           io?.disconnect();
           load();
-          window.Cal!.ns[namespace]("inline", { elementOrSelector: "#cal-inline", calLink: link, config });
+          window.Cal!.ns[namespace]("inline", { elementOrSelector: "#cal-inline", calLink: link, config: cfg() });
           ui();
           load().then(() => state === "ready" && box.setAttribute("data-live", ""));
         },
-        { rootMargin: "800px 0px" },
+        { rootMargin: "2000px 0px" },
       );
       io.observe(box);
     }

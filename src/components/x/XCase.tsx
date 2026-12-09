@@ -1,5 +1,5 @@
 import { bookingHref, projects, type Project } from "@/content";
-import { Arrow, FlowArt, Foot, Line, Mono, Nav } from "./XPage";
+import { Arrow, CrmMock, Foot, Line, Mono, Nav } from "./XPage";
 
 /*
  * A case study in the new design. Same chapters as the homepage: dark title, light results,
@@ -46,7 +46,7 @@ function Media({ p }: { p: Project }) {
   }
   return (
     <div className="x-cs-stage x-wm-flow" style={css({ "--ac": p.accent })}>
-      <FlowArt />
+      <CrmMock />
     </div>
   );
 }

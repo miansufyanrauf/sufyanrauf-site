@@ -203,6 +203,10 @@ const earn = [
   { n: "Cabinets Liquidators", v: 80 },
   { n: "Done By One", v: 70 },
 ];
+// Companies card: 64 dots, the 17 US companies in amber. Industries are the ones in the work below.
+const coUS = new Set([2, 5, 9, 14, 19, 22, 27, 30, 33, 38, 41, 44, 49, 52, 55, 58, 61]);
+const coPing = new Set([12, 35, 46]);
+const coNiches = ["Coaching", "SaaS", "Automotive education", "Solar", "Real estate", "Tattoo studio", "E-commerce", "Retail", "Legal documents", "Construction", "Finance", "Luxury transport"];
 function Facts() {
   return (
     <section id="facts" className="x-facts x-light" aria-labelledby="x-facts-title">
@@ -219,10 +223,19 @@ function Facts() {
           <p>Total earnings across Excelerate You, Cabinets Liquidators and Done By One.</p>
           <b data-count>$260K+</b>
         </article>
-        <article className="x-card x-card-mid">
+        <article className="x-card x-card-mid x-card-co">
           <Mono>Companies</Mono>
-          <span className="x-card-ring"><b data-count>64+</b></span>
-          <p>Companies worked with, 17+ of them in the US, across ads, funnels and CRM.</p>
+          <span className="x-co-grid" aria-hidden="true">
+            {Array.from({ length: 64 }, (_, i) => (
+              <i key={i} className={coUS.has(i) ? "us" : coPing.has(i) ? "ping" : undefined} style={css({ "--d": (i % 8) + Math.floor(i / 8) })} />
+            ))}
+          </span>
+          <span className="x-co-key"><span><i className="us" />17+ in the US</span><span><i />AU · UK · CA · PK</span></span>
+          <span className="x-co-tick" aria-hidden="true">
+            <span>{[...coNiches, ...coNiches].map((n, i) => <em key={i}>{n}</em>)}</span>
+          </span>
+          <p>Businesses I<p>Companies worked with across ads, funnels and CRM.</p>apos;ve run ads, funnels or CRM for.</p>
+          <b data-count>64+</b>
         </article>
         <article className="x-card x-card-dark">
           <Mono>Countries</Mono>
@@ -256,27 +269,47 @@ type Card = {
 const work: Card[] = [
   { key: "ey", href: "/preview/work/excelerate-you", name: "Excelerate You", tag: "Coaching · With Graydots", ac: "#9B8CFF", kind: "photo", dek: "Funnels, Facebook ads, webinar setup and CRM.", res: "$110K+ total earnings · 200+ clients · 120 days", img: { src: "/images/work/m22.webp", w: 900, h: 714, alt: "Excelerate You landing page on a laptop" } },
   { key: "cl", href: "/preview/work/cabinets-liquidators", name: "Cabinets Liquidators", tag: "Retail · With Graydots", ac: "#F2C14E", kind: "browser", dek: "Website, paid marketing, CRO and CRM.", res: "$80K+ total earnings in 90 days", img: { src: "/images/work/real-cabinets.webp", w: 1100, h: 587, alt: "Cabinets Liquidators homepage" } },
-  { key: "sk", href: "/preview/work/smog-king", name: "Smog King", tag: "Automotive education · US", ac: "#ff9f2e", kind: "flow", dek: "Every workflow in the account audited, mapped and rebuilt. Setter and closer copy rewritten.", res: "Whole GoHighLevel account rebuilt" },
+  { key: "sk", href: "/preview/work/smog-king", name: "Smog King", tag: "Automotive education · US", ac: "#ff9f2e", kind: "flow", dek: "Every workflow in the account audited, mapped and rebuilt. Setter and closer copy rewritten.", res: "6,383 leads · Whole GoHighLevel account rebuilt" },
   { key: "db", href: "/preview/work/done-by-one", name: "Done By One", tag: "SaaS · With Graydots", ac: "#5FD38D", kind: "browser", dek: "Strategy, branding, funnels, CRM and automation.", res: "$70K+ total earnings · 150+ clients · 60%+ repeat", img: { src: "/images/work/real-donebyone.webp", w: 1100, h: 865, alt: "Done By One demo booking page" } },
   { key: "rp", name: "Raf Power", tag: "Solar · Australia", ac: "#ff6a3d", kind: "browser", dek: "Instant quote funnel for a solar installer, built with the Graydots team.", res: "Quote funnel", img: { src: "/images/work/real-rafpower.webp", w: 1100, h: 676, alt: "Raf Power solar website with an instant quote form" } },
   { key: "km", name: "Kingsmen", tag: "Luxury transport · US", ac: "#c9a96e", kind: "browser", dek: "Website for an elite protection and luxury transport company, built with the Graydots team.", res: "Brand website", img: { src: "/images/work/real-kingsmen.webp", w: 1100, h: 625, alt: "Kingsmen website: elite protection, luxury transportation" } },
   { key: "fh", name: "Fast Home Buyer", tag: "Real estate", ac: "#4d7cff", kind: "browser", dek: "Cash offer lead page with the form above the fold, built with the Graydots team.", res: "Lead page", img: { src: "/images/work/real-fasthome.webp", w: 1100, h: 763, alt: "Fast Home Buyer cash offer page" } },
 ];
 
-// Smog King has no screenshot to show, so the card draws what the work was: workflows, rebuilt.
-export function FlowArt() {
-  const nodes = [["Trigger", 20, 40], ["Wait 2 min", 120, 40], ["SMS", 220, 40], ["Replied?", 220, 120], ["Setter", 120, 120], ["Closer", 20, 120], ["Booked", 120, 200]] as const;
+// Smog King: no screenshots, so a drawn GoHighLevel-style workflow board stands in, marked as an illustration.
+const crmGroups = [
+  { g: "Phone setter", rows: ["New lead: call task + first SMS", "No answer: SMS and email follow-up"] },
+  { g: "DM setter", rows: ["DM reply: qualify and hand off"] },
+  { g: "Closer", rows: ["Call booked: reminders", "After the call: follow-up"] },
+];
+export function CrmMock() {
+  let k = 0;
   return (
-    <svg className="x-flow" viewBox="0 0 300 240" aria-hidden="true">
-      <path className="x-flow-l" d="M80 56H120M180 56H220M250 72V120M220 136H180M120 136H80M50 152V200H120" />
-      {nodes.map(([t, x, y], i) => (
-        <g key={t} className="x-flow-n" style={css({ "--i": i })} transform={`translate(${x} ${y})`}>
-          <rect width="60" height="32" rx="6" />
-          <text x="30" y="20">{t}</text>
-        </g>
-      ))}
-      <circle className="x-flow-dot" r="4" style={css({ offsetPath: 'path("M50 56H250V136H50V216H150")' })} />
-    </svg>
+    <span className="x-bw x-crm">
+      <span className="x-bw-bar"><i /><i /><i /><em>Workflows · Smog King</em></span>
+      <span className="x-crm-body">
+        <span className="x-crm-side">{Array.from({ length: 6 }, (_, i) => <i key={i} className={i === 2 ? "on" : undefined} />)}</span>
+        <span className="x-crm-main">
+          <span className="x-crm-top">
+            <b>Workflows</b>
+            <span className="x-crm-stat"><b data-count>6,383</b> leads</span>
+          </span>
+          {crmGroups.map((g) => (
+            <span key={g.g} className="x-crm-group">
+              <span className="x-crm-g">{g.g}</span>
+              {g.rows.map((r) => (
+                <span key={r} className="x-crm-row" style={css({ "--i": k++ })}>
+                  <i className="x-crm-ic" />
+                  <span>{r}</span>
+                  <em>Rebuilt</em>
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </span>
+      <span className="x-crm-note">Illustration</span>
+    </span>
   );
 }
 
@@ -290,7 +323,7 @@ function WorkMedia({ w }: { w: Card }) {
           <img src={w.img.src} width={w.img.w} height={w.img.h} alt="" loading="lazy" decoding="async" />
         </span>
       )}
-      {w.kind === "flow" && <FlowArt />}
+      {w.kind === "flow" && <CrmMock />}
       <Mono className="x-wcard-tag">{w.tag}</Mono>
     </>
   );
@@ -778,7 +811,7 @@ function Contact() {
       </div>
       <div className="x-cal" id="book-call" data-x-cursor="">
         <div className="x-cal-head">
-          <Mono>Pick a time · 30 minutes · Free</Mono>
+          <Mono>Pick a time · 15 minutes · Free</Mono>
           <p>Choose a slot that suits you. It shows in your own time zone.</p>
         </div>
         <div id="cal-inline" className="x-cal-frame">

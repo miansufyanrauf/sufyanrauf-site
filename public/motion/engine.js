@@ -33,9 +33,9 @@
 
   /* ---------- Counters: numbers count up from zero, keeping prefix and suffix (~34, 17+, $80K+) ---------- */
   $$("[data-count]").forEach(function (el) {
-    var m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    var m = el.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/);
     if (!m || reduce) return;
-    var to = +m[2], start = 0;
+    var comma = m[2].indexOf(",") > -1, to = +m[2].replace(/,/g, ""), start = 0;
     el.style.minWidth = el.offsetWidth + "px";
     new IntersectionObserver(function (es, o) {
       if (!es[0].isIntersecting) return;
@@ -43,7 +43,8 @@
       var t0 = performance.now(), dur = 1400 + Math.min(to, 100) * 4;
       (function step(t) {
         var p = clamp(0, 1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-        el.textContent = m[1] + Math.round(start + (to - start) * e) + m[3];
+        var v = Math.round(start + (to - start) * e);
+        el.textContent = m[1] + (comma ? v.toLocaleString("en-US") : v) + m[3];
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     }, { rootMargin: "0px 0px -10% 0px" }).observe(el);

@@ -183,7 +183,7 @@ export const projects: Project[] = [
     name: "Smog King",
     sector: "Automotive education",
     where: "United States",
-    accent: "#7AA2FF",
+    accent: "#ff9f2e",
     dek: "Whole GoHighLevel account audited and rebuilt",
     summary:
       "A coach who helps students open their own smog check stations, through courses and mentorship. Ops manager for the whole GoHighLevel account: audited and mapped every workflow, rebuilt them into a clean structure, and rewrote the SMS and email copy for the phone setter, DM setter and closer.",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
       "Rebuilt the workflows into a clean structure",
       "Rewrote SMS and email copy for the phone setter, DM setter and closer",
     ],
-    result: null,
+    result: { big: "6,383", small: "leads in the GoHighLevel account I ran" },
     before: [{ label: "Unmapped workflows", bad: true }],
     after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
     tags: ["GoHighLevel", "Workflows", "SMS and email copy"],
