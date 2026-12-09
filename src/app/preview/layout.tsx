@@ -10,21 +10,15 @@ const mono = localFont({
   adjustFontFallback: false,
 });
 
+// Geist for headlines and reading: the same family as the Geist Mono labels.
 const display = localFont({
-  src: "../../fonts/funnel-display-latin-wght.woff2",
+  src: "../../fonts/geist-latin-wght.woff2",
   variable: "--font-xdisplay",
-  weight: "300 800",
-  display: "swap",
-  adjustFontFallback: "Arial",
-});
-const sans = localFont({
-  src: "../../fonts/funnel-sans-latin-wght.woff2",
-  variable: "--font-xsans",
-  weight: "300 800",
+  weight: "100 900",
   display: "swap",
   adjustFontFallback: "Arial",
 });
 
 export default function PreviewLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${mono.variable} ${display.variable} ${sans.variable}`}>{children}</div>;
+  return <div className={`${mono.variable} ${display.variable}`}>{children}</div>;
 }

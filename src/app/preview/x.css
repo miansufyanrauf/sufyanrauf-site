@@ -77,7 +77,7 @@ html:has(.x) {
 .x-h2 {
   font-size: clamp(44px, 5.6vw, 96px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.042em;
   line-height: 0.95;
   margin: 0;
 }
@@ -241,7 +241,7 @@ html:has(.x) {
 .x-menu nav a {
   font-size: clamp(48px, 8vw, 124px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.042em;
   line-height: 0.98;
   border-top: 1px solid var(--hair);
   padding: 6px 0 2px;
@@ -296,7 +296,7 @@ html:has(.x) {
   margin: 0;
   font-size: clamp(54px, 8.2vw, 148px);
   font-weight: 500;
-  letter-spacing: -0.058em;
+  letter-spacing: -0.045em;
   line-height: 0.9;
   pointer-events: none;
 }
@@ -514,7 +514,7 @@ html:has(.x) {
   align-items: center;
   font-size: clamp(72px, 13vw, 240px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
@@ -606,7 +606,7 @@ html.js .x-wipe {
   bottom: 18px;
   font-size: clamp(36px, 3.6vw, 56px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.042em;
 }
 .x-card-bars {
   width: 78%;
@@ -636,7 +636,7 @@ html.js .x-wipe {
 .x-card-ring b {
   font-size: clamp(34px, 3.4vw, 54px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.042em;
 }
 .x-card-mid p {
   margin: 0;
@@ -782,7 +782,7 @@ html.js .x-wipe {
   position: relative;
   font-size: clamp(80px, 9vw, 150px);
   font-weight: 500;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   line-height: 0.85;
   transition: transform 1s var(--ease);
 }
@@ -910,7 +910,7 @@ html.js .x-wipe {
   display: block;
   font-size: clamp(56px, 9.6vw, 176px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 0.84;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1132,7 +1132,7 @@ html.js .x-wipe {
   padding: 0 var(--pad);
   font-size: clamp(64px, 9.4vw, 170px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 0.85;
   text-transform: uppercase;
   color: #3b3c40;
@@ -1303,7 +1303,7 @@ html.js .x-about-ph.in img {
   margin: 22px 0 auto;
   font-size: clamp(54px, 7.4vw, 136px);
   font-weight: 500;
-  letter-spacing: -0.058em;
+  letter-spacing: -0.045em;
   line-height: 0.9;
   max-width: 11ch;
   pointer-events: none;
@@ -1368,7 +1368,7 @@ html.js .x-about-ph.in img {
   margin: 0 0 -0.16em;
   font-size: 15.4vw;
   font-weight: 600;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
@@ -3547,11 +3547,11 @@ html:not(.js) .x-card-dots i {
   background: color-mix(in srgb, currentColor 30%, transparent);
 }
 
-/* ---------- Type: Funnel Display for headlines, Funnel Sans for reading, Instrument Serif italic as the accent ---------- */
+/* ---------- Type: Geist for headlines and reading, Instrument Serif italic as the accent ---------- */
 .x {
   --display: var(--font-xdisplay), var(--font-hanken), system-ui, sans-serif;
   --serif: var(--font-instrument), Georgia, serif;
-  font-family: var(--font-xsans), var(--font-hanken), system-ui, sans-serif;
+  font-family: var(--font-xdisplay), var(--font-hanken), system-ui, sans-serif;
 }
 .x h1,
 .x h2,
@@ -4761,7 +4761,7 @@ html:not(.js) .x-card-earn i {
   margin: clamp(30px, 6vh, 70px) 0 0;
   font-size: clamp(56px, 10.5vw, 190px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 0.9;
 }
 .x-cs-intro {
@@ -4850,7 +4850,7 @@ html:not(.js) .x-card-earn i {
   font-family: var(--display);
   font-size: clamp(64px, 8vw, 150px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.042em;
   line-height: 0.9;
 }
 .x-cs-stats li:first-child b {
@@ -5017,7 +5017,7 @@ html:not(.js) .x-card-earn i {
   gap: 0.3em;
   font-family: var(--display);
   font-size: clamp(48px, 8.4vw, 150px);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 0.92;
 }
 .x-cs-next-n .x-arr {
@@ -5063,4 +5063,78 @@ html:not(.js) .x-card-earn i {
     border-top: 0;
     border-left: 1px dashed rgba(255, 255, 255, 0.3);
   }
+}
+
+/* Notes list: readable names, niche on its own line */
+.x-notes-list {
+  gap: 2px;
+}
+.x .x-notes-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 3px;
+  width: 100%;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: #6b6c70;
+}
+.x-notes-list button > span {
+  grid-area: 1 / 1;
+}
+.x .x-notes-list button em {
+  grid-area: 2 / 1;
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 1;
+  color: #85878c;
+}
+.x-notes-list button .x-arr {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+}
+.x-notes-list button[aria-selected="true"] em {
+  color: #b4610f;
+}
+@media (max-width: 1023px) {
+  .x .x-notes-list button {
+    font-size: 16px;
+  }
+  .x .x-notes-list button em {
+    display: block;
+  }
+}
+@media (max-width: 1023px) {
+  .x .x-notes-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 22px;
+    margin-right: calc(var(--pad, 20px) * -1);
+    padding-right: 20px;
+  }
+  .x .x-notes-list button {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+    grid-template-columns: auto;
+    border-bottom: 0;
+  }
+  .x .x-notes-list button .x-arr {
+    display: none;
+  }
+}
+.x .x-notes-list button[aria-selected="true"],
+.x .x-notes-list button:hover {
+  color: var(--ink);
 }
