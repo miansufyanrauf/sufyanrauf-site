@@ -519,12 +519,18 @@ button:hover .roll {
 .bar.is-on {
   background: var(--color-cobalt);
 }
-html.js .story-step {
-  opacity: 0.4;
-  transition: opacity 0.6s;
+/* Inactive steps dim by colour, not opacity, so every line stays readable (contrast 4.5+). */
+html.js .story-step > * {
+  transition: color 0.6s, transform 0.8s var(--ease-out-expo);
 }
-html.js .story-step.is-on {
-  opacity: 1;
+html.js .story-step:not(.is-on) h3 {
+  color: #8a909c;
+}
+html.js .story-step:not(.is-on) > span {
+  color: #7d8290;
+}
+html.js .story-step.is-on h3 {
+  transform: translateX(0.25em);
 }
 
 /* Footer name: letters rise one by one. */
