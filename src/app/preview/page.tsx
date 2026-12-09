@@ -17,17 +17,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// ?for=Business Name personalises the page. Plain text only, 40 characters max; React escapes it.
-function clean(v: string | string[] | undefined) {
-  const s = Array.isArray(v) ? v[0] : v;
-  return (s ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
-}
-
-export default async function Preview({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const sp = await searchParams;
+export default function Preview() {
   return (
     <div className={mono.variable}>
-      <XPage name={clean(sp.for)} />
+      <XPage />
       <Script src="/motion/x.js" strategy="afterInteractive" />
     </div>
   );

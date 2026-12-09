@@ -9,7 +9,6 @@ import { Clock } from "@/components/Clock";
  * Every number comes from content.ts / CLAUDE.md. No testimonials until real ones exist.
  */
 
-type P = { name: string };
 const css = (o: Record<string, string | number>) => o as React.CSSProperties;
 const Arrow = () => <svg className="x-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
@@ -58,77 +57,66 @@ function Nav() {
 }
 
 /* ---------- 1. Hero: a field of lines you can stir, and launch ---------- */
-// The headline, the giant word in the field and the example lead all move through the same four stages.
-const rotating = ["bring leads.", "never miss a call.", "fill calendars.", "book jobs."];
-const flow = [
-  { s: "Lead in", t: "New enquiry", m: "just now", b: "“Quote for a full house demo, can someone call me?” Google Ads, then your website form." },
-  { s: "Answered", t: "SMS and email sent", m: "seconds later", b: "“Hi Sam, thanks for reaching out. Grab a time for a quick call here.” Sent automatically." },
-  { s: "Booked", t: "Call booked", m: "Thu, 10:00", b: "In your calendar, with reminders going out on their own so Sam shows up." },
-  { s: "Won", t: "Job won", m: "this week", b: "Moved to Won in GoHighLevel, and counted in Monday’s lead report." },
+// Hero: the name, and a slow 3D wall of real builds behind it. Every screenshot is a project already shown further down.
+const wallAll = [
+  { n: "Excelerate You", w: "Funnels, ads, webinar and CRM", f: "m22", h: 349 },
+  { n: "Cabinets Liquidators", w: "Website, paid marketing, CRO, CRM", f: "real-cabinets", h: 235 },
+  { n: "Done By One", w: "Strategy, funnels, CRM, automation", f: "real-donebyone", h: 346 },
+  ...builds.map((b) => ({ n: b.name, w: b.what, f: b.src.split("/").pop()!.replace(".webp", ""), h: Math.round((b.h * 440) / b.w) })),
 ];
-const flowIc = [
-  <path key="0" d="M12 3v12M7 10l5 5 5-5M4 19h16" />,
-  <path key="1" d="M4 5h16v11H9l-5 4z" />,
-  <path key="2" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" />,
-  <path key="3" d="M4 12.5l5 5L20 6.5" />,
-];
+const wallCols = Array.from({ length: 6 }, (_, c) => Array.from({ length: 6 }, (_, k) => wallAll[(c * 5 + k * 3) % wallAll.length]));
+const heroName = ["Sufyan", "Rauf"];
 
-function Hero({ name }: P) {
+function Hero() {
+  let d = 0;
   return (
-    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
-      <canvas className="x-field" data-x-field aria-hidden="true" />
-      <h1 id="x-title" className="x-h1">
-        <span className="x-sr">{site.name}, lead generation specialist. Built to bring leads, never miss a call, fill calendars and book jobs.</span>
-        <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
-        <span className="x-h1-l x-rot" data-x-rot aria-hidden="true">
-          {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w}</span>)}
-        </span>
-      </h1>
-      {name && <Mono className="x-hero-for">Prepared for <b>{name}</b></Mono>}
-      <div className="x-hero-cta" data-x-wtop>
-        <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
-          <span>Book a free call</span><Arrow />
-        </a>
-        <a href="#work" className="x-hero-sub">See the work</a>
-      </div>
-      <p className="x-hold" aria-hidden="true">
-        <span data-x-hold-a>Click to advance</span>
-        <span data-x-hold-b>Hold to <b>launch a lead</b></span>
-      </p>
-      <div className="x-flow" data-x-flow>
-        <div className="x-flow-head">
-          <Mono>Example: one lead, start to finish</Mono>
-          <Mono className="x-flow-tip">Tap a stage</Mono>
-        </div>
-        <div className="x-flow-cards" aria-live="polite">
-          {flow.map((f, i) => (
-            <div key={f.s} className={i === 0 ? "x-flow-card is-on" : "x-flow-card"} data-x-flow-card={i}>
-              <span className="x-flow-ic"><svg viewBox="0 0 24 24" aria-hidden="true">{flowIc[i]}</svg></span>
-              <div>
-                <p className="x-flow-t">{f.t}<em>{f.m}</em></p>
-                <p className="x-flow-b">{f.b}</p>
+    <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero>
+      <div className="x-wall" aria-hidden="true" data-x-wall data-x-cursor="See work">
+        <div className="x-wall-plane">
+          {wallCols.map((col, c) => (
+            <div key={c} className="x-wall-col" style={css({ "--c": c })}>
+              <div className="x-wall-run">
+                {[...col, ...col].map((it, k) => (
+                  <figure key={k} className="x-wall-card">
+                    <img src={`/x/wall/${it.f}.webp`} width={440} height={it.h} alt="" decoding="async" fetchPriority="low" />
+                    <figcaption><b>{it.n}</b><span>{it.w}</span></figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
           ))}
         </div>
-        <div className="x-flow-steps" role="group" aria-label="Lead stages">
-          {flow.map((f, i) => (
-            <button key={f.s} type="button" className={i === 0 ? "is-on" : ""} data-x-step={i} aria-pressed={i === 0}>
-              <i><b /></i>
-              <span>0{i + 1}</span> {f.s}
-            </button>
-          ))}
-        </div>
       </div>
-      <div className="x-hero-card">
-        <div className="x-badge">
-          <span className="x-badge-l">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-            <em>5 countries</em>
+      <div className="x-hero-shade" aria-hidden="true" />
+      <div className="x-hero-in" data-x-hero-in>
+        <p className="x-mono x-hero-eye"><i aria-hidden="true" />Lead generation specialist · {site.city} · <Clock zone={site.timeZone} /></p>
+        <h1 id="x-title" className="x-hero-name">
+          <span className="x-sr">{site.name}, lead generation specialist</span>
+          <span className="x-hn" aria-hidden="true">
+            {heroName.map((word) => (
+              <span key={word} className="x-hn-w">
+                {word.split("").map((ch) => <span key={ch + d} style={css({ "--d": d++ })}>{ch}</span>)}
+              </span>
+            ))}
           </span>
-          <span className="x-badge-r">{site.city}<br /><Clock zone={site.timeZone} /></span>
+        </h1>
+        <div className="x-hero-row">
+          <div className="x-hero-pitch">
+            <p className="x-hero-lede">I build the system that turns ad clicks into booked jobs. <span>Ads, websites, GoHighLevel CRM and automation, working as one.</span></p>
+            <div className="x-hero-cta">
+              <a href={bookingHref} data-book="x_hero" className="x-hero-btn" data-x-mag>
+                <span>Book a free call</span><Arrow />
+              </a>
+              <a href="#work" className="x-hero-sub">See the work</a>
+            </div>
+          </div>
+          <dl className="x-hero-proof">
+            <div><dt>~34</dt><dd>quote requests and calls a month for Monash Demolition</dd></div>
+            <div><dt>17+</dt><dd>US companies worked with</dd></div>
+            <div><dt>5</dt><dd>countries with clients</dd></div>
+            <div><dt>100%</dt><dd>job success on Upwork</dd></div>
+          </dl>
         </div>
-        <p>Ads, websites, GoHighLevel CRM and automations, built as one system that turns clicks into booked jobs.</p>
       </div>
     </section>
   );
@@ -603,11 +591,11 @@ function Faq() {
 }
 
 /* ---------- 10. Contact ---------- */
-function Contact({ name }: P) {
+function Contact() {
   return (
     <section id="contact" className="x-contact x-dark" aria-labelledby="x-ct-title" data-x-cursor="Hold">
       <canvas className="x-field x-field-soft" data-x-field="soft" aria-hidden="true" />
-      <Mono className="x-ct-label">{name ? <>For {name}</> : <>Let&apos;s get your leads booked</>}</Mono>
+      <Mono className="x-ct-label">Let&apos;s get your leads booked</Mono>
       <div className="x-ct-head">
         <h2 id="x-ct-title" className="x-ct-title" data-x-split>Ready to stop losing leads?</h2>
         <a href={bookingHref} data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
@@ -649,12 +637,12 @@ function Foot() {
   );
 }
 
-export function XPage({ name }: P) {
+export function XPage() {
   return (
     <div className="x">
       <Nav />
       <main id="main">
-        <Hero name={name} />
+        <Hero />
         <Statement />
         <Marquee />
         <Wipe to="light" />
@@ -672,7 +660,7 @@ export function XPage({ name }: P) {
         <About />
         <Industries />
         <Faq />
-        <Contact name={name} />
+        <Contact />
       </main>
       <Foot />
     </div>
