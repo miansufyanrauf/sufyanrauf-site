@@ -48,7 +48,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
       <div style={{ overflowX: "auto" }}>
         <table style={{ borderCollapse: "collapse", minWidth: 900, width: "100%" }}>
           <thead>
-            <tr>{["When", "Name", "Business", "Website", "Email", "Phone", "Wants", "Message", "From"].map((h) => <th key={h} style={{ ...cell, fontWeight: 600, background: "#f6f6f4" }}>{h}</th>)}</tr>
+            <tr>{["When", "Name", "Business", "Website", "Email", "Phone", "Wants", "Message", "How they got here"].map((h) => <th key={h} style={{ ...cell, fontWeight: 600, background: "#f6f6f4" }}>{h}</th>)}</tr>
           </thead>
           <tbody>
             {leads.map((l, i) => (
@@ -65,6 +65,9 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
                   {l.page}
                   {l.utm_source || l.utm_campaign ? <><br />{[l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(" / ")}</> : null}
                   {l.country ? <><br />{[l.city, l.country].filter(Boolean).join(", ")}</> : null}
+                  {l.cta ? <><br /><b style={{ color: "#333" }}>Clicked:</b> {l.cta}</> : null}
+                  {l.first_landing ? <><br /><b style={{ color: "#333" }}>First visit:</b> {l.first_landing} via {l.first_ref || "direct"}{l.first_utm ? ` (${l.first_utm})` : ""}{l.first_at ? `, ${l.first_at.slice(0, 10)}` : ""}</> : null}
+                  {l.trail ? <><br /><b style={{ color: "#333" }}>Pages:</b> {l.trail}</> : null}
                 </td>
               </tr>
             ))}

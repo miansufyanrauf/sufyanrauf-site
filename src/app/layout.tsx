@@ -1,4 +1,5 @@
 import { Analytics } from "@/components/Analytics";
+import { TouchTracker } from "@/components/Touch";
 import { CalBooking } from "@/components/CalBooking";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Script src="/motion/engine.js" strategy="afterInteractive" />
         <Analytics />
+        <TouchTracker />
         <CalBooking />
       </body>
     </html>

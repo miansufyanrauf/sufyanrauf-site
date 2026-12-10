@@ -5,6 +5,7 @@
    can pre-tick a box: <a href="#free-audit" data-offer="mockup">. */
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content";
+import { readTouch } from "@/components/Touch";
 
 export const auditOffers = [
   { k: "audit", t: "Lead-leak audit", d: "Where buyers slip away: ads, site, forms and follow-up" },
@@ -53,6 +54,7 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
       utm_source: q.get("utm_source") || "",
       utm_medium: q.get("utm_medium") || "",
       utm_campaign: q.get("utm_campaign") || "",
+      ...readTouch(),
     };
     const text = `Free audit request\n\nName: ${d.name}\nBusiness: ${d.business}\nWebsite: ${d.website || "-"}\nEmail: ${d.email}\nPhone: ${d.phone || "-"}\nWants: ${picked}\n\n${d.message || ""}`;
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Free audit: ${d.business || d.name}`)}&body=${encodeURIComponent(text)}`;
@@ -87,7 +89,7 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
   }
 
   return (
-    <form id={id} ref={form} className={`x-af x-af-${tone}`} onSubmit={submit} noValidate={false}>
+    <form id={id} ref={form} data-clarity-mask="true" className={`x-af x-af-${tone}`} onSubmit={submit} noValidate={false}>
       <fieldset className="x-af-wants">
         <legend className="x-mono">What would help most? Pick any</legend>
         {auditOffers.map((o) => (
@@ -113,7 +115,7 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
           <span>{state === "sending" ? "Sending…" : "Get my free audit"}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
         </button>
-        <p className="x-af-note">Free, no strings. You keep everything I send, even if we never work together.</p>
+        <p className="x-af-note">Free, no strings. You keep everything I send, even if we never work together. <a href="/privacy">How I handle your details</a>.</p>
       </div>
       {state === "error" && <p className="x-af-msg" role="alert">Please check your name and email, then try again.</p>}
       {state === "fallback" && (

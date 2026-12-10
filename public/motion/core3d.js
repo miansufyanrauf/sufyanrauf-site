@@ -61,7 +61,8 @@
 
   window.__core3d = function (cv, opt) {
     opt = opt || {};
-    var gl = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+    var small0 = matchMedia("(max-width: 767px)").matches;
+    var gl = cv.getContext("webgl2", { antialias: !small0, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
     if (!gl) return false;
     var vs = sh(gl, gl.VERTEX_SHADER, VS), fs = sh(gl, gl.FRAGMENT_SHADER, FS);
     if (!vs || !fs) return false;
@@ -72,7 +73,7 @@
     var host = cv.parentElement, D = document, W = window;
     var small = matchMedia("(max-width: 767px)").matches, desk = matchMedia("(min-width: 1024px)").matches;
     var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-    var N = small ? 3600 : desk ? 9000 : 6000;
+    var N = small ? 2600 : desk ? 9000 : 6000;
 
     // needle homes: most on a thick spherical shell, some in a loose halo for depth
     var home = new Float32Array(N * 3), rnd = new Float32Array(N * 4);
@@ -97,7 +98,7 @@
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.uniform1f(U.uFocal, 3.4);
 
-    var w = 0, h = 0, dpr = Math.min(W.devicePixelRatio || 1, small ? 1.5 : 2), cx = 0, cy = 0, sc = 0.5;
+    var w = 0, h = 0, dpr = Math.min(W.devicePixelRatio || 1, small ? 1.25 : 2), cx = 0, cy = 0, sc = 0.5;
     function size() {
       var r = host.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -177,7 +178,9 @@
 
     if (opt.still) { frame(t0 + 1); return true; }
     var on = false, raf = 0;
-    function loop(now) { frame(now); raf = on ? requestAnimationFrame(loop) : 0; }
+    var lastF = 0;
+    // phones draw every other frame (30fps): the motion reads the same and the CPU/GPU does half the work
+    function loop(now) { if (!small || now - lastF > 30) { lastF = now; frame(now); } raf = on ? requestAnimationFrame(loop) : 0; }
     function start() { if (!on && !D.hidden) { on = true; last = performance.now(); raf = requestAnimationFrame(loop); } }
     function stop() { on = false; cancelAnimationFrame(raf); }
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(host);

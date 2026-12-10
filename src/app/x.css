@@ -7489,3 +7489,26 @@ html:not(.js) .x-map-cc li {
 .x-fa-card p { color: #bdbab3; max-width: 56ch; }
 .x-doc-article .x-fa-card .x-fa-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--amber); color: #111; text-decoration: none; background-image: none; font-weight: 500; transition: transform 0.25s, background 0.25s; }
 .x-doc-article .x-fa-card .x-fa-btn:hover { background: #fff; transform: translateY(-1px); }
+
+/* Phones: no live blur over the animated hero; near-solid panels look the same and cost nothing per frame */
+@media (max-width: 767px) {
+  .x-nav::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--nb) 94%, transparent); }
+  .x .x-hero-proof, .x .x-hero-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10, 11, 14, 0.9); }
+  .x-scard, .x-holo-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Cookie choice (European visitors only) */
+.x-consent { position: fixed; right: 20px; bottom: 20px; z-index: 120; max-width: 380px; padding: 16px 18px; border-radius: 14px; background: #121316; color: #e9e8e3; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 18px 50px rgba(0,0,0,0.45); font-size: 14px; line-height: 1.45; }
+.x-consent p { margin: 0 0 12px; }
+.x-consent a { color: var(--amber, #ff9f2e); text-decoration: underline; text-underline-offset: 3px; }
+.x-consent div { display: flex; gap: 8px; justify-content: flex-end; }
+.x-consent button { height: 38px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.x-consent button.is-yes { background: #f2f1ec; color: #111; border-color: #f2f1ec; }
+.x-consent-btn { height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+@media (max-width: 767px) { .x-consent { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+.x .x-wcard .x-wcard-tag { color: #e4e3de; }
+/* contrast: small mono labels on the work and industries sections (WCAG AA) */
+.x .x-bw-bar em { color: #5c5d61; }
+.x .x-ind-path .x-mono, .x .x-ind-no { color: #8d8e93; }
+.x .x-ind-in .x-ind-path .x-mono { color: #a3a4a9; }
+.x .x-doc-cases p.x-mono { color: #5e6065; }

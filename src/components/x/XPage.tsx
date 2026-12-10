@@ -769,7 +769,8 @@ function Contact() {
       <Mono className="x-ct-label">Free, no strings</Mono>
       <div className="x-ct-head">
         <h2 id="x-ct-title" className="x-ct-title" data-x-split>Your first win is <em className="x-it">on me.</em></h2>
-        <a href={bookingHref} target="_blank" rel="noopener" data-book="x_round" className="x-round" data-x-mag aria-label="Book a free call">
+        <a href={bookingHref} target="_blank" rel="noopener" data-book="x_round" className="x-round" data-x-mag>
+          <span className="x-sr">Book a free call</span>
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="x-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
             <text textLength="500" lengthAdjust="spacing"><textPath href="#x-circ" textLength="500" lengthAdjust="spacing">Book a free call ✦ Book a free call ✦ Book a free call ✦</textPath></text>
@@ -852,6 +853,7 @@ export function Foot() {
             <li><a href="/guides">Guides</a></li>
             <li><a href="/#work">Case studies</a></li>
             <li><a href="/#book-call">Book a free call</a></li>
+            <li><a href="/privacy">Privacy policy</a></li>
           </ul>
         </div>
         <div>
