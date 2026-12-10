@@ -63,6 +63,8 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
         setState("done");
         const w = window as unknown as { gtag?: (...a: unknown[]) => void };
         w.gtag?.("event", "generate_lead", { form: "free_audit", wants: picked });
+        // Then the thank-you page: it says when to expect a reply, and its page view counts as the conversion.
+        setTimeout(() => location.assign("/thanks"), 350);
         return;
       }
       if (r.status === 422) { setState("error"); return; }
@@ -79,7 +81,7 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
       <div id={id} className={`x-af x-af-${tone} x-af-done`} role="status">
         <p className="x-mono x-af-k">Received</p>
         <h3>Thanks. Your request is in.</h3>
-        <p>I&apos;ll go through your business and email you what I find. If you&apos;d rather talk it through, you can also book a free 15-minute call.</p>
+        <p>I&apos;ll reply within 24 hours, usually sooner.</p>
       </div>
     );
   }
