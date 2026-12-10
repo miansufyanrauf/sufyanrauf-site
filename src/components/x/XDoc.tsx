@@ -202,6 +202,8 @@ export function XDoc({
   ld,
   book = "x_doc",
   photo,
+  visual,
+  intro,
 }: {
   crumbs: Crumb[];
   eyebrow: string;
@@ -216,6 +218,10 @@ export function XDoc({
   ld: object;
   book?: string;
   photo?: React.ReactNode;
+  /* a service's 3D object (public/motion/svc3d.js): in the hero, and small beside the contents */
+  visual?: string;
+  /* a short band between the hero and the reading chapter */
+  intro?: React.ReactNode;
 }) {
   const toc = sections.map((s) => ({ id: slugify(s.h2), h: s.h2 }));
   return (
@@ -223,7 +229,7 @@ export function XDoc({
       <JsonLd data={ld} />
       <Nav />
       <main id="main">
-        <header className={`x-doc-hero x-dark${photo ? " has-photo" : ""}`}>
+        <header className={`x-doc-hero x-dark${photo || visual ? " has-photo" : ""}${visual ? " has-3d" : ""}`}>
           <div className="x-doc-hero-in">
             <Crumbs items={crumbs} />
             <Mono className="x-doc-eyebrow">{eyebrow}</Mono>
@@ -239,7 +245,13 @@ export function XDoc({
             </div>
           </div>
           {photo}
+          {visual && (
+            <div className="x-svc3d" aria-hidden="true">
+              <canvas data-svc3d={visual} data-svc3d-theme="dark" />
+            </div>
+          )}
         </header>
+        {intro}
 
         <div className="x-doc-body x-light">
           {toc.length > 2 && (
@@ -249,6 +261,7 @@ export function XDoc({
                 {toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.h}</a></li>)}
                 {faq && faq.length > 0 && <li><a href="#faq">{faqTitle}</a></li>}
               </ol>
+              {visual && <canvas className="x-svc3d-mini" data-svc3d={visual} data-svc3d-theme="light" data-svc3d-scroll aria-hidden="true" />}
             </nav>
           )}
           <article className="x-doc-article">
