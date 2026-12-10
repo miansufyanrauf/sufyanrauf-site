@@ -393,13 +393,14 @@ const services: { h: string; p: string; ic: string; href?: string; go: [string, 
 ];
 
 function Icon({ k }: { k: string }) {
+  const d = (i: number) => css({ "--k": i });
   return (
-    <svg className="x-sic" viewBox="0 0 48 48" aria-hidden="true">
-      {k === "ads" && <>{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx="24" cy="24" r={4 + i * 4.5} />)}</>}
-      {k === "web" && <>{[0, 1, 2, 3].map((i) => <rect key={i} x={6 + i * 3} y={8 + i * 3} width={36 - i * 6} height={32 - i * 6} rx="2" />)}</>}
-      {k === "crm" && <>{[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${8 + i * 5.3} 40V${36 - [6, 14, 10, 22, 18, 28, 24][i]}`} />)}</>}
-      {k === "auto" && <>{[0, 1, 2, 3].map((i) => <path key={i} d={`M${24 - 4 - i * 4} 8a${4 + i * 4} ${4 + i * 4} 0 1 0 ${0.01} 0`} transform={`rotate(${i * 30} 24 24)`} />)}</>}
-      {k === "ai" && <>{[0, 1, 2].map((i) => <path key={i} d={`M24 ${6 + i * 5}Q${25.5 + i * 0.6} ${22.5 - i * 0.4} ${42 - i * 5} 24Q${25.5 + i * 0.6} ${25.5 + i * 0.4} 24 ${42 - i * 5}Q${22.5 - i * 0.6} ${25.5 + i * 0.4} ${6 + i * 5} 24Q${22.5 - i * 0.6} ${22.5 - i * 0.4} 24 ${6 + i * 5}Z`} />)}<circle cx="38" cy="10" r="2.5" /><circle cx="10" cy="38" r="1.8" /></>}
+    <svg className={`x-sic x-sic-${k}`} viewBox="0 0 48 48" aria-hidden="true">
+      {k === "ads" && <>{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx="24" cy="24" r={4 + i * 4.5} style={d(i)} />)}<circle className="x-sic-dot" cx="24" cy="24" r="1.4" /></>}
+      {k === "web" && <>{[0, 1, 2, 3].map((i) => <rect key={i} x={6 + i * 3} y={8 + i * 3} width={36 - i * 6} height={32 - i * 6} rx="2" style={d(i)} />)}</>}
+      {k === "crm" && <>{[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${8 + i * 5.3} 40V${36 - [6, 14, 10, 22, 18, 28, 24][i]}`} style={d(i)} />)}</>}
+      {k === "auto" && <>{[0, 1, 2, 3].map((i) => <path key={i} d={`M${24 - 4 - i * 4} 8a${4 + i * 4} ${4 + i * 4} 0 1 0 ${0.01} 0`} transform={`rotate(${i * 30} 24 24)`} style={d(i)} />)}</>}
+      {k === "ai" && <><g className="x-sic-star">{[0, 1, 2].map((i) => <path key={i} d={`M24 ${6 + i * 5}Q${25.5 + i * 0.6} ${22.5 - i * 0.4} ${42 - i * 5} 24Q${25.5 + i * 0.6} ${25.5 + i * 0.4} 24 ${42 - i * 5}Q${22.5 - i * 0.6} ${25.5 + i * 0.4} ${6 + i * 5} 24Q${22.5 - i * 0.6} ${22.5 - i * 0.4} 24 ${6 + i * 5}Z`} />)}</g><circle className="x-sic-tw" cx="38" cy="10" r="2.5" style={d(0)} /><circle className="x-sic-tw" cx="10" cy="38" r="1.8" style={d(1)} /></>}
     </svg>
   );
 }
@@ -886,12 +887,12 @@ export function XPage() {
         <Hero />
         <Statement />
         <Marquee />
+        <Services />
         <Wipe to="light" />
         <Facts />
         <Work />
         {videoTestimonials.length >= 2 && <Testimonials />}
         <Wipe to="dark" />
-        <Services />
         <Caps />
         <Industries />
         <Wipe to="light" />

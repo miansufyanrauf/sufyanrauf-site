@@ -7445,3 +7445,36 @@ html:not(.js) .x-map-cc li {
 .x-af { scroll-margin-top: 110px; } /* af */
 @media (min-width: 1024px) { .x-svc-foot { justify-content: flex-end; gap: 48px; } }
 .x-af-wrap { scroll-margin-top: 72px; }
+
+/* Service card icons: each one keeps a small, constant motion of its own (paused off-screen by .x-zz) */
+.x-sic * { transform-box: view-box; transform-origin: 24px 24px; }
+/* Ads: a ripple runs outward through the rings, like a signal going out */
+.x-sic-ads circle { animation: x-sic-ripple 2.8s ease-in-out infinite; animation-delay: calc(var(--k) * 0.22s); }
+.x-sic-ads .x-sic-dot { fill: var(--amber); stroke: none; animation: x-sic-beat 2.8s ease-in-out infinite; }
+@keyframes x-sic-ripple { 0%, 100% { stroke: rgba(255,255,255,0.45); scale: 1; } 30% { stroke: var(--amber); scale: 1.06; } 60% { stroke: rgba(255,255,255,0.7); scale: 1; } }
+@keyframes x-sic-beat { 0%, 100% { scale: 1; opacity: 0.6; } 12% { scale: 1.8; opacity: 1; } }
+/* Websites: the frames step in and out, like a page zooming to its content */
+.x-sic-web rect { animation: x-sic-frame 3.6s ease-in-out infinite; animation-delay: calc(var(--k) * 0.3s); }
+@keyframes x-sic-frame { 0%, 100% { scale: 1; stroke: rgba(255,255,255,0.55); } 40% { scale: 0.93; stroke: rgba(255,255,255,0.95); } 55% { stroke: var(--amber); } }
+/* CRM: the pipeline bars rise and settle like a live chart */
+.x-sic-crm path { transform-origin: 24px 40px; animation: x-sic-bar 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -0.37s); }
+@keyframes x-sic-bar { 0% { scale: 1 0.55; } 100% { scale: 1 1.08; } }
+/* Automation: the loops turn at different speeds, a machine that never stops */
+.x-sic-auto path { animation: x-sic-spin calc(7s + var(--k) * 3s) linear infinite; }
+.x-sic-auto path:nth-child(even) { animation-direction: reverse; }
+@keyframes x-sic-spin { to { rotate: 360deg; } }
+/* AI: the spark breathes and turns; the two small stars twinkle in turn */
+.x-sic-star { animation: x-sic-star 5s ease-in-out infinite; }
+.x-sic-tw { animation: x-sic-tw 2.5s ease-in-out infinite; animation-delay: calc(var(--k) * 1.25s); }
+@keyframes x-sic-star { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: 45deg; scale: 0.9; } }
+@keyframes x-sic-tw { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; stroke: var(--amber); } }
+@media (prefers-reduced-motion: reduce) {
+  .x-sic * { animation: none !important; }
+}
+
+/* Tighter joins where two sections' paddings stacked into a near-empty screen */
+.x-statement { padding-bottom: clamp(48px, 8vh, 96px); }
+.x-marquee { padding: clamp(36px, 6vh, 72px) 0; }
+.x-mq-top { padding-bottom: clamp(24px, 4vh, 48px); }
+.x-mq-bot { padding-top: clamp(24px, 4vh, 48px); }
+.x-caps { padding-bottom: clamp(56px, 9vh, 100px); }

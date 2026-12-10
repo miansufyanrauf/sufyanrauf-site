@@ -972,9 +972,9 @@
         .to(coreEl, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, 0.75)
         .to(cards, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.28 }, 1.6)
         .to({}, { duration: 0.6 });
-      ST.create({ trigger: svc, start: "top top", end: "+=260%", pin: stage, scrub: 0.8, animation: tl, anticipatePin: 1 });
+      ST.create({ trigger: svc, start: "top top", end: "+=260%", pin: stage, scrub: 0.8, animation: tl, anticipatePin: 1, refreshPriority: 1 });
     }
-    ST.refresh();
+    ST.sort(); ST.refresh();
   }
 
   load("gsap.min.js").then(function () { return load("ScrollTrigger.min.js"); }).then(pins).catch(function () {});
