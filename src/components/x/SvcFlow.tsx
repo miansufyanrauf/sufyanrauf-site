@@ -42,3 +42,28 @@ export function SvcFlow({ slug }: { slug: string }) {
     </section>
   );
 }
+
+/* A short "try it free first" card on each service page, pointing to /free-audit with the matching box ticked */
+const freeAudit: Record<string, [string, string, string]> = {
+  "google-ads": ["audit", "Free Google Ads audit", "I'll check your account, search terms, tracking and landing pages, and list the spend going nowhere."],
+  "meta-ads": ["audit", "Free Meta Ads audit", "I'll check your campaigns, audiences, tracking and landing pages, and list what to fix first."],
+  gohighlevel: ["crm", "Free GoHighLevel audit", "I'll test your forms, pipeline and workflows stage by stage, and list where leads slip through."],
+  automation: ["auto", "Free automation plan", "I'll map which follow-ups to automate first and what they should say."],
+  "ai-solutions": ["auto", "Free AI and automation plan", "I'll show where an AI agent or automation would answer leads faster in your business."],
+  "growth-systems-consulting": ["flow", "Free lead-flow map", "A one-page flowchart of how every enquiry should move through your business."],
+  websites: ["mockup", "Free website audit and homepage mockup", "I'll review your site as a customer meets it, and mock up a homepage built for enquiries."],
+  "lead-generation": ["audit", "Free lead generation audit", "Ads, website, forms and follow-up checked end to end, with where enquiries are lost."],
+};
+
+export function FreeAuditCard({ slug }: { slug: string }) {
+  const f = freeAudit[slug];
+  if (!f) return null;
+  return (
+    <aside className="x-fa-card" aria-label={f[1]}>
+      <p className="x-mono">Free, by a person</p>
+      <h2>{f[1]}</h2>
+      <p>{f[2]} You hear back within 24 hours.</p>
+      <a href={`/free-audit?offer=${f[0]}#free-audit`} className="x-fa-btn">Get my free audit <span aria-hidden="true">→</span></a>
+    </aside>
+  );
+}

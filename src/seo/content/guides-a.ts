@@ -203,7 +203,7 @@ export const guidesA: GuidePage[] = [
         blocks: [
           {
             t: "p",
-            text: "Google search ads catch intent. Someone types \"demolition quote Melbourne\" and your ad appears at the moment they are looking. Meta ads interrupt. Someone is scrolling Facebook or Instagram, not looking for anything, and your ad has to stop them and make them want something they were not thinking about a second ago.",
+            text: "Google search ads catch intent. Someone types \"emergency plumber near me\" and your ad appears at the moment they are looking. Meta ads interrupt. Someone is scrolling Facebook or Instagram, not looking for anything, and your ad has to stop them and make them want something they were not thinking about a second ago.",
           },
           {
             t: "p",
@@ -281,7 +281,7 @@ export const guidesA: GuidePage[] = [
           },
           {
             t: "p",
-            text: "A quick example of how this plays out. A demolition or roofing company in a big city should almost always begin on Google, because the searches already exist and each job is worth a lot. A new coaching programme with a free webinar has almost nobody searching for it by name, so Meta is the natural first step. A beauty studio sits in between: people search for treatments nearby, but strong photos and offers do well in the feed, so either can lead, depending on which proof you have ready.",
+            text: "A quick example of how this plays out. A roofing, HVAC or plumbing company in a big city should almost always begin on Google, because the searches already exist and each job is worth a lot. A new coaching programme with a free webinar has almost nobody searching for it by name, so Meta is the natural first step. A beauty studio sits in between: people search for treatments nearby, but strong photos and offers do well in the feed, so either can lead, depending on which proof you have ready.",
           },
         ],
       },

@@ -32,7 +32,7 @@ const sections: Section[] = [
     blocks: [
       {
         t: "p",
-        text: "See what I've built for businesses like yours: [Monash Demolition](/work/monash-demolition), [Forge Demolition](/work/forge-demolition), [Smog King](/work/smog-king) and [Excelerate You](/work/excelerate-you). Or look through [all my services](/services).",
+        text: "See what I've built for businesses like yours, from coaching and retail to trades and SaaS, in [the case studies](/#work), or find [your industry](/industries).",
       },
     ],
   },

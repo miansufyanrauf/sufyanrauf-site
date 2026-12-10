@@ -59,7 +59,7 @@ export const services: ServicePage[] = [
         blocks: [
           {
             t: "p",
-            text: "Google Ads suits businesses where people search when they need you: a demolition quote, a plumber, a legal document, a loan. It works best when one job is worth enough that a steady flow of quote requests changes the month. That makes it a strong fit for [construction and trades businesses](/industries/construction-and-trades), [local service businesses](/industries/local-services) and [professional services firms](/industries/professional-services).",
+            text: "Google Ads suits businesses where people search when they need you: an emergency plumber, a roof repair, a dentist, a lawyer, a loan. It works best when one job is worth enough that a steady flow of quote requests changes the month. That makes it a strong fit for [construction and trades businesses](/industries/construction-and-trades), [local service businesses](/industries/local-services) and [professional services firms](/industries/professional-services).",
           },
           {
             t: "p",

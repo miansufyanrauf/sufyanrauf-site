@@ -6211,7 +6211,7 @@ html:not(.js) .x-map-cc li {
   color: #c4c6ca;
 }
 .x-doc-lede a,
-.x-doc-article a:not(.x-line-link):not(.x-doc-cases a):not(.x-doc-links a):not(.x-idx a),
+.x-doc-article a:not(.x-fa-btn):not(.x-line-link):not(.x-doc-cases a):not(.x-doc-links a):not(.x-idx a),
 .x-qa-a a,
 .x-doc-author a {
   color: inherit;
@@ -6222,7 +6222,7 @@ html:not(.js) .x-map-cc li {
   transition: color 0.3s;
 }
 .x-doc-lede a:hover,
-.x-doc-article a:not(.x-idx a):hover,
+.x-doc-article a:not(.x-fa-btn):not(.x-idx a):hover,
 .x-qa-a a:hover {
   color: var(--amber);
 }
@@ -7478,3 +7478,14 @@ html:not(.js) .x-map-cc li {
 .x-mq-top { padding-bottom: clamp(24px, 4vh, 48px); }
 .x-mq-bot { padding-top: clamp(24px, 4vh, 48px); }
 .x-caps { padding-bottom: clamp(56px, 9vh, 100px); }
+
+/* /free-audit: the form band right under the hero */
+.x-af-band { padding: clamp(40px, 7vh, 80px) var(--pad); }
+.x-af-band .x-af-wrap { margin-top: 0; padding-top: 0; border-top: 0; }
+.x-af-band .x-af-intro h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; margin: 14px 0 16px; }
+.x-fa-card { margin: 56px 0 8px; padding: clamp(22px, 3vw, 36px); border-radius: 12px; background: #0b0b0c; color: #eceae4; }
+.x-fa-card .x-mono { color: var(--amber); }
+.x-doc-article .x-fa-card h2 { color: #fff; margin: 10px 0 10px; font-size: clamp(24px, 2.4vw, 34px); }
+.x-fa-card p { color: #bdbab3; max-width: 56ch; }
+.x-doc-article .x-fa-card .x-fa-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--amber); color: #111; text-decoration: none; background-image: none; font-weight: 500; transition: transform 0.25s, background 0.25s; }
+.x-doc-article .x-fa-card .x-fa-btn:hover { background: #fff; transform: translateY(-1px); }

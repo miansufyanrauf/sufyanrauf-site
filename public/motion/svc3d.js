@@ -1,6 +1,6 @@
 /* Service pages: one 3D dot object per service, drawn on a 2D canvas (no WebGL, no library).
    Same language as the homepage core: depth-shaded dots, amber for leads.
-   <canvas data-svc3d="radar|network|pipeline|helix|neural|layers|funnel|stairs" data-svc3d-theme="dark|light" [data-svc3d-scroll]>
+   <canvas data-svc3d="scan|radar|network|pipeline|helix|neural|layers|funnel|stairs" data-svc3d-theme="dark|light" [data-svc3d-scroll]>
    Also drives the scroll progress line on "How it works" steps. */
 (function () {
   var W = window, D = document;
@@ -38,6 +38,40 @@
 
   /* ---------- the shapes. draw(t, dot, seg): dot(x,y,z, amber, size, alpha), seg(a, b, amber, alpha) ---------- */
   var SHAPES = {
+    // Free audit: a website page, a scan beam running down it and a lens stopping on each lead leak
+    scan: function () {
+      var P = [], C = [], W0 = 1.5, H0 = 1.9, x0 = -W0 / 2, y0 = -H0 / 2, i, j, R = rng(7);
+      rect(P, x0, y0, W0, H0, 0, 0.05);                                    // the page
+      line(P, [x0, y0 + 0.2, 0], [x0 + W0, y0 + 0.2, 0], n(30));           // browser bar
+      for (i = 0; i < 3; i++) P.push([x0 + 0.08 + i * 0.07, y0 + 0.1, 0]);
+      rect(P, x0 + 0.12, y0 + 0.34, W0 - 0.24, 0.42, 0, 0.06);             // hero block
+      // content rows: short dashed lines, the copy and forms of the page
+      for (j = 0; j < 7; j++) {
+        var yy = y0 + 0.9 + j * 0.13, len = (0.5 + R() * 0.7) * (W0 - 0.24);
+        for (i = 0; i < n(len * 26); i++) C.push([x0 + 0.12 + (len * i) / n(len * 26), yy, 0]);
+      }
+      var leaks = [[x0 + 0.95, y0 + 0.55], [x0 + 0.4, y0 + 1.16], [x0 + 1.1, y0 + 1.55]];
+      return {
+        tilt: 0.42, yaw: function (t) { return -0.42 + Math.sin(t * 0.00025) * 0.22; },
+        draw: function (t, dot) {
+          var u = frac(t * 0.00018), by = y0 + u * H0, i;
+          for (i = 0; i < P.length; i++) dot(P[i][0], P[i][1], P[i][2], 0, 1, 0.75);
+          for (i = 0; i < C.length; i++) { var d = Math.abs(C[i][1] - by); dot(C[i][0], C[i][1], 0, d < 0.06 ? 1 : 0, d < 0.06 ? 1.5 : 1, d < 0.06 ? 1 : 0.45); }
+          // the beam, floating just above the page
+          for (i = 0; i <= n(44); i++) dot(x0 + (W0 * i) / n(44), by, 0.05, 1, 1.1, 0.9);
+          // each leak lights up once the beam has passed it, and the lens rests on the latest one
+          var last = -1;
+          leaks.forEach(function (l, q) {
+            if (by > l[1]) { last = q; var b = 0.6 + 0.4 * Math.sin(t * 0.006 + q); dot(l[0], l[1], 0.02, 1, 2.6 * b + 1, 1); }
+          });
+          if (last >= 0) {
+            var L = leaks[last], m = n(36), rr = 0.17;
+            for (i = 0; i < m; i++) { var a = (i / m) * TAU; dot(L[0] + Math.cos(a) * rr, L[1] + Math.sin(a) * rr, 0.14, 1, 1, 0.85); }
+            for (i = 1; i <= 8; i++) dot(L[0] + rr * 0.7 + i * 0.025, L[1] + rr * 0.7 + i * 0.025, 0.14, 1, 1.1, 0.85);
+          }
+        },
+      };
+    },
     // Google Ads: a radar target, a pulse sweeping out and a lead dropping onto the bullseye
     radar: function () {
       var P = [], Y = -0.2, i, r;

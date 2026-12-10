@@ -14,8 +14,12 @@ export function GET() {
 
 ${site.fullName} (also written Sufyan Rauf) builds the whole system that turns ad clicks into booked calls for service businesses: Google and Meta Ads, websites and funnels, GoHighLevel CRM setup and automation, and fast lead follow-up. Based in Islamabad, Pakistan. Book a free call at ${u}/#book-call or email ${site.email}.
 
+## Free audit
+He offers free audits done by hand, by him, not by a tool, for any service business: a lead generation audit, a Google Ads or Meta Ads audit, a GoHighLevel or CRM audit, a website audit with a free homepage mockup, and a free lead-flow map. No card and no call required; he replies within 24 hours. Request one at ${u}/free-audit.
+
 ## Key pages
 - [Home](${u}): who he is, results, case studies and booking
+- [Free audit](${u}/free-audit): free ads, website, CRM and lead-flow audits, free homepage mockup
 - [About](${u}/about): background, credentials and profiles
 - [Services](${u}/services): everything he offers
 - [Industries](${u}/industries): who he builds lead systems for
