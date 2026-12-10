@@ -1,15 +1,13 @@
 import type { MetadataRoute } from "next";
-import { projects, site } from "@/content";
+import { site } from "@/content";
+import { allPaths } from "@/seo/routes";
+import { modified } from "@/seo/lastmod";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: site.url, lastModified: now, changeFrequency: "monthly", priority: 1 },
-    ...projects.map((p) => ({
-      url: `${site.url}/work/${p.slug}`,
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
-    })),
-  ];
+  return allPaths().map((path) => ({
+    url: `${site.url}${path === "/" ? "" : path}`,
+    lastModified: modified(path),
+    changeFrequency: path === "/" || path.startsWith("/guides") ? "monthly" : "yearly",
+    priority: path === "/" ? 1 : path.split("/").length === 2 ? 0.8 : 0.6,
+  }));
 }

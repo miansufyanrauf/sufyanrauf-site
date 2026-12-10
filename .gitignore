@@ -6,3 +6,4 @@ node_modules/
 docs/references/*/[0-9]*/
 docs/references/v2/*/[0-9]*/
 .vercel
+scripts/indexnow-sent.json

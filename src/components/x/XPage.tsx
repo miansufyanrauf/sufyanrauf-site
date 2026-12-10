@@ -1,6 +1,7 @@
 import { bookingHref, brands, builds, credentials, faq, site, videoTestimonials } from "@/content";
 import { Clock, VisitorTime } from "@/components/Clock";
 import { Booker } from "@/components/booking/Booker";
+import { countryNames, countrySlugs, serviceNames, serviceSlugs } from "@/seo/routes";
 
 /*
  * sufyanrauf.com: the whole site in one file of sections.
@@ -103,13 +104,14 @@ function Hero() {
   return (
     <section className="x-hero x-dark" aria-labelledby="x-title" data-x-hero data-x-cursor="Hold">
       <canvas className="x-field" data-x-gl aria-hidden="true" />
-      <p className="x-hero-id x-mono">
-        <span>{site.name}</span><i aria-hidden="true" data-x-lead-home />
-        <span className="x-sr">{taglines[0]}</span>
-        <span className="x-type" aria-hidden="true" data-x-type={JSON.stringify(taglines)}>{taglines[0]}</span><b className="x-caret" aria-hidden="true" />
-      </p>
       <h1 id="x-title" className="x-h1">
-        <span className="x-sr">{site.name}, lead generation specialist. Built to bring leads, book calls, fill calendars and close sales.</span>
+        <span className="x-hero-id x-mono">
+          <span className="x-hero-name">{site.fullName}</span><i aria-hidden="true" data-x-lead-home />
+          <span className="x-sr">, lead generation and GoHighLevel CRM specialist. </span>
+          <span className="x-hero-role" aria-hidden="true">Lead generation specialist</span>
+          <span className="x-type" aria-hidden="true" data-x-type={JSON.stringify(taglines)}>{taglines[0]}</span><b className="x-caret" aria-hidden="true" />
+        </span>
+        <span className="x-sr">Built to bring leads, book calls, fill calendars and close sales.</span>
         <span className="x-h1-l" aria-hidden="true"><span>Built to</span></span>
         <span className="x-h1-l x-rot" data-x-rot aria-hidden="true">
           {rotating.map((w, i) => <span key={w} className={i === 0 ? "is-on" : ""}>{w.split("").map((c, k) => <span key={k} className="x-rc" style={css({ "--k": k })}>{c === " " ? "\u00a0" : c}</span>)}</span>)}
@@ -710,7 +712,7 @@ function Industries() {
 }
 
 /* ---------- Round 3: FAQ ---------- */
-const faqX = [
+export const faqX = [
   ...faq,
   { q: "Do you do SEO as well?", a: "Yes: on-page SEO, local SEO and Google Business Profile, alongside the ads. Ads bring calls this week. SEO builds the enquiries that keep coming without a click cost." },
 ];
@@ -799,13 +801,46 @@ function Contact() {
 export function Foot() {
   return (
     <footer className="x-foot x-dark">
+      <nav className="x-foot-nav" aria-label="Footer">
+        <div>
+          <p className="x-mono x-dim">Services</p>
+          <ul>
+            {serviceSlugs.map((s) => <li key={s}><a href={`/services/${s}`}>{serviceNames[s]}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p className="x-mono x-dim">Where I work</p>
+          <ul>
+            {countrySlugs.map((s) => <li key={s}><a href={`/locations/${s}`}>{countryNames[s]}</a></li>)}
+            <li><a href="/locations/australia/melbourne">Melbourne</a></li>
+          </ul>
+        </div>
+        <div>
+          <p className="x-mono x-dim">Site</p>
+          <ul>
+            <li><a href="/about">About Mian Sufyan Rauf</a></li>
+            <li><a href="/services">All services</a></li>
+            <li><a href="/industries">Industries</a></li>
+            <li><a href="/guides">Guides</a></li>
+            <li><a href="/#work">Case studies</a></li>
+            <li><a href="/#book-call">Book a free call</a></li>
+          </ul>
+        </div>
+        <div>
+          <p className="x-mono x-dim">Profiles</p>
+          <ul>
+            <li><a href={site.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>
+            <li><a href={site.upwork} target="_blank" rel="me noopener">Upwork</a></li>
+            <li><a href={site.instagram} target="_blank" rel="me noopener">Instagram</a></li>
+            <li><a href={site.facebook} target="_blank" rel="me noopener">Facebook</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+        </div>
+      </nav>
       <div className="x-foot-row">
-        <span>© {new Date().getFullYear()} {site.fullName}</span>
+        <span>© 2026 {site.fullName}</span>
         <span className="x-foot-time">{site.city} <Clock zone={site.timeZone} /> <i aria-hidden="true">·</i> <VisitorTime /></span>
         <span className="x-foot-links">
-          <a href={site.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
-          <a href={site.upwork} target="_blank" rel="me noopener">Upwork</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href="#x-title" className="x-top">Back to top ↑</a>
         </span>
       </div>

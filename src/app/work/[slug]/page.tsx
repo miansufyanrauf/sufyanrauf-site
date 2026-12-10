@@ -4,58 +4,68 @@ import { notFound } from "next/navigation";
 import { projects, site } from "@/content";
 import { JsonLd } from "@/components/JsonLd";
 import { XCase } from "@/components/x/XCase";
+import { caseSeo } from "@/seo/cases";
+import { pageMeta } from "@/seo/meta";
+import { serviceNames } from "@/seo/routes";
+import { ID, U, breadcrumbs, graph, webPage } from "@/seo/schema";
 
 type Params = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
+// Case studies are dated from when they went up on the site.
+const PUBLISHED = "2026-12-08";
+const MODIFIED = "2026-12-10";
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+function describe(p: (typeof projects)[number]) {
+  if (caseSeo[p.slug].description) return caseSeo[p.slug].description!;
+  const d = p.result ? `${p.result.big} ${p.result.small}. ${p.summary}` : p.summary;
+  if (d.length <= 158) return d;
+  const cut = d.slice(0, 157);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,.;:]$/, "") + "…";
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  const what = p.tags.slice(0, 3).join(", ");
-  const title = `${p.name} case study: ${what}`;
-  const description = (p.result ? `${p.result.big} ${p.result.small}. ${p.summary}` : p.summary).slice(0, 300);
-  const image = { url: `/og/${p.slug}.jpg`, width: 1200, height: 630, alt: `${p.name} case study by ${site.name}` };
-  return {
-    title,
-    description,
-    alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${title} | ${site.name}`, description, url: `${site.url}/work/${p.slug}`, type: "article", siteName: site.name, images: [image] },
-    twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: [image.url] },
-  };
+  const image = { url: `/og/${p.slug}.jpg`, width: 1200, height: 630, alt: `${p.name} case study by ${site.fullName}` };
+  return pageMeta(`/work/${p.slug}`, caseSeo[p.slug].title, describe(p), { type: "article", image, published: PUBLISHED, modified: MODIFIED });
 }
 
 export default async function CaseStudy({ params }: Params) {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: `${p.name} case study`,
-    url: `${site.url}/work/${p.slug}`,
-    description: p.summary,
-    image: `${site.url}/og/${p.slug}.jpg`,
-    author: { "@id": `${site.url}/#person` },
-    keywords: p.tags.join(", "),
-  };
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
-      { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}/work/${p.slug}` },
-    ],
-  };
+  const path = `/work/${p.slug}`;
+  const seo = caseSeo[p.slug];
+  const ld = graph(
+    webPage(path, seo.title, describe(p), "WebPage", { mainEntity: { "@id": `${U}${path}#article` } }),
+    {
+      "@type": "Article",
+      "@id": `${U}${path}#article`,
+      headline: `${p.name} case study`,
+      description: describe(p),
+      url: `${U}${path}`,
+      image: `${U}/og/${p.slug}.jpg`,
+      datePublished: PUBLISHED,
+      dateModified: MODIFIED,
+      author: { "@id": ID.person },
+      publisher: { "@id": ID.person },
+      mainEntityOfPage: { "@id": `${U}${path}` },
+      about: seo.services.map((s) => ({ "@type": "Service", name: serviceNames[s as keyof typeof serviceNames], url: `${U}/services/${s}` })),
+      keywords: p.tags.join(", "),
+      inLanguage: "en",
+    },
+    breadcrumbs([{ name: "Work", path: "/#work" }, { name: p.name, path }]),
+  );
   return (
     <>
-      <JsonLd data={[ld, crumbs]} />
+      <JsonLd data={ld} />
       <XCase slug={slug} />
       <Script src="/motion/x.js" strategy="afterInteractive" />
     </>

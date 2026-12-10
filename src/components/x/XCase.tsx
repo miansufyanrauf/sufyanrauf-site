@@ -1,5 +1,8 @@
 import { bookingHref, projects, type Project } from "@/content";
 import { Arrow, Foot, Line, Mono, Nav } from "./XPage";
+import { caseSeo } from "@/seo/cases";
+import { countryNames, serviceNames } from "@/seo/routes";
+import { industries } from "@/seo/content";
 
 /*
  * A case study in the new design. Same chapters as the homepage: dark title, light results,
@@ -60,6 +63,7 @@ export function XCase({ slug }: { slug: string }) {
   const i = projects.findIndex((x) => x.slug === slug);
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
+  const seo = caseSeo[p.slug];
   const stats = p.stats ?? (p.result ? [{ n: p.result.big, t: p.result.small }] : []);
   const words = p.name.split(" ");
   const lead = p.problem ? { k: "The problem", v: p.problem } : p.result ? { k: "The outcome", v: `${p.result.big} ${p.result.small}.` } : { k: "The job", v: `${p.dek}.` };
@@ -150,6 +154,27 @@ export function XCase({ slug }: { slug: string }) {
           <ul className="x-cs-tags" aria-label="Tools and skills">
             {p.tags.map((t) => <li key={t}>{t}</li>)}
           </ul>
+          {seo && (
+            <nav className="x-cs-links" aria-label="Related pages">
+              <div>
+                <Mono className="x-dim">Services used</Mono>
+                <ul>{seo.services.map((s) => <li key={s}><a href={`/services/${s}`}>{serviceNames[s as keyof typeof serviceNames]}</a></li>)}</ul>
+              </div>
+              <div>
+                <Mono className="x-dim">Industry</Mono>
+                <ul><li><a href={`/industries/${seo.industry}`}>{industries.find((x) => x.slug === seo.industry)?.name}</a></li></ul>
+              </div>
+              {seo.country && (
+                <div>
+                  <Mono className="x-dim">Where</Mono>
+                  <ul>
+                    <li><a href={`/locations/${seo.country}`}>{countryNames[seo.country as keyof typeof countryNames]}</a></li>
+                    {seo.city && <li><a href={`/locations/${seo.country}/${seo.city}`}>{seo.city[0].toUpperCase() + seo.city.slice(1)}</a></li>}
+                  </ul>
+                </div>
+              )}
+            </nav>
+          )}
         </section>
 
         {/* Next step */}
