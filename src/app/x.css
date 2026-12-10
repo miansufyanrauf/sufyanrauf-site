@@ -6003,3 +6003,18 @@ html:not(.js) .x-map-cc li {
     width: 320px;
   }
 }
+
+/* Case study: a real screenshot from inside the client's system */
+.x-cs-proof {
+  margin: clamp(48px, 8vh, 90px) 0 0;
+}
+.x-cs-proof img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--hair-d);
+  box-shadow: 0 30px 80px -40px rgba(13, 14, 16, 0.45);
+}
+.x-cs-proof figcaption {
+  margin-top: 14px;
+  color: var(--ink-dim);
+}

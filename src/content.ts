@@ -81,6 +81,8 @@ export type Project = {
   tags: string[];
   // Real screenshot of the live work. frame: show it inside a browser frame (raw screenshots only).
   shot?: { src: string; w: number; h: number; alt: string; frame?: boolean; caption?: string };
+  // A real screenshot from inside the system (private details blurred), shown with the results.
+  proof?: { src: string; w: number; h: number; alt: string; caption: string };
   logo?: string;
 };
 
@@ -162,7 +164,7 @@ export const projects: Project[] = [
     ],
     tags: ["Google Ads", "GoHighLevel", "Webhooks", "Reporting"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop", caption: "Client's live website" },
+    shot: { src: "/work/mockups/monash-demolition-mockup.webp", w: 1600, h: 1000, alt: "Monash Demolition website on desktop", caption: "Website built by me" },
   },
   {
     slug: "forge-demolition",
@@ -183,7 +185,7 @@ export const projects: Project[] = [
     after: [{ label: "Google Ads" }, { label: "Form" }, { label: "GoHighLevel pipeline" }, { label: "Automated follow-up" }],
     tags: ["Google Ads", "GoHighLevel", "Automation"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile", caption: "Client's live website" },
+    shot: { src: "/work/mockups/forge-demolition-mockup.webp", w: 1600, h: 1000, alt: "Forge Demolition website on desktop and mobile", caption: "Website built by me" },
   },
   {
     slug: "smog-king",
@@ -206,7 +208,8 @@ export const projects: Project[] = [
     after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
     tags: ["GoHighLevel", "Organic funnels", "Workflows", "SMS and email copy"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, alt: "Smog King website on desktop and mobile", caption: "Client's live website" },
+    shot: { src: "/work/mockups/smog-king-mockup.webp", w: 1600, h: 1000, alt: "Smog King website on desktop and mobile", caption: "Website built by me" },
+    proof: { src: "/work/smog-king-ghl-contacts.webp", w: 1530, h: 770, alt: "Smog King GoHighLevel contacts list with client details blurred", caption: "Smog King's GoHighLevel contacts, client details blurred" },
   },
   {
     slug: "rouge-ink-ora-studios",
@@ -220,7 +223,7 @@ export const projects: Project[] = [
     after: [{ label: "GoHighLevel" }, { label: "Automation" }, { label: "Flodesk" }],
     tags: ["GoHighLevel", "Flodesk", "Automation"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/rouge-ink-ora-studios-mockup.webp", w: 1600, h: 1000, alt: "Rouge Ink / Ora Studios website on desktop and mobile", caption: "Client's live website" },
+    shot: { src: "/work/mockups/rouge-ink-ora-studios-mockup.webp", w: 1600, h: 1000, alt: "Rouge Ink / Ora Studios website on desktop and mobile", caption: "Website built by me" },
   },
   {
     slug: "next-lvl-peptides",
@@ -234,7 +237,7 @@ export const projects: Project[] = [
     after: [{ label: "Figma design" }, { label: "GoHighLevel page" }, { label: "Stripe" }],
     tags: ["GoHighLevel", "Figma", "Stripe"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/next-lvl-peptides-mockup.webp", w: 1600, h: 1000, alt: "Next LVL Peptides website on desktop and mobile", caption: "Client's live website" },
+    shot: { src: "/work/mockups/next-lvl-peptides-mockup.webp", w: 1600, h: 1000, alt: "Next LVL Peptides website on desktop and mobile", caption: "Website built by me" },
   },
   {
     slug: "pro-elite-service",
@@ -248,7 +251,7 @@ export const projects: Project[] = [
     after: [{ label: "Case studies" }, { label: "GoHighLevel page" }],
     tags: ["GoHighLevel", "Web design"],
     // Real screenshots of the client's live site, from the case-mockups branch.
-    shot: { src: "/work/mockups/pro-elite-service-mockup.webp", w: 1600, h: 1000, alt: "Pro Elite Service website on desktop and mobile", caption: "Client's live website" },
+    shot: { src: "/work/mockups/pro-elite-service-mockup.webp", w: 1600, h: 1000, alt: "Pro Elite Service website on desktop and mobile", caption: "Website built by me" },
   },
 ];
 

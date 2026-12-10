@@ -123,6 +123,12 @@ export function XCase({ slug }: { slug: string }) {
               </ol>
             </div>
           </div>
+          {p.proof && (
+            <figure className="x-cs-proof">
+              <img src={p.proof.src} width={p.proof.w} height={p.proof.h} alt={p.proof.alt} loading="lazy" decoding="async" />
+              <figcaption className="x-mono">{p.proof.caption}</figcaption>
+            </figure>
+          )}
         </section>
 
         {/* The system */}
