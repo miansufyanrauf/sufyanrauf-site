@@ -1,7 +1,7 @@
 // Every indexable URL on the site, in one place. Content may only link to these
 // (plus #book-call on the home page and external https links).
 
-export const serviceSlugs = ["google-ads", "meta-ads", "gohighlevel", "automation", "websites", "lead-generation"] as const;
+export const serviceSlugs = ["google-ads", "meta-ads", "gohighlevel", "automation", "ai-solutions", "growth-systems-consulting", "websites", "lead-generation"] as const;
 export const industrySlugs = [
   "coaching-and-courses",
   "saas",
@@ -59,6 +59,8 @@ export const serviceNames: Record<(typeof serviceSlugs)[number], string> = {
   "meta-ads": "Meta Ads",
   gohighlevel: "GoHighLevel CRM",
   automation: "Automation",
+  "ai-solutions": "AI Solutions",
+  "growth-systems-consulting": "Growth & Systems Consulting",
   websites: "Websites & funnels",
   "lead-generation": "Lead generation",
 };

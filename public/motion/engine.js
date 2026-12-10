@@ -186,7 +186,10 @@
       if (!el) return;
       e.preventDefault();
       e.stopPropagation();
-      if (lenis) lenis.scrollTo(el, { offset: -10, duration: 1.6 });
+      // "Back to top" goes to the very top, not to the heading's position
+      var dest = a.classList.contains("x-top") ? 0 : el;
+      if (lenis) lenis.scrollTo(dest, { offset: dest === 0 ? 0 : -10, duration: 1.6 });
+      else if (dest === 0) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
       history.replaceState(null, "", u.hash);
       return;

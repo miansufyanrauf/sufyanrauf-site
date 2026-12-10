@@ -601,6 +601,301 @@ export const services: ServicePage[] = [
     industries: ["local-services", "construction-and-trades", "coaching-and-courses", "finance"],
   },
 
+  // 4b. AI Solutions
+  {
+    slug: "ai-solutions",
+    name: "AI Solutions",
+    short: "AI chat, voice and text-back agents that answer every lead in seconds, plus custom AI tools built into your workflow.",
+    serviceType: "AI agents and automation",
+    title: "AI Solutions & AI Agents for Business | Mian Sufyan Rauf",
+    description:
+      "AI solutions by Mian Sufyan Rauf: AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools.",
+    h1: "AI solutions and AI agents that answer every lead, day or night",
+    eyebrow: "Service · AI Solutions",
+    lede:
+      "AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools built into the way your business already works.",
+    sections: [
+      {
+        h2: "The problem: leads arrive when nobody is there",
+        blocks: [
+          {
+            t: "p",
+            text: "People don't enquire on your schedule. They message at 9pm, call on a Saturday, send a DM from the sofa on Sunday night. If nobody answers for hours, most of them don't wait. They contact the next business on the list, and the one that replies first usually gets the job.",
+          },
+          {
+            t: "p",
+            text: "Hiring someone to sit by the phone around the clock isn't realistic for most businesses. An AI agent can be there at those times: it replies in seconds, asks the questions you would ask, and puts the call in your calendar. My guide on [the 5-minute rule for lead follow-up](/guides/lead-follow-up-5-minute-rule) explains why the first minutes matter so much.",
+          },
+        ],
+      },
+      {
+        h2: "What's included",
+        blocks: [
+          { t: "h3", text: "AI chat agents" },
+          {
+            t: "p",
+            text: "A chat agent on your website, Instagram, Facebook and WhatsApp that answers questions about your services in your tone, collects the lead's details and offers a time to talk. Every conversation lands in your CRM.",
+          },
+          { t: "h3", text: "AI text-back" },
+          {
+            t: "p",
+            text: "When you miss a call or a new enquiry comes in, the lead gets a text within seconds that picks up the conversation, so a call you couldn't take becomes a chat instead of a lost job. The [missed-call text-back guide](/guides/missed-call-text-back) covers the basics.",
+          },
+          { t: "h3", text: "AI voice agents" },
+          {
+            t: "p",
+            text: "A voice agent that answers the phone when you can't, handles the common questions, takes the details and books the appointment into your calendar.",
+          },
+          { t: "h3", text: "AI DM setter" },
+          {
+            t: "p",
+            text: "An agent that works your Instagram and Facebook DMs like a setter would: it replies, asks the qualifying questions, and books the people who fit straight into your calendar.",
+          },
+          { t: "h3", text: "AI automations inside GoHighLevel" },
+          {
+            t: "p",
+            text: "AI added to the [GoHighLevel CRM](/services/gohighlevel) you already use: lead scoring, follow-up written for each lead, review requests after the job, and reporting that tells you what happened this week.",
+          },
+          { t: "h3", text: "Custom AI tools and integrations" },
+          {
+            t: "p",
+            text: "Plugins and connections between your CRM, website and apps, using OpenAI, Claude, Zapier and webhooks, so AI handles a task inside the tools your team already works in rather than in yet another app.",
+          },
+        ],
+      },
+      {
+        h2: "How I work",
+        blocks: [
+          {
+            t: "steps",
+            items: [
+              {
+                name: "Map the conversations",
+                body: "I look at the questions your leads actually ask, where they come from and what a good answer looks like, so the agent is built around real conversations.",
+              },
+              {
+                name: "Build and train the agent on your business",
+                body: "Your services, prices you're happy to share, service area, tone and booking rules go into the agent, along with what it should never say.",
+              },
+              {
+                name: "Test on real scenarios",
+                body: "Before launch I run it through real enquiries, awkward questions and edge cases, and fix anything that sounds wrong or books the wrong thing.",
+              },
+              {
+                name: "Launch",
+                body: "The agent goes live on your channels and connects to your CRM and calendar, with a clear handover to a person when it needs one.",
+              },
+              {
+                name: "Monitor and improve weekly",
+                body: "I read the conversations every week and improve the answers, the questions and the handovers based on what actually got people to book.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Who it's for",
+        blocks: [
+          {
+            t: "p",
+            text: "Any business where leads come in faster, or later, than you can answer them: [local service businesses](/industries/local-services) and [trades](/industries/construction-and-trades) where the owner is on the job all day, [coaches and course creators](/industries/coaching-and-courses) with DMs piling up, clinics that miss calls while they're with patients, [real estate](/industries/real-estate) agents with enquiries at all hours, and [e-commerce stores](/industries/ecommerce-and-retail) answering the same product questions every day.",
+          },
+        ],
+      },
+      {
+        h2: "Built on real automation work",
+        blocks: [
+          {
+            t: "p",
+            text: "AI agents sit on the same foundations as the follow-up systems I already build. At [Smog King](/work/smog-king) I mapped and rebuilt every workflow in the GoHighLevel account and wrote the copy for the phone setter, DM setter and closer. At [Forge Demolition](/work/forge-demolition) every new lead gets automated follow-up, and at [Rouge Ink / Ora Studios](/work/rouge-ink-ora-studios) an automation passes each new contact into Flodesk. Those case studies are about automation, not AI agents, and I don't claim AI results I can't show you.",
+          },
+          {
+            t: "p",
+            text: "If you'd rather start with rule-based follow-up, see [automation and follow-up](/services/automation). I'm Mian Sufyan Rauf, and you can read [my background and certifications](/about).",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Will it sound robotic?",
+        a: "It shouldn't. I write the agent's instructions in your tone, keep replies short, and test it on real conversations before launch. Anything that reads like a robot gets rewritten.",
+      },
+      {
+        q: "Can it book into my calendar?",
+        a: "Yes. The agent can offer open times and book the appointment straight into your calendar, including the GoHighLevel calendar, and the booking shows up in your CRM.",
+      },
+      {
+        q: "What if it doesn't know an answer?",
+        a: "It hands over to a human. The agent is set up to say it will get someone to help, alert you or your team, and keep the conversation in your CRM so you can pick it up.",
+      },
+      {
+        q: "Does it work with GoHighLevel?",
+        a: "Yes. Most of the agents I build run inside GoHighLevel or connect to it, so every conversation, contact and booking lands in the same pipeline as the rest of your leads.",
+      },
+      {
+        q: "How long does setup take?",
+        a: "It depends on how many channels you want covered and how much the agent needs to know. A single text-back or chat agent is quicker than a voice agent across several channels. After we map your conversations on the free call, I'll give you a timeline for your setup.",
+      },
+    ],
+    cases: ["smog-king", "forge-demolition", "rouge-ink-ora-studios"],
+    industries: ["local-services", "construction-and-trades", "coaching-and-courses", "real-estate", "ecommerce-and-retail"],
+  },
+
+  // 4c. Growth & Systems Consulting
+  {
+    slug: "growth-systems-consulting",
+    name: "Growth & Systems Consulting",
+    short: "A clear plan for your ads, website, CRM and follow-up, and an expert guiding your team while they put it in place.",
+    serviceType: "Growth and marketing systems consulting",
+    title: "Growth & Systems Consulting | Marketing, CRM & AI Consultant | Mian Sufyan Rauf",
+    description:
+      "Growth consultant for lead generation, CRM, automation and AI. Mian Sufyan Rauf works with businesses in the US, UK, Canada, Australia and the UAE.",
+    h1: "Growth & Systems Consulting: know exactly what to fix next",
+    eyebrow: "Service · Consulting",
+    lede:
+      "I show your team how to get more leads and run them efficiently with the right CRM, automation and AI, then guide you while you do it.",
+    sections: [
+      {
+        h2: "The problem: leads slip through and nobody knows why",
+        blocks: [
+          {
+            t: "p",
+            text: "Most owners I speak to are busy, not careless. Leads come in from ads, the website and DMs, and some of them quietly slip through: a form that stopped sending, a missed call nobody returned, a quote that never got a follow-up. The business is paying for tools, a CRM, an email platform, maybe a chatbot, and nobody on the team uses them properly.",
+          },
+          {
+            t: "p",
+            text: "Underneath it there's usually no clear process. Each person handles enquiries their own way, so nobody can say how many leads came in last week, how fast they were answered or where they went. You don't need more tools. You need someone to look at the whole system, tell you what to fix first, and help your team run it.",
+          },
+        ],
+      },
+      {
+        h2: "What you get",
+        blocks: [
+          { t: "h3", text: "1. Strategy session" },
+          {
+            t: "p",
+            text: "A full audit of your ads, website, CRM and follow-up. I follow a lead from the first click to the booked call, find where enquiries leak, and give you a written action plan: what to fix, in what order, and why.",
+          },
+          { t: "h3", text: "2. Advisory retainer" },
+          {
+            t: "p",
+            text: "Monthly calls while your team does the work. We set the priorities for the month, I review what's been built and the numbers behind it, and you get a straight answer whenever a decision comes up.",
+          },
+          { t: "h3", text: "3. Team training" },
+          {
+            t: "p",
+            text: "Hands-on training in GoHighLevel, lead follow-up and the SOPs behind them, so your team can run the system without you, or me, in the room.",
+          },
+        ],
+      },
+      {
+        h2: "How it works",
+        blocks: [
+          {
+            t: "steps",
+            items: [
+              { name: "Audit", body: "I go through your ads, website, forms, CRM and follow-up, and send a test lead through to see what really happens to it." },
+              { name: "Plan", body: "You get a written action plan with the fixes ranked by impact, so your team knows exactly what to do first." },
+              { name: "Train", body: "I train the people who will do the work: how to use GoHighLevel, how follow-up should run, and the SOPs that keep it consistent." },
+              { name: "Review", body: "We meet to review what's been done and what the numbers say, then set the next priorities." },
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Marketing systems consultant",
+        blocks: [
+          {
+            t: "p",
+            text: "A marketing systems consultant looks at how the pieces connect, not at one channel on its own. Ads are only as good as the page they land on; the page is only as good as what happens to the form; and the form only pays off if someone replies quickly. I've built every one of those pieces myself, so the advice comes from doing the work, not from slides.",
+          },
+        ],
+      },
+      {
+        h2: "GoHighLevel consultant",
+        blocks: [
+          {
+            t: "p",
+            text: "Many teams already pay for GoHighLevel and use a fraction of it. As a GoHighLevel consultant I review your pipelines, workflows, calendars and forms, show what to keep, what to rebuild and what to switch off, and train your team to use it day to day. If you'd rather I build it for you, that's [GoHighLevel CRM setup](/services/gohighlevel).",
+          },
+        ],
+      },
+      {
+        h2: "CRM and automation consulting",
+        blocks: [
+          {
+            t: "p",
+            text: "Good CRM and automation consulting starts with the conversation, not the tool: who gets which message, when, and what it asks them to do next. I help you decide what to automate, from instant replies to missed-call text-back, and where AI earns its place, such as an AI agent answering leads at night. The done-for-you versions are [automation and follow-up](/services/automation) and [AI Solutions](/services/ai-solutions).",
+          },
+        ],
+      },
+      {
+        h2: "Lead generation consulting for small businesses",
+        blocks: [
+          {
+            t: "p",
+            text: "For a small business, lead generation consulting means spending the budget where it brings enquiries you can actually handle. I'll look at your [Google Ads](/services/google-ads) and [Meta Ads](/services/meta-ads), check the tracking, and tell you honestly whether the problem is the ads or what happens after the click. Often it's the second.",
+          },
+        ],
+      },
+      {
+        h2: "Who it's for",
+        blocks: [
+          {
+            t: "p",
+            text: "Owners and teams who want to run their marketing and CRM in-house but need an expert to guide them: a business with a team ready to do the work, an in-house marketer who wants a second pair of eyes, or an owner who wants a clear plan before hiring anyone. If you'd rather hand the whole build over, I do that too.",
+          },
+        ],
+      },
+      {
+        h2: "Systems I've set up for real businesses",
+        blocks: [
+          {
+            t: "p",
+            text: "At [Smog King](/work/smog-king), a US coaching business, I built the GoHighLevel account from day one, then mapped every workflow and rebuilt them into a clean structure, and wrote the SMS and email copy the phone setter, DM setter and closer use. That's the same audit, structure and team process this service gives you.",
+          },
+          {
+            t: "p",
+            text: "At [Monash Demolition](/work/monash-demolition) in Melbourne, an audit found that the website form had silently stopped sending enquiries because of a broken reCAPTCHA. I fixed it, connected the form straight into GoHighLevel and set up a Monday lead report. At [Forge Demolition](/work/forge-demolition) I set up the GoHighLevel pipeline and automated follow-up behind the ads. Those were done-for-you builds; consulting gives your team the same thinking to carry out themselves.",
+          },
+          {
+            t: "p",
+            text: "I'm Mian Sufyan Rauf. Here's [my background and certifications](/about).",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What's the difference between consulting and done-for-you?",
+        a: "With done-for-you, I build the ads, pages, CRM and automations myself. With consulting, I audit, plan and train, and your team does the building while I guide and review the work.",
+      },
+      {
+        q: "Do you work with my existing team?",
+        a: "Yes, that's the point of it. I work alongside your marketer, sales team or assistant, train them on the system and review their work, so the knowledge stays in your business.",
+      },
+      {
+        q: "Which tools do you cover?",
+        a: "GoHighLevel, Google Ads, Meta Ads, websites and funnels, SMS and email follow-up, ManyChat and AI chat and voice agents, plus integrations through Zapier and webhooks.",
+      },
+      {
+        q: "How long is a strategy session?",
+        a: "It depends on how much there is to look at. I review your accounts before we meet so the time together goes on decisions, not on logging in. We agree the scope on the free call.",
+      },
+      {
+        q: "Do I get a written plan?",
+        a: "Yes. Every strategy session ends with a written action plan: what to fix, in what order and why. It's yours to keep, whoever carries it out.",
+      },
+      {
+        q: "Can you implement it later if we want?",
+        a: "Yes. If you'd rather hand part or all of the plan back to me, I can build it as a done-for-you project, from ads and pages to the CRM, automation and AI.",
+      },
+    ],
+    cases: ["smog-king", "monash-demolition", "forge-demolition"],
+    industries: ["local-services", "construction-and-trades", "coaching-and-courses", "professional-services"],
+  },
+
   // 5. Websites
   {
     slug: "websites",

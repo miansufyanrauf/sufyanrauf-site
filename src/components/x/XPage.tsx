@@ -1,6 +1,7 @@
 import { bookingHref, brands, builds, credentials, faq, site, videoTestimonials } from "@/content";
 import { Clock, VisitorTime } from "@/components/Clock";
 import { Booker } from "@/components/booking/Booker";
+import { ConsultViz } from "@/components/x/ConsultViz";
 import { countryNames, countrySlugs, serviceNames, serviceSlugs } from "@/seo/routes";
 
 /*
@@ -29,7 +30,7 @@ export function Line({ href, children, book, ext }: { href: string; children: Re
 /* ---------- Nav + menu ---------- */
 const menuItems = [
   ["Work", "#work", "Projects and results"],
-  ["Services", "#services", "Ads, sites, CRM, automation"],
+  ["Services", "#services", "Ads, sites, CRM, automation, AI, consulting"],
   ["Industries", "#industries", "Your niche, your system"],
   ["Process", "#process", "How we start"],
   ["About", "#about", "Who you'd work with"],
@@ -368,12 +369,14 @@ function Testimonials() {
   );
 }
 
-/* ---------- 6. Services: the four words break, the core appears, cards orbit ---------- */
-const services = [
+/* ---------- 6. Services: the six words break, the core appears, cards orbit ---------- */
+const services: { h: string; p: string; ic: string; href?: string }[] = [
   { h: "Ads that ring", p: "Google and Meta ads aimed at people ready to buy now, tracked all the way to the sale.", ic: "ads" },
   { h: "Websites that convert", p: "Fast pages and funnels that say one thing clearly, with a form that actually delivers.", ic: "web" },
   { h: "A CRM that never forgets", p: "GoHighLevel set up properly: one pipeline, every lead, every stage, nothing lost in an inbox.", ic: "crm" },
   { h: "Follow-up in seconds", p: "Instant text and email, AI chat and DM replies, day or night, so the lead talks to you first.", ic: "auto" },
+  { h: "AI that works while you sleep", p: "AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools built into your workflow.", ic: "ai" },
+  { h: "Know exactly what to fix next", p: "I show your team how to get more leads and run them efficiently with the right CRM, automation and AI, then guide you while you do it.", ic: "consult", href: "/services/growth-systems-consulting" },
 ];
 
 function Icon({ k }: { k: string }) {
@@ -383,12 +386,13 @@ function Icon({ k }: { k: string }) {
       {k === "web" && <>{[0, 1, 2, 3].map((i) => <rect key={i} x={6 + i * 3} y={8 + i * 3} width={36 - i * 6} height={32 - i * 6} rx="2" />)}</>}
       {k === "crm" && <>{[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${8 + i * 5.3} 40V${36 - [6, 14, 10, 22, 18, 28, 24][i]}`} />)}</>}
       {k === "auto" && <>{[0, 1, 2, 3].map((i) => <path key={i} d={`M${24 - 4 - i * 4} 8a${4 + i * 4} ${4 + i * 4} 0 1 0 ${0.01} 0`} transform={`rotate(${i * 30} 24 24)`} />)}</>}
+      {k === "ai" && <>{[0, 1, 2].map((i) => <path key={i} d={`M24 ${6 + i * 5}Q${25.5 + i * 0.6} ${22.5 - i * 0.4} ${42 - i * 5} 24Q${25.5 + i * 0.6} ${25.5 + i * 0.4} 24 ${42 - i * 5}Q${22.5 - i * 0.6} ${25.5 + i * 0.4} ${6 + i * 5} 24Q${22.5 - i * 0.6} ${22.5 - i * 0.4} 24 ${6 + i * 5}Z`} />)}<circle cx="38" cy="10" r="2.5" /><circle cx="10" cy="38" r="1.8" /></>}
     </svg>
   );
 }
 
 function Services() {
-  const words = ["Ads", "Websites", "CRM", "Automation"];
+  const words = ["Ads", "Websites", "CRM", "Automation", "AI", "Consulting"];
   return (
     <section id="services" className="x-svc x-dark" aria-labelledby="x-svc-title" data-x-svc>
       <div className="x-svc-stage" data-x-svc-stage>
@@ -403,15 +407,15 @@ function Services() {
           {services.map((s, i) => (
             <li key={s.h} className="x-scard" style={css({ "--i": i })}>
               <div>
-                <h3>{s.h}</h3>
+                <h3>{s.href ? <a href={s.href}>{s.h}</a> : s.h}</h3>
                 <p>{s.p}</p>
               </div>
-              <Icon k={s.ic} />
+              {s.ic === "consult" ? <ConsultViz /> : <Icon k={s.ic} />}
             </li>
           ))}
         </ul>
         <div className="x-svc-foot">
-          <Mono>✦ Four parts. One system.</Mono>
+          <Mono>✦ Six parts. One system.</Mono>
           <Line href={bookingHref} book="x_services">Book a free call</Line>
         </div>
       </div>

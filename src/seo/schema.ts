@@ -30,6 +30,13 @@ export const knowsAbout = [
   "Lead Generation",
   "Conversion Rate Optimisation",
   "Landing Pages",
+  "Artificial Intelligence",
+  "AI Chatbots",
+  "AI Agents",
+  "AI Automation",
+  "Business Consulting",
+  "Growth Strategy",
+  "Marketing Operations",
 ];
 
 const address = { "@type": "PostalAddress", addressLocality: "Islamabad", addressRegion: "Islamabad Capital Territory", addressCountry: "PK" };
@@ -70,7 +77,7 @@ export function siteGraph() {
         logo: { "@type": "ImageObject", url: `${U}/images/logo.png`, width: 512, height: 512 },
         image: `${U}/images/me.jpg`,
         description:
-          "Lead generation for businesses: Google Ads, Meta Ads, websites and funnels, GoHighLevel CRM setup and automated follow-up, built as one system by Mian Sufyan Rauf.",
+          "Lead generation for businesses: Google Ads, Meta Ads, websites and funnels, GoHighLevel CRM setup, automated follow-up and AI agents, built as one system by Mian Sufyan Rauf.",
         email: site.email,
         address,
         founder: { "@id": ID.person },

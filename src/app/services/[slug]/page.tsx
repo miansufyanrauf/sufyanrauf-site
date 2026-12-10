@@ -3,6 +3,7 @@ import Script from "next/script";
 import { notFound } from "next/navigation";
 import { services } from "@/seo/content";
 import { XDoc } from "@/components/x/XDoc";
+import { ConsultViz } from "@/components/x/ConsultViz";
 import { ServiceRelated } from "@/seo/related";
 import { pageMeta } from "@/seo/meta";
 import { ID, U, breadcrumbs, countries, faqPage, graph, webPage } from "@/seo/schema";
@@ -41,7 +42,7 @@ export default async function ServicePage({ params }: P) {
   );
   return (
     <>
-      <XDoc crumbs={crumbs} eyebrow={s.eyebrow} h1={s.h1} lede={s.lede} sections={s.sections} faq={s.faq} faqTitle={`${s.name}: questions`} ld={ld} book={`x_svc_${s.slug}`} after={<ServiceRelated slug={s.slug} cases={s.cases} inds={s.industries} />} />
+      <XDoc crumbs={crumbs} eyebrow={s.eyebrow} h1={s.h1} lede={s.lede} sections={s.sections} faq={s.faq} faqTitle={`${s.name}: questions`} ld={ld} book={`x_svc_${s.slug}`} photo={s.slug === "growth-systems-consulting" ? <ConsultViz big /> : undefined} after={<ServiceRelated slug={s.slug} cases={s.cases} inds={s.industries} />} />
       <Script src="/motion/x.js" strategy="afterInteractive" />
     </>
   );

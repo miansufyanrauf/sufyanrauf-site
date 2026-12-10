@@ -67,7 +67,7 @@ export const about = {
         },
         {
           t: "p",
-          text: "I judge my work by quotes, calls and sales, not likes or impressions. Every new enquiry should get an SMS and an email straight away, at any hour, which is why automated follow-up is part of almost every system I build.",
+          text: "I judge my work by quotes, calls and sales, not likes or impressions. Every new enquiry should get an SMS and an email straight away, at any hour, which is why automated follow-up is part of almost every system I build. If your team would rather build it themselves, I can audit, plan and train them through [growth and systems consulting](/services/growth-systems-consulting).",
         },
       ],
     },

@@ -6,7 +6,7 @@ import { ID, U, breadcrumbs, graph, webPage } from "@/seo/schema";
 
 const path = "/services";
 const title = "Lead Generation Services | Mian Sufyan Rauf";
-const description = "Google Ads, Meta Ads, GoHighLevel CRM, automation, websites and lead generation systems by Mian Sufyan Rauf, built as one system that books calls.";
+const description = "Google Ads, Meta Ads, GoHighLevel CRM, automation, AI agents, websites, lead generation and consulting by Mian Sufyan Rauf, one system that books calls.";
 export const metadata = pageMeta(path, title, description);
 
 export default function Services() {
@@ -26,7 +26,7 @@ export default function Services() {
         crumbs={crumbs}
         eyebrow="Services"
         h1="Lead generation services: ads, websites, CRM and follow-up"
-        lede="Six services, one system. Each one works on its own, but they work best joined up: the ads bring the visitor, the page turns them into an enquiry, the CRM catches it and the automations reply in seconds. Not sure where to start? The [lead-leak audit guide](/guides/lead-leak-audit) explains what I check first."
+        lede="Eight services, one system. Each one works on its own, but they work best joined up: the ads bring the visitor, the page turns them into an enquiry, the CRM catches it and the automations reply in seconds. Not sure where to start? The [lead-leak audit guide](/guides/lead-leak-audit) explains what I check first."
         items={services.map((s) => ({ href: `/services/${s.slug}`, title: s.name, text: s.short }))}
         ld={ld}
       />

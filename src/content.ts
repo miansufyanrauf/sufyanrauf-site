@@ -8,7 +8,7 @@ export const site = {
   url: "https://sufyanrauf.com",
   title: "Mian Sufyan Rauf | Google & Meta Ads, GoHighLevel CRM",
   description:
-    "Mian Sufyan Rauf is a lead generation specialist in Islamabad, Pakistan, helping businesses in the US, UK, Canada, Australia, the Netherlands and the UAE grow.",
+    "Lead generation specialist Mian Sufyan Rauf, Islamabad: Google and Meta Ads, websites, GoHighLevel CRM, automation and AI agents for clients in 7 countries.",
   pitch: "I build the system that turns your ad clicks into customers.",
   headline: "Your ads are working. Your follow-up isn't.",
   subhead:
