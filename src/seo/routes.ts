@@ -41,7 +41,6 @@ export function allPaths(): string[] {
     "/",
     "/about",
     "/services",
-    "/free-audit",
     ...serviceSlugs.map((s) => `/services/${s}`),
     "/industries",
     ...industrySlugs.map((s) => `/industries/${s}`),

@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: "/preview", destination: "/", permanent: true },
       { source: "/preview/work/:slug", destination: "/work/:slug", permanent: true },
       { source: "/work/forged-demolition", destination: "/work/forge-demolition", permanent: true },
+      // The audit form lives on the homepage; old links and cold emails land on it
+      { source: "/free-audit", destination: "/#free-audit", permanent: true },
     ];
   },
   async headers() {
