@@ -234,7 +234,9 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
   }
 
   return (
-    <div ref={root} className={`bk bk-${variant}`} data-step={step} data-lenis-prevent>
+    <div ref={root} className={`bk bk-${variant}`} data-step={step}
+      // only the pop-up scrolls inside itself (and Lenis is stopped then); the inline card scrolls with the page
+      data-lenis-prevent={variant === "modal" ? "" : undefined}>
       <div className="bk-glow" aria-hidden="true" />
       <aside className="bk-info">
         <div className="bk-who">

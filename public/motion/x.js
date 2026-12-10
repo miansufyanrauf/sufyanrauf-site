@@ -204,7 +204,9 @@
   }
 
   /* ---------- Reveals ---------- */
-  $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img], [data-x-foot]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }); });
+  $$("[data-x-split], [data-x-blur], [data-x-cards], [data-x-reveal-img]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }); });
+  // the footer name sits at the very bottom of the page, so it can never clear a bottom margin
+  $$("[data-x-foot]").forEach(function (el) { seen(el, function (t) { t.classList.add("in"); }, "0px"); });
   if (!desk) $$(".x-scard").forEach(function (el) { el.classList.add("x-m-in"); seen(el, function (t) { t.classList.add("in"); }); });
 
   /* ---------- Line field ---------- */
@@ -681,14 +683,14 @@
 
   /* ---------- Typed taglines under the name ---------- */
   // text that rewrites itself only runs while it is on screen: every write is a layout pass
-  function seen(el) {
+  function onScreen(el) {
     el.__vis = false;
     if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { el.__vis = es[0].isIntersecting; }).observe(el);
     else el.__vis = true;
   }
   var typeEl = $("[data-x-type]");
   if (typeEl && !reduce) (function () {
-    seen(typeEl);
+    onScreen(typeEl);
     var list = JSON.parse(typeEl.getAttribute("data-x-type")), k = 0, txt = list[0];
     function wait(ms, f) { setTimeout(function () { if (D.hidden || !typeEl.__vis) wait(600, f); else f(); }, ms); }
     function erase() {
@@ -705,7 +707,7 @@
   $$("[data-x-cycle]").forEach(function (el) {
     if (reduce) return;
     var list = JSON.parse(el.getAttribute("data-x-cycle")), k = 0;
-    seen(el);
+    onScreen(el);
     setInterval(function () {
       if (D.hidden || !el.__vis) return;
       k = (k + 1) % list.length; el.classList.add("is-swap");
