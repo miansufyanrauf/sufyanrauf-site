@@ -112,7 +112,7 @@ export const about = {
         {
           t: "ul",
           items: [
-            "[LinkedIn](https://www.linkedin.com/in/miansufyanrauf)",
+            "[LinkedIn](https://www.linkedin.com/in/mian-sufyan-rauf)",
             "[Upwork](https://www.upwork.com/freelancers/~019454b48a20aefa4e)",
             "[Instagram](https://www.instagram.com/miansufyanrauf)",
             "[Facebook](https://www.facebook.com/miansufyanrauf)",

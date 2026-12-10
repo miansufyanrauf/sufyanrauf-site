@@ -20,13 +20,13 @@ export const site = {
   country: "Pakistan",
   timeZone: "Asia/Karachi",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/miansufyanrauf" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mian-sufyan-rauf" },
     { label: "Upwork", href: "https://www.upwork.com/freelancers/~019454b48a20aefa4e" },
     { label: "Instagram", href: "https://www.instagram.com/miansufyanrauf" },
     { label: "Facebook", href: "https://www.facebook.com/miansufyanrauf" },
   ] as { label: string; href: string }[],
   upwork: "https://www.upwork.com/freelancers/~019454b48a20aefa4e",
-  linkedin: "https://www.linkedin.com/in/miansufyanrauf",
+  linkedin: "https://www.linkedin.com/in/mian-sufyan-rauf",
   instagram: "https://www.instagram.com/miansufyanrauf",
   facebook: "https://www.facebook.com/miansufyanrauf",
 };
