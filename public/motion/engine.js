@@ -200,6 +200,25 @@
     leave(u.href);
   }, true);
 
+  /* Arriving with a hash (e.g. /#free-audit from another page): pinned sections add height after the
+     browser's own jump, so re-aim at the target while the page settles. Stops once the visitor scrolls. */
+  if (location.hash.length > 1) {
+    var mine = false;
+    var quit = function () { mine = true; };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { addEventListener(ev, quit, { once: true, passive: true }); });
+    var aim = function () {
+      if (mine) return;
+      var t = D.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!t) return;
+      var m = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      var y = t.getBoundingClientRect().top + (window.scrollY || 0) - m;
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    };
+    var run = function () { [0, 400, 1000, 1800, 2800].forEach(function (ms) { setTimeout(aim, ms); }); };
+    if (D.readyState === "complete") run(); else addEventListener("load", run);
+  }
+
   if (reduce) return;
 
   /* ---------- Libraries for scroll-linked motion ---------- */

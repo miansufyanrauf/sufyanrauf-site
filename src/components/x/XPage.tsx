@@ -55,8 +55,8 @@ export function Nav() {
           <span className="x-logo-name"><span>Sufyan Rauf</span><span aria-hidden="true">Sufyan Rauf</span></span>
         </a>
         <div className="x-nav-r">
-          <a href="/services" className="x-pill x-nav-link" data-x-mag>Services</a>
-          <a href="/free-audit" className="x-pill x-nav-link" data-x-mag>Free audit</a>
+          <a href="/#services" className="x-pill x-nav-link" data-x-mag>Services</a>
+          <a href="/#free-audit" className="x-pill x-nav-link" data-x-mag>Free audit</a>
           <a href={bookingHref} target="_blank" rel="noopener" data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
           <button type="button" className="x-pill" data-x-menu-btn data-x-mag aria-expanded="false" aria-controls="x-menu">
             <span>Menu</span><i aria-hidden="true" />
@@ -84,7 +84,7 @@ export function Nav() {
         </nav>
         <div className="x-menu-foot">
           <a href={bookingHref} target="_blank" rel="noopener" data-book="x_menu" className="x-menu-book">Book a free call <Arrow /></a>
-          <a href="/free-audit" className="x-menu-audit">Get a free audit <Arrow /></a>
+          <a href="/#free-audit" className="x-menu-audit" data-x-menu-link>Get a free audit <Arrow /></a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.city} · <Clock zone={site.timeZone} /></span>
         </div>
@@ -788,13 +788,13 @@ function Contact() {
           </li>
         ))}
       </ol>
-      <div className="x-af-wrap">
+      <div className="x-af-wrap" id="free-audit">
         <div className="x-af-intro">
           <Mono className="x-dim">Claim yours</Mono>
           <h3>Tell me about your business. I&apos;ll do the digging.</h3>
           <p>Send your website and a few details. I&apos;ll go through it properly and email you what you picked, with no call needed unless you want one.</p>
         </div>
-        <AuditForm />
+        <AuditForm id="audit-form" />
       </div>
       <div className="x-ct-grid">
         <div className="x-ct-links">
