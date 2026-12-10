@@ -767,22 +767,24 @@
     }
     requestAnimationFrame(frame);
 
-    /* chapter readout */
-    if (innerWidth < 768) return;
+    /* chapter readout (on phones a slimmer pill, bottom centre, without "Next") */
     var CH = [[".x-hero", "Hello"], ["#about-intro", "The short version"], ["#facts", "Proof"], ["#work", "The work"], ["#clients", "Clients on camera"], ["#services", "What I build"], [".x-caps", "Everything a lead touches"], ["#industries", "Your industry"], ["#notes", "Every client"], [".x-ribbon", "Builds"], ["#process", "How it works"], [".x-why", "Why me"], ["#about", "About"], ["#faq", "Questions"], ["#contact", "Free starting points"]]
       .map(function (c) { return { el: D.querySelector(c[0]), n: c[1] }; }).filter(function (c) { return c.el; });
     var hud = D.createElement("div"); hud.className = "x-hud"; hud.setAttribute("aria-hidden", "true");
     hud.innerHTML = '<span class="x-hud-no"></span><span class="x-hud-now"></span><i><b></b></i><span class="x-hud-next"></span>';
     root.appendChild(hud);
-    var hNo = hud.children[0], hNow = hud.children[1], hBar = hud.querySelector("b"), hNext = hud.children[3], cur = -1, lastS = 0;
-    addEventListener("scroll", function () { lastS = performance.now(); }, { passive: true });
+    var hNo = hud.children[0], hNow = hud.children[1], hBar = hud.querySelector("b"), hNext = hud.children[3], cur = -1, lastS = 0, dirty = true;
+    addEventListener("scroll", function () { lastS = performance.now(); dirty = true; }, { passive: true });
+    addEventListener("resize", function () { dirty = true; }, { passive: true });
     function hudTick() {
       requestAnimationFrame(hudTick);
+      hud.classList.toggle("is-rest", performance.now() - lastS > 1600);
+      if (!dirty) return; // only measure the chapters after the page has moved
+      dirty = false;
       var c = 0;
       for (var i = 0; i < CH.length; i++) if (CH[i].el.getBoundingClientRect().top <= chh * 0.5) c = i;
       var r = CH[c].el.getBoundingClientRect(), nx = CH[c + 1];
       var end = nx ? nx.el.getBoundingClientRect().top : r.bottom;
-      hud.classList.toggle("is-rest", performance.now() - lastS > 1600);
       hBar.style.transform = "scaleX(" + clamp(0, 1, (chh * 0.5 - r.top) / Math.max(1, end - r.top)).toFixed(3) + ")";
       if (c === cur) return;
       cur = c;

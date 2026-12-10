@@ -57,6 +57,15 @@ function loadMonth(key: string, tz: string): Promise<Days> {
 
 export function Booker({ variant = "inline", lazy = false }: { variant?: "inline" | "modal"; lazy?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
+  // The times sit in a strip that scrolls sideways, so the page's own scroll is never captured.
+  const strip = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const readEdge = useCallback(() => {
+    const el = strip.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+  const page = (d: number) => strip.current?.scrollBy({ left: d * strip.current.clientWidth * 0.85, behavior: "smooth" });
   const [active, setActive] = useState(!lazy);
   const [tz, setTz] = useState("UTC");
   const [view, setView] = useState<{ y: number; m: number } | null>(null);
@@ -144,6 +153,10 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
   const monthTitle = view ? new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(view.y, view.m, 1))) : "";
   const tzLabel = tz.replace(/_/g, " ");
   const times = date && days ? days[date] || [] : [];
+  useEffect(() => {
+    const id = requestAnimationFrame(readEdge);
+    return () => cancelAnimationFrame(id);
+  }, [times.length, h24, readEdge]);
 
   const move = (dir: number) =>
     setView((v) => {
@@ -292,13 +305,17 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
             <div className="bk-times">
               <div className="bk-times-head">
                 <h4>{date ? dayTitle(date) : days ? "No free times this month" : "Loading times…"}</h4>
+                <div className="bk-pager" role="group" aria-label="More times">
+                  <button type="button" aria-label="Earlier times" disabled={edge.start} onClick={() => page(-1)}>‹</button>
+                  <button type="button" aria-label="Later times" disabled={edge.end} onClick={() => page(1)}>›</button>
+                </div>
                 <div className="bk-hfmt" role="group" aria-label="Time format">
                   <button type="button" aria-pressed={!h24} onClick={() => setH24(false)}>12h</button>
                   <button type="button" aria-pressed={h24} onClick={() => setH24(true)}>24h</button>
                 </div>
               </div>
               {msg && <p className="bk-msg" role="alert">{msg}</p>}
-              <div className="bk-slots" key={`${date}-${tz}`} data-lenis-prevent>
+              <div className="bk-slots" key={`${date}-${tz}`} ref={(el) => { strip.current = el; if (el) requestAnimationFrame(readEdge); }} onScroll={readEdge}>
                 {!days && Array.from({ length: 6 }, (_, i) => <span key={i} className="bk-skel" />)}
                 {times.map((s, i) => (
                   <button key={s} type="button" className="bk-slot" style={{ ["--i" as string]: i }} onClick={() => pickSlot(s)}>
