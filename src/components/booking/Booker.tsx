@@ -63,7 +63,9 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
   const readEdge = useCallback(() => {
     const el = strip.current;
     if (!el) return;
-    setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    const start = el.scrollLeft < 4, end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    // only re-render when an arrow actually needs to change
+    setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
   }, []);
   const page = (d: number) => strip.current?.scrollBy({ left: d * strip.current.clientWidth * 0.85, behavior: "smooth" });
   const [active, setActive] = useState(!lazy);
@@ -144,13 +146,17 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
     () => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: !h24, timeZone: tz }),
     [h24, tz],
   );
-  const longDate = (iso: string) =>
-    new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date(iso));
+  const longFmt = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: tz }), [tz]);
+  const longDate = (iso: string) => longFmt.format(new Date(iso));
+  const dayFmt = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), []);
   const dayTitle = (k: string) => {
     const [y, m, d] = k.split("-").map(Number);
-    return new Intl.DateTimeFormat("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+    return dayFmt.format(new Date(Date.UTC(y, m - 1, d)));
   };
-  const monthTitle = view ? new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(view.y, view.m, 1))) : "";
+  const monthTitle = useMemo(
+    () => (view ? new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(view.y, view.m, 1))) : ""),
+    [view],
+  );
   const tzLabel = tz.replace(/_/g, " ");
   const times = date && days ? days[date] || [] : [];
   useEffect(() => {
@@ -315,7 +321,7 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
                 </div>
               </div>
               {msg && <p className="bk-msg" role="alert">{msg}</p>}
-              <div className="bk-slots" key={`${date}-${tz}`} ref={(el) => { strip.current = el; if (el) requestAnimationFrame(readEdge); }} onScroll={readEdge}>
+              <div className="bk-slots" key={`${date}-${tz}`} ref={strip} onScroll={readEdge}>
                 {!days && Array.from({ length: 6 }, (_, i) => <span key={i} className="bk-skel" />)}
                 {times.map((s, i) => (
                   <button key={s} type="button" className="bk-slot" style={{ ["--i" as string]: i }} onClick={() => pickSlot(s)}>

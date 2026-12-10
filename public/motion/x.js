@@ -106,6 +106,15 @@
     sWords = $$(".w", statement);
   }
 
+  /* ---------- Sleep: chapters far off screen stop animating and drop their GPU layers ----------
+     (the spinning 3D ring, hero letters and ribbon cards alone were ~300 layers on a phone) */
+  if ("IntersectionObserver" in W) {
+    var zz = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("x-zz", !e.isIntersecting); });
+    }, { rootMargin: "60% 0px 60% 0px" });
+    $$("main > section, main > .x-wipe").forEach(function (el) { zz.observe(el); });
+  }
+
   /* ---------- Nav colour follows the chapter under it ---------- */
   var nav = D.querySelector("[data-x-nav]"), navLight = false;
   if (nav && reduce) { var navS = function () { nav.classList.toggle("is-scrolled", scrollY > 40); navCheck(); }; addEventListener("scroll", navS, { passive: true }); }
@@ -455,10 +464,24 @@
   var proc = desk ? $("[data-x-proc]") : null, pcards = proc ? $$("[data-x-pcard]", proc) : [];
   function measure() { if (mq) mqW = mq.firstElementChild.offsetWidth; }
   measure(); addEventListener("resize", measure);
-  var lastNY = scrollY, navHid = false, navSc = false;
+  var lastNY = scrollY, navHid = false, navSc = false, tickY = -1, tickDirty = true, mqVis = true;
+  addEventListener("resize", function () { tickDirty = true; }, { passive: true });
+  if (mq) new IntersectionObserver(function (es) { mqVis = es[0].isIntersecting; }).observe(mq);
   function tick() {
+    requestAnimationFrame(tick);
     var y = scrollY;
-    navCheck(); vel += ((y - lastY) - vel) * 0.2; lastY = y;
+    vel += ((y - lastY) - vel) * 0.2; lastY = y;
+    if (mq && mqW && mqVis) {
+      if (Math.abs(vel) > 0.8) mqDir = vel > 0 ? 1 : -1;
+      mqX -= mqDir * (0.6 + Math.abs(vel) * 0.25);
+      if (mqX <= -mqW) mqX += mqW;
+      if (mqX > 0) mqX -= mqW;
+      mq.style.transform = "translate3d(" + mqX.toFixed(1) + "px,0,0)";
+    }
+    // everything below reads layout, so it runs only on frames where the page actually moved
+    if (y === tickY && !tickDirty) return;
+    tickY = y; tickDirty = false;
+    navCheck();
     if (nav) {
       var dy = y - lastNY;
       if (Math.abs(dy) > 6) {
@@ -473,13 +496,6 @@
       var r = statement.getBoundingClientRect(), p = clamp(0, 1, (vh * 0.85 - r.top) / (r.height + vh * 0.35));
       var n = Math.round(p * sWords.length);
       for (var i = 0; i < sWords.length; i++) { var o = i < n ? "var(--fg)" : ""; if (sWords[i].style.color !== o) sWords[i].style.color = o; }
-    }
-    if (mq && mqW) {
-      if (Math.abs(vel) > 0.8) mqDir = vel > 0 ? 1 : -1;
-      mqX -= mqDir * (0.6 + Math.abs(vel) * 0.25);
-      if (mqX <= -mqW) mqX += mqW;
-      if (mqX > 0) mqX -= mqW;
-      mq.style.transform = "translate3d(" + mqX.toFixed(1) + "px,0,0)";
     }
     wipes.forEach(function (w) {
       var r = w.el.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return;
@@ -522,7 +538,6 @@
         }
       }
     }
-    requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 
@@ -665,10 +680,17 @@
   })();
 
   /* ---------- Typed taglines under the name ---------- */
+  // text that rewrites itself only runs while it is on screen: every write is a layout pass
+  function seen(el) {
+    el.__vis = false;
+    if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { el.__vis = es[0].isIntersecting; }).observe(el);
+    else el.__vis = true;
+  }
   var typeEl = $("[data-x-type]");
   if (typeEl && !reduce) (function () {
+    seen(typeEl);
     var list = JSON.parse(typeEl.getAttribute("data-x-type")), k = 0, txt = list[0];
-    function wait(ms, f) { setTimeout(function () { if (D.hidden) wait(600, f); else f(); }, ms); }
+    function wait(ms, f) { setTimeout(function () { if (D.hidden || !typeEl.__vis) wait(600, f); else f(); }, ms); }
     function erase() {
       if (txt.length) { txt = txt.slice(0, -1); typeEl.textContent = txt; wait(16, erase); }
       else { k = (k + 1) % list.length; wait(260, type); }
@@ -683,8 +705,9 @@
   $$("[data-x-cycle]").forEach(function (el) {
     if (reduce) return;
     var list = JSON.parse(el.getAttribute("data-x-cycle")), k = 0;
+    seen(el);
     setInterval(function () {
-      if (D.hidden) return;
+      if (D.hidden || !el.__vis) return;
       k = (k + 1) % list.length; el.classList.add("is-swap");
       setTimeout(function () { el.textContent = list[k]; el.classList.remove("is-swap"); }, 280);
     }, 2200);
@@ -715,7 +738,9 @@
     root.appendChild(cv); root.appendChild(dot); root.classList.add("x-lead-on");
     var cx = cv.getContext("2d"), dpr = Math.min(2, W.devicePixelRatio || 1), cw = 0, chh = 0;
     function size() { cw = innerWidth; chh = innerHeight; cv.width = cw * dpr; cv.height = chh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); addEventListener("resize", size);
+    var lMoved = true, lMeasured = 0, lIdle = 0, lSig = 0, P = [];
+    size(); addEventListener("resize", function () { size(); lMoved = true; lIdle = 0; });
+    addEventListener("scroll", function () { lMoved = true; lIdle = 0; }, { passive: true });
     var hr = home.getBoundingClientRect(), homeOff = Math.max(0, innerHeight * 0.55 - (hr.top + scrollY + hr.height / 2));
     var px = -99, py = -99, trail = [], lastA = -1, ring = dot.querySelector("b"), roundEl = $(".x-round");
     function pt(spec) {
@@ -724,12 +749,19 @@
       var x = spec[1] === "end" ? r.left + r.width : spec[1] === "start" ? r.left - 22 : r.left + r.width / 2;
       return { x: x, y: r.top + r.height / 2 };
     }
-    function frame() {
+    function frame(now) {
       requestAnimationFrame(frame);
-      var mid = chh * 0.55, P = [], a = null, b = null, ai = -1;
-      for (var i = 0; i < A.length; i++) { var q = pt(A[i]); if (q) { q.i = i; P.push(q); } }
-      if (!P.length) return;
-      if (P[0].i === 0) { P[0].ry = P[0].y; P[0].y += homeOff; }
+      // stops only move with the page (or when a chapter swaps its active item), so measure on scroll,
+      // and once in a while otherwise; once the dot and its trail have settled, do nothing at all
+      if (lMoved || now - lMeasured > 400) {
+        lMoved = false; lMeasured = now; P = [];
+        var sig = 0;
+        for (var i = 0; i < A.length; i++) { var q = pt(A[i]); if (q) { q.i = i; P.push(q); sig += q.x * (i + 1) + q.y * (i + 7); } }
+        if (P.length && P[0].i === 0) { P[0].ry = P[0].y; P[0].y += homeOff; }
+        if (Math.abs(sig - lSig) > 0.5) { lSig = sig; lIdle = 0; }
+      }
+      if (!P.length || lIdle > 40) return;
+      var mid = chh * 0.55, a = null, b = null, ai = -1;
       for (var j = 0; j < P.length; j++) { if (P[j].y <= mid) { a = P[j]; ai = j; } }
       b = P[ai + 1] || null;
       var tx, ty;
@@ -746,6 +778,7 @@
       }
       if (px < -50) { px = tx; py = ty; }
       px += (tx - px) * 0.22; py += (ty - py) * 0.22;
+      if (Math.abs(tx - px) < 0.05 && Math.abs(ty - py) < 0.05) lIdle++; else lIdle = 0;
       dot.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0)";
       // arrival: a ring at each stop, once
       var near = a && Math.abs(px - a.x) < 3 && Math.abs(py - (a.ry || a.y)) < 3;
@@ -778,7 +811,8 @@
     addEventListener("resize", function () { dirty = true; }, { passive: true });
     function hudTick() {
       requestAnimationFrame(hudTick);
-      hud.classList.toggle("is-rest", performance.now() - lastS > 1600);
+      var rest = performance.now() - lastS > 1600;
+      if (rest !== hud.__rest) { hud.__rest = rest; hud.classList.toggle("is-rest", rest); }
       if (!dirty) return; // only measure the chapters after the page has moved
       dirty = false;
       var c = 0;

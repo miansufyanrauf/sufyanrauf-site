@@ -6717,3 +6717,16 @@ html:not(.js) .x-map-cc li {
     color: var(--dim);
   }
 }
+
+/* chapters far off screen sleep (toggled by motion/x.js): no running loops, no GPU layers */
+.x-zz,
+.x-zz * {
+  animation-play-state: paused !important;
+  will-change: auto !important;
+}
+.x-zz .x-holo-ring,
+.x-zz .x-holo-spin,
+.x-zz .x-holo-panel,
+.x-zz .x-rib-card {
+  transform-style: flat !important;
+}
