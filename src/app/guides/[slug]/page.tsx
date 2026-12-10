@@ -36,7 +36,7 @@ export default async function GuidePage({ params }: P) {
       description: g.description,
       url: `${U}${path}`,
       mainEntityOfPage: { "@id": `${U}${path}#webpage` },
-      image: `${U}/og/home.jpg`,
+      image: `${U}/og/home-bw.jpg`,
       datePublished: PUBLISHED,
       dateModified: g.updated,
       author: { "@id": ID.person },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content";
 
-export const OG_DEFAULT = { url: "/og/home.jpg", width: 1200, height: 630, alt: "Mian Sufyan Rauf, lead generation and GoHighLevel CRM specialist" };
+export const OG_DEFAULT = { url: "/og/home-bw.jpg", width: 1200, height: 630, alt: "Mian Sufyan Rauf, lead generation and GoHighLevel CRM specialist" };
 
 // Absolute titles everywhere (the layout template is not used), a self-referencing canonical and OG/Twitter tags.
 export function pageMeta(path: string, title: string, description: string, opts: { type?: "website" | "article" | "profile"; image?: typeof OG_DEFAULT; published?: string; modified?: string } = {}): Metadata {

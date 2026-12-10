@@ -18,7 +18,7 @@ const ld = graph(
     isPartOf: { "@id": ID.website },
     about: { "@id": ID.person },
     mainEntity: { "@id": ID.business },
-    primaryImageOfPage: { "@type": "ImageObject", url: `${U}/og/home.jpg`, width: 1200, height: 630 },
+    primaryImageOfPage: { "@type": "ImageObject", url: `${U}/og/home-bw.jpg`, width: 1200, height: 630 },
   },
   {
     "@type": "ItemList",

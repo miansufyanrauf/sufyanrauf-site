@@ -683,6 +683,8 @@
   backdrop-filter: blur(8px);
 }
 .bk-dialog .bk {
+  /* on short windows the card scrolls inside itself instead of being cut off */
+  min-height: min(560px, calc(100dvh - 32px));
   max-height: calc(100dvh - 32px);
   overflow-x: hidden;
   overflow-y: auto;
