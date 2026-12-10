@@ -353,7 +353,7 @@
   max-height: 392px;
   overflow-y: auto;
   padding: 2px 6px 4px 2px;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-color: #2c2d33 transparent;
   mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
@@ -693,11 +693,32 @@ html.bk-lock {
     grid-template-columns: 1fr;
     gap: 26px;
   }
-  .bk-slots {
-    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  /* Phones and tablets: times sit in a fixed-height strip that swipes sideways.
+     A vertical swipe anywhere on the calendar always scrolls the page, and the
+     calendar keeps the same height whether 6 placeholders or 96 times are showing. */
+  .bk .bk-slots {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, 50px);
+    grid-auto-columns: calc((100% - 16px) / 2.6);
     max-height: none;
-    mask-image: none;
-    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    scroll-snap-type: x proximity;
+    padding: 0 0 6px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+  .bk .bk-slot,
+  .bk .bk-skel {
+    scroll-snap-align: start;
+  }
+  /* Lighter painting while the page scrolls past */
+  .bk {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .bk-glow {
+    animation: none;
   }
 }
 @media (max-width: 760px) {
