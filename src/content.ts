@@ -6,9 +6,9 @@ export const site = {
   fullName: "Mian Sufyan Rauf",
   role: "Lead generation specialist",
   url: "https://sufyanrauf.com",
-  title: "Sufyan Rauf | Lead Generation, GoHighLevel CRM & Google Ads Specialist",
+  title: "Mian Sufyan Rauf | Google & Meta Ads, GoHighLevel CRM",
   description:
-    "Sufyan Rauf builds the system that turns ad clicks into booked calls and sales: Google and Meta ads, websites and funnels, GoHighLevel CRM and automated follow-up. 64+ companies across 7 countries.",
+    "Mian Sufyan Rauf is a lead generation specialist in Islamabad, Pakistan, helping businesses in the US, UK, Canada, Australia, the Netherlands and the UAE grow.",
   pitch: "I build the system that turns your ad clicks into customers.",
   headline: "Your ads are working. Your follow-up isn't.",
   subhead:
@@ -22,9 +22,13 @@ export const site = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/miansufyanrauf" },
     { label: "Upwork", href: "https://www.upwork.com/freelancers/~019454b48a20aefa4e" },
+    { label: "Instagram", href: "https://www.instagram.com/miansufyanrauf" },
+    { label: "Facebook", href: "https://www.facebook.com/miansufyanrauf" },
   ] as { label: string; href: string }[],
   upwork: "https://www.upwork.com/freelancers/~019454b48a20aefa4e",
   linkedin: "https://www.linkedin.com/in/miansufyanrauf",
+  instagram: "https://www.instagram.com/miansufyanrauf",
+  facebook: "https://www.facebook.com/miansufyanrauf",
 };
 
 // Every "book" button carries data-book: with JavaScript it opens the Cal.com popup,
