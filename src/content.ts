@@ -203,7 +203,7 @@ export const projects: Project[] = [
       "Rebuilt the workflows into a clean structure",
       "Rewrote SMS and email copy for the phone setter, DM setter and closer",
     ],
-    result: { big: "6,383", small: "leads captured through the CRM and organic funnels I built" },
+    result: { big: "6,798", small: "leads captured through the CRM and organic funnels I built" },
     before: [{ label: "Unmapped workflows", bad: true }],
     after: [{ label: "Workflow map" }, { label: "Clean structure" }, { label: "New setter and closer copy" }],
     tags: ["GoHighLevel", "Organic funnels", "Workflows", "SMS and email copy"],
