@@ -4343,7 +4343,7 @@ html:not(.js) .x-card-earn i {
   margin: clamp(50px, 8vh, 90px) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
 }
 .x .x-offer {
@@ -4393,6 +4393,9 @@ html:not(.js) .x-card-earn i {
 @media (max-width: 1023px) {
   .x-offers {
     grid-template-columns: 1fr 1fr;
+  }
+  .x-offers li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 560px) {
@@ -7067,3 +7070,377 @@ html:not(.js) .x-map-cc li {
   border-color: var(--amber);
   box-shadow: 0 0 0 4px rgba(255, 159, 46, 0.18);
 }
+
+/* ---------- Finding the services fast ---------- */
+/* top bar: direct links on desktop (phones use the menu) */
+.x .x-nav-link {
+  border-color: transparent;
+}
+.x .x-nav-link:hover {
+  border-color: var(--nf);
+}
+@media (max-width: 1023px) {
+  .x .x-nav-link {
+    display: none;
+  }
+}
+/* menu: every service one tap away */
+.x-menu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.x-menu-svcs {
+  list-style: none;
+  margin: 2px 0 12px 38px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: transform 0.9s var(--ease), opacity 0.6s;
+  transition-delay: calc(var(--i) * 60ms + 300ms);
+}
+.x-menu.is-open .x-menu-svcs {
+  opacity: 1;
+  transform: none;
+}
+.x-menu nav .x-menu-svcs a {
+  display: inline-block;
+  grid-template-columns: none;
+  line-height: 1.2;
+  font-weight: 400;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+  padding: 7px 11px;
+  border: 1px solid var(--hair);
+  border-radius: 99px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #cfcfcb;
+  transition: color 0.25s, border-color 0.25s;
+}
+.x-menu nav .x-menu-svcs a:hover,
+.x-menu nav .x-menu-svcs a:focus-visible {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.x-menu nav .x-menu-svcs .x-menu-svcs-all {
+  border-color: transparent;
+  color: var(--amber);
+}
+.x .x-menu-audit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: var(--display);
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+/* homepage service cards: say where each one leads */
+.x-scard .x-scard-go {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  max-width: none;
+}
+.x-scard-go a {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding: 4px 0;
+}
+.x-scard-go a span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+.x-scard-go a:hover span {
+  transform: translateX(4px);
+}
+.x .x-svc-all {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hair);
+  color: var(--amber);
+  pointer-events: auto;
+  transition: color 0.25s;
+}
+.x .x-svc-all:hover,
+.x .x-svc-all:focus-visible {
+  color: #fff;
+}
+@media (pointer: coarse) {
+  .x-scard-go a {
+    padding: 10px 0;
+  }
+}
+
+/* ---------- Free audit form ---------- */
+.x-af-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 5vw, 80px);
+  margin-top: clamp(40px, 7vh, 80px);
+  padding-top: clamp(32px, 5vh, 56px);
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 90px;
+}
+.x-af-intro h3 {
+  margin: 14px 0 12px;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.x-af-intro p {
+  margin: 0;
+  color: #b9babe;
+  max-width: 40ch;
+}
+.x-af {
+  scroll-margin-top: 100px;
+  position: relative;
+  z-index: 2;
+}
+.x-af-wants {
+  border: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.x-af-wants legend {
+  margin-bottom: 12px;
+  color: var(--dim);
+}
+.x-af-wants label {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+.x-af-wants label:hover {
+  border-color: rgba(255, 159, 46, 0.5);
+}
+.x-af-wants label.is-on {
+  border-color: var(--amber);
+  background: rgba(255, 159, 46, 0.07);
+}
+.x-af-wants input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.x-af-wants input:focus-visible + .x-af-box {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.x-af-box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.6;
+  position: relative;
+}
+.x-af-wants label.is-on .x-af-box {
+  opacity: 1;
+  border-color: var(--amber);
+  background: var(--amber);
+}
+.x-af-wants label.is-on .x-af-box::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8px;
+  border: solid #0a0a0a;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+.x-af-wants b {
+  display: block;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.x-af-wants em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0.65;
+}
+.x-af-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+.x-af-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.x-af-grid .x-mono {
+  color: var(--dim);
+}
+.x-af-wide {
+  grid-column: 1 / -1;
+}
+.x-af input:not([type="checkbox"]),
+.x-af textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.x-af textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.x-af input:not([type="checkbox"]):focus,
+.x-af textarea:focus {
+  border-color: var(--amber);
+  background: rgba(255, 159, 46, 0.05);
+}
+.x-af .x-af-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.x-af-foot {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.x-af-foot .x-hero-btn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.x-af-foot .x-hero-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.x-af-foot .x-hero-btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.x-af-note {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.65;
+  max-width: 36ch;
+}
+.x-af-msg {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--amber);
+  font-size: 14.5px;
+}
+.x-af-msg a {
+  color: var(--amber);
+  text-decoration: underline;
+}
+.x-af-done {
+  padding: 28px;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  background: rgba(255, 159, 46, 0.06);
+}
+.x-af-done h3 {
+  margin: 8px 0 10px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.x-af-done p {
+  margin: 0;
+  opacity: 0.8;
+}
+.x-af-k {
+  color: var(--amber);
+}
+/* light version, inside a reading page */
+.x-af-light {
+  color: var(--ink);
+}
+.x-af-light .x-af-wants label,
+.x-af-light input:not([type="checkbox"]),
+.x-af-light textarea {
+  border-color: var(--hair-d);
+  background: rgba(255, 255, 255, 0.55);
+}
+.x-af-light .x-af-grid .x-mono,
+.x-af-light .x-af-wants legend {
+  color: var(--ink-dim);
+}
+.x-af-light .x-af-wants label.is-on {
+  background: rgba(255, 159, 46, 0.1);
+}
+.x-af-light .x-af-foot .x-hero-btn {
+  background: #111214;
+  color: #f2f2ee;
+}
+.x-af-doc {
+  margin: 0 0 56px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--hair-d);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.x-af-doc .x-af-wants em {
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .x-af-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .x-af-grid {
+    grid-template-columns: 1fr;
+  }
+  .x-af-foot .x-hero-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.x-af { scroll-margin-top: 110px; } /* af */
+@media (min-width: 1024px) { .x-svc-foot { justify-content: flex-end; gap: 48px; } }

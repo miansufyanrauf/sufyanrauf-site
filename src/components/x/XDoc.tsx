@@ -204,6 +204,7 @@ export function XDoc({
   photo,
   visual,
   intro,
+  cta,
 }: {
   crumbs: Crumb[];
   eyebrow: string;
@@ -222,6 +223,8 @@ export function XDoc({
   visual?: string;
   /* a short band between the hero and the reading chapter */
   intro?: React.ReactNode;
+  /* replaces the hero's booking button, e.g. a jump to the page's own form */
+  cta?: { label: string; href: string };
 }) {
   const toc = sections.map((s) => ({ id: slugify(s.h2), h: s.h2 }));
   return (
@@ -237,10 +240,17 @@ export function XDoc({
             <p className="x-doc-lede"><Rich text={lede} /></p>
             {meta}
             <div className="x-doc-cta">
-              <a href={bookingHref} target="_blank" rel="noopener" data-book={book} className="x-hero-btn" data-x-mag>
-                <span>Book a free call</span>
-                <Arrow />
-              </a>
+              {cta ? (
+                <a href={cta.href} className="x-hero-btn" data-x-mag>
+                  <span>{cta.label}</span>
+                  <Arrow />
+                </a>
+              ) : (
+                <a href={bookingHref} target="_blank" rel="noopener" data-book={book} className="x-hero-btn" data-x-mag>
+                  <span>Book a free call</span>
+                  <Arrow />
+                </a>
+              )}
               <Line href="/#work">See the case studies</Line>
             </div>
           </div>

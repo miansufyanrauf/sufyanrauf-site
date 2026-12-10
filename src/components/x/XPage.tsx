@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import { bookingHref, brands, builds, credentials, faq, site, videoTestimonials } from "@/content";
 import { Clock, VisitorTime } from "@/components/Clock";
 import { Booker } from "@/components/booking/Booker";
 import { ConsultViz } from "@/components/x/ConsultViz";
+import { AuditForm } from "@/components/x/AuditForm";
 import { countryNames, countrySlugs, serviceNames, serviceSlugs } from "@/seo/routes";
 
 /*
@@ -53,6 +55,8 @@ export function Nav() {
           <span className="x-logo-name"><span>Sufyan Rauf</span><span aria-hidden="true">Sufyan Rauf</span></span>
         </a>
         <div className="x-nav-r">
+          <a href="/services" className="x-pill x-nav-link" data-x-mag>Services</a>
+          <a href="/free-audit" className="x-pill x-nav-link" data-x-mag>Free audit</a>
           <a href={bookingHref} target="_blank" rel="noopener" data-book="x_nav" className="x-pill x-pill-solid" data-x-mag>Let&apos;s talk</a>
           <button type="button" className="x-pill" data-x-menu-btn data-x-mag aria-expanded="false" aria-controls="x-menu">
             <span>Menu</span><i aria-hidden="true" />
@@ -60,18 +64,27 @@ export function Nav() {
         </div>
       </header>
       <div className="x-menu-veil" data-x-menu-veil aria-hidden="true" />
-      <div id="x-menu" className="x-menu" data-x-menu hidden>
+      <div id="x-menu" className="x-menu" data-x-menu hidden data-lenis-prevent>
         <nav aria-label="Main">
           {menuItems.map(([t, h, d], i) => (
-            <a key={t} href={`/${h}`} data-x-menu-link style={css({ "--i": i })}>
-              <sup>0{i + 1}</sup>
-              <span className="x-menu-t">{t}</span>
-              <em>{d}</em>
-            </a>
+            <Fragment key={t}>
+              <a href={`/${h}`} data-x-menu-link style={css({ "--i": i })}>
+                <sup>0{i + 1}</sup>
+                <span className="x-menu-t">{t}</span>
+                <em>{d}</em>
+              </a>
+              {t === "Services" && (
+                <ul className="x-menu-svcs" aria-label="All services" style={css({ "--i": i })}>
+                  {serviceSlugs.map((s) => <li key={s}><a href={`/services/${s}`}>{serviceNames[s]}</a></li>)}
+                  <li><a href="/services" className="x-menu-svcs-all">All services →</a></li>
+                </ul>
+              )}
+            </Fragment>
           ))}
         </nav>
         <div className="x-menu-foot">
           <a href={bookingHref} target="_blank" rel="noopener" data-book="x_menu" className="x-menu-book">Book a free call <Arrow /></a>
+          <a href="/free-audit" className="x-menu-audit">Get a free audit <Arrow /></a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.city} · <Clock zone={site.timeZone} /></span>
         </div>
@@ -370,13 +383,13 @@ function Testimonials() {
 }
 
 /* ---------- 6. Services: the six words break, the core appears, cards orbit ---------- */
-const services: { h: string; p: string; ic: string; href?: string }[] = [
-  { h: "Ads that ring", p: "Google and Meta ads aimed at people ready to buy now, tracked all the way to the sale.", ic: "ads" },
-  { h: "Websites that convert", p: "Fast pages and funnels that say one thing clearly, with a form that actually delivers.", ic: "web" },
-  { h: "A CRM that never forgets", p: "GoHighLevel set up properly: one pipeline, every lead, every stage, nothing lost in an inbox.", ic: "crm" },
-  { h: "Follow-up in seconds", p: "Instant text and email, AI chat and DM replies, day or night, so the lead talks to you first.", ic: "auto" },
-  { h: "AI that works while you sleep", p: "AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools built into your workflow.", ic: "ai" },
-  { h: "Know exactly what to fix next", p: "I show your team how to get more leads and run them efficiently with the right CRM, automation and AI, then guide you while you do it.", ic: "consult", href: "/services/growth-systems-consulting" },
+const services: { h: string; p: string; ic: string; href?: string; go: [string, string][] }[] = [
+  { h: "Ads that ring", p: "Google and Meta ads aimed at people ready to buy now, tracked all the way to the sale.", ic: "ads", go: [["Google Ads", "/services/google-ads"], ["Meta Ads", "/services/meta-ads"]] },
+  { h: "Websites that convert", p: "Fast pages and funnels that say one thing clearly, with a form that actually delivers.", ic: "web", go: [["Websites", "/services/websites"]] },
+  { h: "A CRM that never forgets", p: "GoHighLevel set up properly: one pipeline, every lead, every stage, nothing lost in an inbox.", ic: "crm", go: [["GoHighLevel CRM", "/services/gohighlevel"]] },
+  { h: "Follow-up in seconds", p: "Instant text and email, AI chat and DM replies, day or night, so the lead talks to you first.", ic: "auto", go: [["Automation", "/services/automation"]] },
+  { h: "AI that works while you sleep", p: "AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools built into your workflow.", ic: "ai", go: [["AI Solutions", "/services/ai-solutions"]] },
+  { h: "Know exactly what to fix next", p: "I show your team how to get more leads and run them efficiently with the right CRM, automation and AI, then guide you while you do it.", ic: "consult", href: "/services/growth-systems-consulting", go: [["Consulting", "/services/growth-systems-consulting"]] },
 ];
 
 function Icon({ k }: { k: string }) {
@@ -396,7 +409,7 @@ function Services() {
   return (
     <section id="services" className="x-svc x-dark" aria-labelledby="x-svc-title" data-x-svc>
       <div className="x-svc-stage" data-x-svc-stage>
-        <Mono className="x-svc-label">Services</Mono>
+        <Mono className="x-svc-label">Services<a href="/services" className="x-svc-all">See all {serviceSlugs.length} services →</a></Mono>
         <canvas className="x-core" data-x-core aria-hidden="true" />
         <h2 id="x-svc-title" className="x-svc-words" data-x-svc-words>
           {words.map((w) => (
@@ -407,8 +420,9 @@ function Services() {
           {services.map((s, i) => (
             <li key={s.h} className="x-scard" style={css({ "--i": i })}>
               <div>
-                <h3>{s.href ? <a href={s.href}>{s.h}</a> : s.h}</h3>
+                <h3><a href={s.go[0][1]}>{s.h}</a></h3>
                 <p>{s.p}</p>
+                <p className="x-scard-go">{s.go.map(([t, h]) => <a key={h} href={h}>{t} <span aria-hidden="true">→</span></a>)}</p>
               </div>
               {s.ic === "consult" ? <ConsultViz /> : <Icon k={s.ic} />}
             </li>
@@ -741,10 +755,11 @@ function Faq() {
 
 /* ---------- 10. Contact ---------- */
 const offers = [
-  { t: "Free lead-leak audit", b: "Your ads, site, forms and follow-up checked. You get the list of where buyers slip away." },
-  { t: "Free website mockup", b: "A homepage mockup that shows how your site could turn more visits into enquiries." },
-  { t: "Free CRM review", b: "Your pipeline reviewed stage by stage, with what to fix so no lead sits untouched." },
-  { t: "Free automation plan", b: "Which follow-ups to automate first, what they should say and when they should go out." },
+  { k: "audit", t: "Free lead-leak audit", b: "Your ads, site, forms and follow-up checked. You get the list of where buyers slip away." },
+  { k: "mockup", t: "Free website mockup", b: "A homepage mockup that shows how your site could turn more visits into enquiries." },
+  { k: "flow", t: "Free lead-flow map", b: "A flowchart of how every enquiry should move through your business, from first click to booked call." },
+  { k: "crm", t: "Free CRM review", b: "Your pipeline reviewed stage by stage, with what to fix so no lead sits untouched." },
+  { k: "auto", t: "Free automation plan", b: "Which follow-ups to automate first, what they should say and when they should go out." },
 ];
 function Contact() {
   return (
@@ -764,7 +779,7 @@ function Contact() {
       <ol className="x-offers" data-x-cards>
         {offers.map((o, i) => (
           <li key={o.t} style={css({ "--i": i })}>
-            <a href={bookingHref} target="_blank" rel="noopener" data-book={`x_offer_${i}`} className="x-offer">
+            <a href="#free-audit" data-offer={o.k} className="x-offer">
               <span className="x-offer-no">0{i + 1}</span>
               <h3>{o.t}</h3>
               <p>{o.b}</p>
@@ -773,6 +788,14 @@ function Contact() {
           </li>
         ))}
       </ol>
+      <div className="x-af-wrap">
+        <div className="x-af-intro">
+          <Mono className="x-dim">Claim yours</Mono>
+          <h3>Tell me about your business. I&apos;ll do the digging.</h3>
+          <p>Send your website and a few details. I&apos;ll go through it properly and email you what you picked, with no call needed unless you want one.</p>
+        </div>
+        <AuditForm />
+      </div>
       <div className="x-ct-grid">
         <div className="x-ct-links">
           <Line href={bookingHref} book="x_contact">Book a free call</Line>
@@ -789,7 +812,7 @@ function Contact() {
             <a href={site.upwork} target="_blank" rel="me noopener">Upwork</a>
           </span>
         </div>
-        <p className="x-ct-offer">Pick one on the call, or ask for all four. You keep everything I send, even if we never work together.</p>
+        <p className="x-ct-offer">Pick one, or ask for all five. You keep everything I send, even if we never work together.</p>
       </div>
       <div className="x-cal" id="book-call" data-x-cursor="">
         <div className="x-cal-head">
