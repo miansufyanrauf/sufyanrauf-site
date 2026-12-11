@@ -231,7 +231,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "Before any new ad spend, I run the free lead-leak check: where your enquiries come from today, whether every form and phone number actually reaches someone, and how long a new lead waits for a reply. In my experience the first fixes are rarely glamorous. A form that fails quietly, a voicemail nobody returns, or a CRM nobody opens will cost more than a weak ad ever will.",
+              "Before any new ad spend, I run the free lead-leak audit: where your enquiries come from today, whether every form and phone number actually reaches someone, and how long a new lead waits for a reply. In my experience the first fixes are rarely glamorous. A form that fails quietly, a voicemail nobody returns, or a CRM nobody opens will cost more than a weak ad ever will.",
           },
         ],
       },
@@ -351,7 +351,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "Each of these is cheaper to fix than buying more clicks, which is why the free lead-leak check comes first.",
+              "Each of these is cheaper to fix than buying more clicks, which is why the free lead-leak audit comes first.",
           },
         ],
       },
@@ -379,7 +379,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "Pay through Upwork if you prefer a platform in the middle, or settle an invoice via Wise or bank transfer. No retainer is needed to start the free lead-leak check. My background and certifications are on the [about page](/about).",
+              "Pay through Upwork if you prefer a platform in the middle, or settle an invoice via Wise or bank transfer. No retainer is needed to start the free lead-leak audit. My background and certifications are on the [about page](/about).",
           },
         ],
       },
@@ -479,7 +479,7 @@ export const locations: LocationPage[] = [
           {
             t: "steps",
             items: [
-              { name: "Lead-leak check", body: "Free. I test your forms and phone paths and look at how fast enquiries get a reply. At Monash, this is the step that found the broken form." },
+              { name: "Lead-leak audit", body: "Free. I test your forms and phone paths and look at how fast enquiries get a reply. At Monash, this is the step that found the broken form." },
               { name: "Audit and plan", body: "Ads, site, CRM and follow-up reviewed, with a short list of what to fix first and why." },
               { name: "Build and launch", body: "Campaigns, pages, the GoHighLevel pipeline and the automations, tested with real enquiries before they go live." },
               { name: "Report and improve", body: "A lead report every week, and changes based on which enquiries became jobs, not which ads got clicks." },
@@ -624,7 +624,7 @@ export const locations: LocationPage[] = [
           {
             t: "ol",
             items: [
-              "Free lead-leak check: I look at where your enquiries come from today and where they slip away, from the ad to the first reply.",
+              "Free lead-leak audit: I look at where your enquiries come from today and where they slip away, from the ad to the first reply.",
               "Audit and plan: a short written plan covering ads, site, forms, CRM and follow-up, ranked by what will save the most enquiries first.",
               "Build and launch: campaigns, Dutch or English landing pages, the GoHighLevel pipeline and automations, all tested with real submissions.",
               "Report and improve: a weekly report showing what came in, what it cost and where each lead ended up, followed by changes based on actual sales.",
@@ -765,7 +765,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "UAE businesses often spend well on ads and then lose the lead in the hand-off. The patterns I check for in the free lead-leak check:",
+              "UAE businesses often spend well on ads and then lose the lead in the hand-off. The patterns I check for in the free lead-leak audit:",
           },
           {
             t: "ul",
@@ -922,7 +922,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "If you're not sure where you fit, the free lead-leak check is the place to begin. I'll show you where enquiries are slipping away now, and you keep the plan either way.",
+              "If you're not sure where you fit, the free lead-leak audit is the place to begin. I'll show you where enquiries are slipping away now, and you keep the plan either way.",
           },
           {
             t: "p",
@@ -981,7 +981,7 @@ export const locations: LocationPage[] = [
       },
       {
         q: "Should a Pakistani business use Meta Ads or Google Ads?",
-        a: "Meta Ads are a sensible first test for many consumer offers. Google Ads work well for urgent or high-value searches. The free lead-leak check tells us which fits you.",
+        a: "Meta Ads are a sensible first test for many consumer offers. Google Ads work well for urgent or high-value searches. The free lead-leak audit tells us which fits you.",
       },
       {
         q: "Is GoHighLevel worth it for a business in Pakistan?",
@@ -1118,7 +1118,7 @@ export const locations: LocationPage[] = [
       },
       {
         q: "Can you check if my website form is actually sending enquiries?",
-        a: "Yes, that's part of the free lead-leak check. It's how the Monash Demolition problem was found.",
+        a: "Yes, that's part of the free lead-leak audit. It's how the Monash Demolition problem was found.",
       },
     ],
   },

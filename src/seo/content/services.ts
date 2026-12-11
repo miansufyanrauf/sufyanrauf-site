@@ -74,7 +74,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "I look at where your enquiries come from today and where they slip away: the ads, the page, the form, and what happens after someone submits it.",
               },
               {
@@ -223,7 +223,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "I look at where your leads come from now and what happens to a Facebook or Instagram lead after they submit. Often the gap is the first hour.",
               },
               {
@@ -372,7 +372,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "I trace how enquiries enter your business today and where they stop: forms that don't post, leads stuck in a stage, messages that never send.",
               },
               {
@@ -521,7 +521,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "I follow a test lead through your business: what it receives, how long it waits, where it stops. That usually shows the biggest gap in minutes.",
               },
               {
@@ -965,7 +965,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "I test your current site as a customer would, on a phone first: how quickly the offer is clear, whether the form works and where the enquiry actually goes.",
               },
               {
@@ -1114,7 +1114,7 @@ export const services: ServicePage[] = [
             t: "steps",
             items: [
               {
-                name: "Lead-leak check (free)",
+                name: "Lead-leak audit (free)",
                 body: "Where your enquiries come from today and where they slip away. You get the list, and you keep it even if we never work together.",
               },
               {
@@ -1175,7 +1175,7 @@ export const services: ServicePage[] = [
       },
       {
         q: "Do I have to use every part of the system?",
-        a: "No. Some clients need the whole chain and some only need one weak link fixed. The free lead-leak check shows which part is costing you the most, and we start there.",
+        a: "No. Some clients need the whole chain and some only need one weak link fixed. The free lead-leak audit shows which part is costing you the most, and we start there.",
       },
       {
         q: "Do you guarantee a number of leads?",
@@ -1191,7 +1191,7 @@ export const services: ServicePage[] = [
       },
       {
         q: "How do I get started?",
-        a: "Book the free 15-minute website and leads call through [the booking calendar on my homepage](/#book-call). We'll talk through where your enquiries come from and I'll start the free lead-leak check.",
+        a: "Book the free 15-minute website and leads call through [the booking calendar on my homepage](/#book-call). We'll talk through where your enquiries come from and I'll start the free lead-leak audit.",
       },
     ],
     cases: ["monash-demolition", "forge-demolition", "smog-king", "excelerate-you", "done-by-one"],

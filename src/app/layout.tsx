@@ -48,6 +48,11 @@ export const metadata: Metadata = {
   title: { absolute: site.title },
   description: site.description,
   applicationName: site.fullName,
+  // Search Console and Bing Webmaster Tools: paste the verification code into Vercel env, no code change needed.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   authors: [{ name: site.fullName, url: `${site.url}/about` }],
   creator: site.fullName,
   publisher: site.fullName,

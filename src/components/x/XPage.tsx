@@ -135,7 +135,7 @@ function Hero() {
         <a href={bookingHref} target="_blank" rel="noopener" data-book="x_hero" className="x-hero-btn" data-x-mag>
           <span>Book a free call</span><Arrow />
         </a>
-        <a href="#work" className="x-hero-sub">See the work</a>
+        <a href="#work" className="x-hero-sub">See the results</a>
       </div>
       <div className="x-hero-proofs" data-x-proofs>
         {heroProofs.map((h, i) => (
@@ -392,7 +392,7 @@ const services: { h: string; p: string; ic: string; href?: string; go: [string, 
   { h: "A CRM that never forgets", p: "GoHighLevel set up properly: one pipeline, every lead, every stage, nothing lost in an inbox.", ic: "crm", go: [["GoHighLevel CRM", "/services/gohighlevel"]] },
   { h: "Follow-up in seconds", p: "Instant text and email, AI chat and DM replies, day or night, so the lead talks to you first.", ic: "auto", go: [["Automation", "/services/automation"]] },
   { h: "AI that works while you sleep", p: "AI chat, voice and text-back agents that answer every lead in seconds, qualify them and book the call, plus custom AI tools built into your workflow.", ic: "ai", go: [["AI Solutions", "/services/ai-solutions"]] },
-  { h: "Know exactly what to fix next", p: "I show your team how to get more leads and run them efficiently with the right CRM, automation and AI, then guide you while you do it.", ic: "consult", href: "/services/growth-systems-consulting", go: [["Consulting", "/services/growth-systems-consulting"]] },
+  { h: "Know exactly what to fix next", p: "A clear plan for your ads, CRM, automation and AI, then I guide your team while they put it in place.", ic: "consult", href: "/services/growth-systems-consulting", go: [["Consulting", "/services/growth-systems-consulting"]] },
 ];
 
 function Icon({ k }: { k: string }) {
@@ -459,7 +459,7 @@ function Notes() {
     <section id="notes" className="x-notes x-light" aria-labelledby="x-notes-title" data-x-notes data-x-cursor="">
       <div className="x-notes-head">
         <h2 id="x-notes-title" className="x-h2" data-x-split>Every client, <em className="x-it">every niche</em></h2>
-        <p className="x-sub">Nine businesses, nine different markets.<br />What I actually did for each.</p>
+        <p className="x-sub">Nine businesses, eight markets.<br />What I actually did for each.</p>
       </div>
       <hr className="x-rule" />
       <div className="x-notes-body">
@@ -645,8 +645,8 @@ function Why() {
 
 /* ---------- Round 3: process, four cards that fan out on scroll (MWG-style) ---------- */
 const steps = [
-  { n: "Lead-leak check", tag: "Free", b: "We look at where your enquiries come from today and where they slip away. You leave with notes either way." },
-  { n: "Audit and plan", tag: "Plan", b: "I go through your ads, site, forms, CRM and follow-up, then show you what to fix first and why." },
+  { n: "Lead-leak audit", tag: "Free", b: "I check your ads, site, forms and follow-up and send you the list of where buyers slip away. You keep it either way." },
+  { n: "Plan the fix", tag: "Plan", b: "On a short call I show you what to fix first, what it is costing you now and what the work would involve." },
   { n: "Build and launch", tag: "Build", b: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end and tested with real enquiries." },
   { n: "Report and improve", tag: "Every week", b: "A lead report every week, and changes based on what actually turned into sales, not on clicks." },
 ];

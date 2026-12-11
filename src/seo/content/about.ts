@@ -59,7 +59,7 @@ export const about = {
         {
           t: "steps",
           items: [
-            { name: "Free lead-leak check", body: "Where your enquiries come from today, and where they slip away." },
+            { name: "Free lead-leak audit", body: "Where your enquiries come from today, and where they slip away." },
             { name: "Audit and plan", body: "Ads, site, forms, CRM and follow-up checked, with what to fix first and why. The [lead-leak audit guide](/guides/lead-leak-audit) shows what I look at." },
             { name: "Build and launch", body: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end and tested with real enquiries before anything goes live." },
             { name: "Report and improve", body: "A plain lead report every week: what came in, what it cost, where it went. Changes are based on what turned into sales, not clicks." },

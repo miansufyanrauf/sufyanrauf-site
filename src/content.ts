@@ -37,7 +37,7 @@ export const bookingHref = site.cal.url;
 
 export const offer = {
   cta: "Book a free call",
-  short: "Free lead-leak check",
+  short: "Free lead-leak audit",
   body: "Send me your website and I'll show you, on a short call, where your enquiries are getting lost and what to fix first. You keep the plan, even if we never work together.",
 };
 
@@ -283,10 +283,9 @@ export const services = [
 ];
 
 // A real sequence, so it is numbered on the page.
-// TODO(Sufyan): review the wording of these steps.
 export const process = [
-  { name: "Free lead-leak check", body: "We look at where your customers come from today and where they slip away." },
-  { name: "Audit and plan", body: "I check your ads, website, forms, CRM and follow-up, then show you what to fix first." },
+  { name: "Free lead-leak audit", body: "Your ads, site, forms and follow-up checked, and a list of where buyers slip away." },
+  { name: "Plan the fix", body: "I show you what to fix first, what it is costing you now and what the work would involve." },
   { name: "Build and launch", body: "Ads, pages, the GoHighLevel pipeline and the automations, connected end to end." },
   { name: "Report and improve", body: "A weekly lead report, and changes based on what actually turned into jobs." },
 ];
@@ -310,7 +309,7 @@ export const faq = [
     a: "Yes. I set up and run Google Ads and Meta Ads, and connect them to the website, the form and the CRM so every lead is tracked.",
   },
   {
-    q: "What happens on the free lead-leak check?",
+    q: "What happens on the free lead-leak audit?",
     a: "We look at your ads, your website and your follow-up together, and where leads drop off. You leave with a clear plan to grow, whether or not we work together.",
   },
 ];

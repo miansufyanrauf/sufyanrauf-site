@@ -174,15 +174,15 @@ export const guidesB: GuidePage[] = [
         ],
       },
       {
-        h2: "What do I get from a free lead-leak check?",
+        h2: "What do I get from a free lead-leak audit?",
         blocks: [
           {
             t: "p",
-            text: "I am Mian Sufyan Rauf, and the lead-leak check is the first step in how I work. I look at your ads, site, forms and follow-up, and you get a list of where buyers slip away. You keep that plan even if we never work together.",
+            text: "I am Mian Sufyan Rauf, and the lead-leak audit is the first step in how I work. I look at your ads, site, forms and follow-up, and you get a list of where buyers slip away. You keep that plan even if we never work together.",
           },
           {
             t: "p",
-            text: "If we do carry on, the next steps are a fuller audit and plan, then building and testing the fixes with real enquiries, then a plain weekly report of what came in, what it cost and where it went. You can [book a free lead-leak check](/#book-call) on a 15-minute call, or see how the whole system fits together on the [lead generation service page](/services/lead-generation).",
+            text: "If we do carry on, the next steps are a plan for the fix, then building and testing the fixes with real enquiries, then a plain weekly report of what came in, what it cost and where it went. You can [book a free lead-leak audit](/#book-call) on a 15-minute call, or see how the whole system fits together on the [lead generation service page](/services/lead-generation).",
           },
         ],
       },
@@ -399,7 +399,7 @@ export const guidesB: GuidePage[] = [
           },
           {
             t: "p",
-            text: "When the site itself needs rebuilding, I am Mian Sufyan Rauf and I build [websites and landing pages](/services/websites) that are designed around the enquiry, not around looking pretty. I also offer a free homepage mockup showing how your site could turn more visits into enquiries. If you would rather start with a list of what is broken, [book a free lead-leak check](/#book-call), or read [what a lead-leak audit checks](/guides/lead-leak-audit) to see the full checklist.",
+            text: "When the site itself needs rebuilding, I am Mian Sufyan Rauf and I build [websites and landing pages](/services/websites) that are designed around the enquiry, not around looking pretty. I also offer a free homepage mockup showing how your site could turn more visits into enquiries. If you would rather start with a list of what is broken, [book a free lead-leak audit](/#book-call), or read [what a lead-leak audit checks](/guides/lead-leak-audit) to see the full checklist.",
           },
         ],
       },
