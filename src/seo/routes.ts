@@ -48,7 +48,6 @@ export function allPaths(): string[] {
     ...industrySlugs.map((s) => `/industries/${s}`),
     "/locations",
     ...countrySlugs.map((s) => `/locations/${s}`),
-    "/locations/australia/melbourne",
     "/guides",
     ...guideSlugs.map((s) => `/guides/${s}`),
     ...caseSlugs.map((s) => `/work/${s}`),

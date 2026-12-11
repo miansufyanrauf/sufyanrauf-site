@@ -449,7 +449,7 @@ export const locations: LocationPage[] = [
           {
             t: "p",
             text:
-              "With the Graydots team I also worked on Raf Power, an Australian solar quote funnel. Both demolition clients are in Melbourne, which is why I have a separate page on [lead generation for Melbourne businesses](/locations/australia/melbourne).",
+              "With the Graydots team I also worked on Raf Power, an Australian solar quote funnel.",
           },
         ],
       },
@@ -990,135 +990,6 @@ export const locations: LocationPage[] = [
       {
         q: "How do Pakistani clients pay?",
         a: "Through Upwork, or by invoice paid via bank transfer or Wise.",
-      },
-    ],
-  },
-
-  // ───────────────────────────── Melbourne ─────────────────────────────
-  {
-    slug: "melbourne",
-    parent: "australia",
-    name: "Melbourne",
-    short: "Lead systems for Melbourne businesses, from Monash and Forge",
-    title: "Google Ads & GoHighLevel, Melbourne | Mian Sufyan Rauf",
-    description:
-      "Two Melbourne demolition firms get 90+ quote requests a month from systems Mian Sufyan Rauf built: Google Ads, GoHighLevel and instant follow-up.",
-    h1: "Google Ads, Meta Ads and GoHighLevel specialist for businesses in Melbourne",
-    eyebrow: "Location · Melbourne",
-    lede:
-      "Melbourne is the one city with its own page, because two of my clients are here and the results are public. I'm Mian Sufyan Rauf: I built the lead systems for Monash Demolition and Forge Demolition, which bring in 90+ quote requests a month between them from Google Ads alone.",
-    cases: ["monash-demolition", "forge-demolition"],
-    services: ["google-ads", "gohighlevel", "automation"],
-    sections: [
-      {
-        h2: "Monash Demolition: the form that never sent",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Monash Demolition, in the Melbourne area, had a website form that looked perfectly normal. Visitors filled it in, pressed send, and saw nothing wrong. But a broken reCAPTCHA meant the enquiries never arrived. Jobs were being lost and nobody knew.",
-          },
-          {
-            t: "steps",
-            items: [
-              { name: "Found the leak", body: "I tested the form end to end, traced the failure to the reCAPTCHA and fixed it." },
-              { name: "Connected it", body: "The form now posts straight into GoHighLevel by webhook, so no enquiry depends on someone checking an inbox." },
-              { name: "Brought in demand", body: "I set up and run the Google Ads campaigns that every lead now comes from." },
-              { name: "Reported it", body: "A Monday lead report shows what came in the week before." },
-            ],
-          },
-          {
-            t: "p",
-            text:
-              "The result is around 34 quote requests and calls a month. The full story is in the [Monash Demolition case study](/work/monash-demolition).",
-          },
-        ],
-      },
-      {
-        h2: "Forge Demolition: built from scratch",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Forge Demolition, also in Melbourne, needed the whole system. I set up Google Ads to bring in quote requests, a GoHighLevel pipeline that tracks every one from first contact onwards, and automated follow-up for each new lead so nobody goes cold while the team is on site. It now brings in 60 quote requests a month, again from Google Ads alone. See the [Forge Demolition case study](/work/forge-demolition).",
-          },
-        ],
-      },
-      {
-        h2: "What the two systems have in common",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Neither result came from clever ads alone. In both cases the work started by checking that every enquiry could actually reach the business, then making sure each one was answered and tracked. Google Ads only got more budget once the path behind them held up. Both owners also get a plain report, so they can see which weeks were busy and why, without logging in to anything.",
-          },
-        ],
-      },
-      {
-        h2: "What I'd build for other Melbourne businesses",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Demolition is where the proof is, but the pattern suits any Melbourne business that wins work through quotes: builders, landscapers, plumbers, electricians, removalists, cleaners, solar installers, clinics and professional firms. The parts are the same:",
-          },
-          {
-            t: "ul",
-            items: [
-              "[Google Ads campaigns](/services/google-ads) targeted to the suburbs you actually service, so you're not paying for clicks from across the state.",
-              "Forms and calls tested with real submissions, then fed into a [GoHighLevel pipeline](/services/gohighlevel).",
-              "An instant SMS and email to every new enquiry, plus reminders if they don't book. That's the [follow-up automation](/services/automation).",
-              "A weekly report in plain English, judged by quotes and jobs, not clicks.",
-            ],
-          },
-          {
-            t: "p",
-            text:
-              "If you're elsewhere in the country, the wider [Australia page](/locations/australia) covers the other states.",
-          },
-        ],
-      },
-      {
-        h2: "Melbourne and Islamabad clocks",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Melbourne is on AEST, UTC+10, and switches to AEDT, UTC+11, from the first Sunday in October to the first Sunday in April. Islamabad stays on UTC+5. Melbourne is therefore 5 hours ahead of me in winter and 6 hours ahead in summer, per [timeanddate.com's Melbourne page](https://www.timeanddate.com/time/zone/australia/melbourne). A 3pm call in Melbourne in February is 9am in Islamabad. The booking calendar shows 15-minute slots across almost the whole day in Melbourne time, and the automations answer leads overnight.",
-          },
-        ],
-      },
-      {
-        h2: "Areas I work with",
-        blocks: [
-          {
-            t: "p",
-            text:
-              "Everything is built remotely, so I can work with a business anywhere in Melbourne and the surrounding region. Both of my Australian case studies, Monash Demolition and Forge Demolition, are Melbourne businesses, so I know how local search and Google Ads behave for trades that serve the city.",
-          },
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Are Monash Demolition and Forge Demolition real Melbourne clients?",
-        a: "Yes. Both are Melbourne demolition companies I built lead systems for, and both case studies are on this site.",
-      },
-      {
-        q: "Can you target only certain Melbourne suburbs?",
-        a: "Yes. Google Ads can be limited to the areas you service, so you don't pay for clicks from customers you can't reach.",
-      },
-      {
-        q: "Do you work with Melbourne businesses outside demolition?",
-        a: "Yes. Any business that lives on quote requests and calls can use the same system.",
-      },
-      {
-        q: "What's the time difference between Melbourne and Islamabad?",
-        a: "Melbourne is 5 hours ahead during AEST and 6 hours ahead during daylight saving (AEDT).",
-      },
-      {
-        q: "Can you check if my website form is actually sending enquiries?",
-        a: "Yes, that's part of the free lead-leak audit. It's how the Monash Demolition problem was found.",
       },
     ],
   },

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       { source: "/preview", destination: "/", permanent: true },
       { source: "/preview/work/:slug", destination: "/work/:slug", permanent: true },
       { source: "/work/forged-demolition", destination: "/work/forge-demolition", permanent: true },
+      { source: "/locations/australia/melbourne", destination: "/locations/australia", permanent: true },
     ];
   },
   async headers() {

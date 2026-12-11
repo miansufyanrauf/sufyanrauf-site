@@ -474,7 +474,7 @@ export const industries: IndustryPage[] = [
           {
             t: "p",
             text:
-              "Forge Demolition, Melbourne. Set up from scratch: Google Ads bringing in quote requests, a GoHighLevel pipeline tracking every one, and automated follow-up for each new lead so none goes cold. Result: 60 quote requests a month from Google Ads alone. See [the Forge Demolition case study](/work/forge-demolition), or my page on [lead generation in Melbourne](/locations/australia/melbourne).",
+              "Forge Demolition, Melbourne. Set up from scratch: Google Ads bringing in quote requests, a GoHighLevel pipeline tracking every one, and automated follow-up for each new lead so none goes cold. Result: 60 quote requests a month from Google Ads alone. See [the Forge Demolition case study](/work/forge-demolition), or my page on [lead generation in Australia](/locations/australia).",
           },
           {
             t: "note",

@@ -844,7 +844,6 @@ export function Foot() {
           <p className="x-mono x-dim">Where I work</p>
           <ul>
             {countrySlugs.map((s) => <li key={s}><a href={`/locations/${s}`}>{countryNames[s]}</a></li>)}
-            <li><a href="/locations/australia/melbourne">Melbourne</a></li>
           </ul>
         </div>
         <div>
