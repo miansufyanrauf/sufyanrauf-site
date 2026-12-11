@@ -324,7 +324,9 @@ function Work() {
         <div className="x-work-intro">
           <h2 id="x-work-title" className="x-h2" data-x-blur>Selected work &amp; results</h2>
           <Mono className="x-work-hint">Twelve projects · Eleven niches</Mono>
+          <Mono className="x-swipe-hint" aria-hidden="true">Swipe to see all 12 →</Mono>
         </div>
+        <div className="x-work-row">
         {work.map((w) => (
           <article key={w.key} className="x-wcard" data-x-cursor={w.href ? "View" : ""} style={css({ "--ac": w.ac })}>
             {w.href ? (
@@ -340,6 +342,7 @@ function Work() {
             </div>
           </article>
         ))}
+        </div>
         <div className="x-work-end">
           <p>Coaching, retail, SaaS, solar, real estate. The niche changes. The system doesn&apos;t.</p>
           <Line href="#contact">Get a free mockup</Line>
