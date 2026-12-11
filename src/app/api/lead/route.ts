@@ -84,47 +84,42 @@ export async function POST(req: Request) {
 
 type Rec = Record<string, string>;
 
-// New-lead alerts. Each one is optional and switches on with its environment variable:
-// - LEAD_NTFY_TOPIC: a push to the ntfy app on your phone (topic = a long random name only you know).
-//   Carries name, business and what they asked for, never their email or phone.
-// - RESEND_API_KEY + LEAD_ALERT_TO: an email with the full request (LEAD_ALERT_FROM once a domain is verified in Resend).
+// New-lead alert: an email with the full request, sent through Resend (free plan) once RESEND_API_KEY is set.
+// To defaults to hello@sufyanrauf.com (LEAD_ALERT_TO overrides it). From must be an address on a domain verified
+// in Resend (LEAD_ALERT_FROM overrides the default). The lead is already saved in /leads before this runs,
+// so a failed email never loses a lead.
 async function alert(l: Rec) {
-  const how = l.cta || l.page || "";
-  const src = [l.first_ref && l.first_ref !== "direct" ? l.first_ref : "", l.first_utm || [l.utm_source, l.utm_campaign].filter(Boolean).join(" / ")].filter(Boolean).join(", ");
-  const jobs: Promise<unknown>[] = [];
-  const topic = process.env.LEAD_NTFY_TOPIC;
-  if (topic) {
-    const body = [`${l.name}, ${l.business}`, l.website, `Wants: ${l.wants || "-"}`, how && `Via: ${how}`, src && `Source: ${src}`].filter(Boolean).join("\n");
-    jobs.push(fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-      method: "POST",
-      headers: { Title: "New free audit request", Priority: "high", Tags: "rotating_light", Click: "https://sufyanrauf.com/leads" },
-      body,
-      signal: AbortSignal.timeout(6000),
-    }));
-  }
-  const key = process.env.RESEND_API_KEY, to = process.env.LEAD_ALERT_TO;
-  if (key && to) {
-    const rows: [string, string][] = [
-      ["Name", l.name], ["Business", l.business], ["Website", l.website], ["Email", l.email], ["Phone", l.phone],
-      ["Wants", l.wants], ["Message", l.message], ["Clicked", l.cta], ["Sent from", l.page],
-      ["First visit", [l.first_landing, l.first_ref && `via ${l.first_ref}`, l.first_utm && `(${l.first_utm})`].filter(Boolean).join(" ")],
-      ["This visit", [l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(" / ")], ["Pages", l.trail],
-      ["Location", [l.city, l.country].filter(Boolean).join(", ")], ["When", l.at],
-    ];
-    const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-    const html = `<table cellpadding="6" style="font:14px system-ui,sans-serif;border-collapse:collapse">${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td style="color:#777;vertical-align:top">${k}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table><p style="font:13px system-ui,sans-serif;color:#777">Reply within 24 hours: the site promised it.</p>`;
-    jobs.push(fetch("https://api.resend.com/emails", {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const to = (process.env.LEAD_ALERT_TO || "hello@sufyanrauf.com").split(",").map((x) => x.trim()).filter(Boolean);
+  const rows: [string, string][] = [
+    ["Name", l.name], ["Email", l.email], ["Phone", l.phone], ["Business", l.business], ["Website", l.website],
+    ["Wants", l.wants], ["Ad spend", l.spend], ["Message", l.message], ["Form", l.form],
+    ["Sent from page", l.page], ["Button clicked", l.cta],
+    ["UTM (this visit)", [l.utm_source && `source=${l.utm_source}`, l.utm_medium && `medium=${l.utm_medium}`, l.utm_campaign && `campaign=${l.utm_campaign}`].filter(Boolean).join(" ")],
+    ["First visit", [l.first_landing, l.first_ref && `via ${l.first_ref}`, l.first_utm && `(${l.first_utm})`, l.first_at && `on ${l.first_at.slice(0, 10)}`].filter(Boolean).join(" ")],
+    ["Pages viewed", l.trail], ["Location", [l.city, l.country].filter(Boolean).join(", ")], ["Received", l.at],
+  ];
+  const filled = rows.filter(([, v]) => v);
+  const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const html = `<table cellpadding="6" style="font:14px system-ui,sans-serif;border-collapse:collapse">${filled.map(([k, v]) => `<tr><td style="color:#777;vertical-align:top;white-space:nowrap">${k}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table><p style="font:13px system-ui,sans-serif;color:#777">Reply to this email to answer the lead directly. All leads: https://sufyanrauf.com/leads</p>`;
+  const text = filled.map(([k, v]) => `${k}: ${v}`).join("\n") + "\n\nAll leads: https://sufyanrauf.com/leads";
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.LEAD_ALERT_FROM || "sufyanrauf.com <onboarding@resend.dev>",
-        to: to.split(",").map((x) => x.trim()),
+        from: process.env.LEAD_ALERT_FROM || "Website leads <leads@sufyanrauf.com>",
+        to,
         reply_to: l.email,
-        subject: `New audit request: ${l.business || l.name}${l.wants ? ` (${l.wants})` : ""}`,
+        subject: `New lead: ${l.name}`.slice(0, 150),
         html,
+        text,
       }),
       signal: AbortSignal.timeout(8000),
-    }));
+    });
+    if (!r.ok) console.error("lead email failed", r.status, (await r.text()).slice(0, 300));
+  } catch (e) {
+    console.error("lead email failed", e);
   }
-  await Promise.allSettled(jobs);
 }

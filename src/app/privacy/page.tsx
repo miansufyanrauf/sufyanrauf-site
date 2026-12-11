@@ -44,7 +44,7 @@ const sections: Section[] = [
         t: "ul",
         items: [
           "The site and the form submissions are hosted by Vercel. Submissions are stored in a private Vercel storage area in the United States that only I can open.",
-          "When a request arrives I get an alert: a phone notification with your name, business and what you asked for (sent through the ntfy service), and an email with your full request.",
+          "When a request arrives I get an email with your full request, sent through the Resend email service.",
           "Bookings are stored by Cal.com, and calls take place on Google Meet.",
         ],
       },
