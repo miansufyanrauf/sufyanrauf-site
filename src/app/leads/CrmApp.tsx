@@ -1081,7 +1081,7 @@ function AiDock({ rows, openId, onSaved, openLead }: { rows: Row[]; openId: stri
     const next = [...chat, { role: "user" as const, text }];
     setChat(next); setInput(""); setBusy(true); setErr("");
     try {
-      const r = await fetch("/api/crm-ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next.map((m) => ({ role: m.role, text: m.text })), lead: openId || "", tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+      const r = await fetch("/leads/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next.map((m) => ({ role: m.role, text: m.text })), lead: openId || "", tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
       const j = await r.json().catch(() => ({}));
       if (j.ok) setChat((c) => [...c, { role: "assistant", text: j.reply || "Done.", proposals: j.proposals || [] }]);
       else setErr(j.error === "no_key" ? "Claude isn't connected yet: it needs a Claude API key in Vercel (ANTHROPIC_API_KEY)." : j.error === "bad_key" ? "The Claude API key was refused. Check ANTHROPIC_API_KEY in Vercel." : j.error === "busy" ? "Claude is busy or out of credits. Try again in a minute." : j.error === "signed_out" ? "You were signed out. Reload and sign in." : "Claude couldn't answer. Try again.");
