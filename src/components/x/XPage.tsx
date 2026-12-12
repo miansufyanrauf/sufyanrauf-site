@@ -500,7 +500,7 @@ function Ribbon() {
         <span data-x-rib-a>Built to</span>
         <span data-x-rib-b>convert</span>
       </h2>
-      <div className="x-rib-track" data-x-rib-track>
+      <div className="x-rib-track" data-x-rib-track role="region" aria-label="Examples of sites and funnels I built" tabIndex={0}>
         {[...builds, ...builds].map((b, i) => (
           <figure key={i} className={`x-rib-card${b.mock ? " x-rib-mock" : ""}`} aria-hidden={i >= builds.length || undefined}>
             <img src={b.src} width={b.w} height={b.h} alt={i < builds.length ? b.alt : ""} loading="lazy" decoding="async" />

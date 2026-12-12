@@ -932,7 +932,7 @@ export const locations: LocationPage[] = [
         ],
       },
       {
-        h2: "Case studies",
+        h2: "Case studies to look at",
         blocks: [
           {
             t: "p",
