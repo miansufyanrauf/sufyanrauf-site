@@ -572,7 +572,7 @@ function Website({ rows, google }: { rows: Row[]; google: GoogleData }) {
   const note = !google.ok
     ? google.reason === "not_connected"
       ? "Google isn't connected yet. Until it is, the buttons below open Analytics, Search Console and Clarity directly."
-      : `Couldn't reach Google just now (${google.detail || "unknown error"}). Try again in a few minutes.`
+      : /hasn't been given access/.test(google.detail || "") ? google.detail! : `Couldn't reach Google just now (${google.detail || "unknown error"}). Try again in a few minutes.`
     : `Last 28 days. Updated ${new Date(google.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}; refreshes every 30 minutes.`;
   return (
     <>

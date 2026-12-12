@@ -143,10 +143,16 @@ async function load(days: number): Promise<GoogleData> {
   try {
     const token = await accessToken();
     const problems: string[] = [];
+    const say = (what: string, e: unknown) => {
+      const m = String((e as Error)?.message || e);
+      return / 403 /.test(m) ? `${what}: the CRM's read-only account (${env("GCP_SERVICE_ACCOUNT")}) hasn't been given access yet.` : `${what}: ${m.slice(0, 160)}`;
+    };
     const [g, s] = await Promise.all([
-      ga(token, days).catch((e) => { problems.push(`Analytics: ${String(e.message || e)}`); return null; }),
-      gsc(token, days).catch((e) => { problems.push(`Search Console: ${String(e.message || e)}`); return null; }),
+      ga(token, days).catch((e) => { problems.push(say("Google Analytics", e)); return null; }),
+      gsc(token, days).catch((e) => { problems.push(say("Search Console", e)); return null; }),
     ]);
+    // nothing worked: don't cache it, so the charts show up as soon as access is fixed
+    if (!g && !s) throw new Error(problems.join(" · "));
     return { ok: true, at: new Date().toISOString(), ga: g, gsc: s, problems };
   } catch (e) {
     // thrown, not returned, so a failure is never cached
