@@ -18,6 +18,7 @@ Owner: Mian Sufyan Rauf. Keep answers short, no em dashes, do hands-on setup you
 
 ## Analytics and search
 - GA4 G-J4J000JY9Q, Microsoft Clarity zqj62wo3zb (both confirmed firing).
+- GA4 key events: book_call_completed (marked 13 Dec 2026). generate_lead (form submit) has not reached GA4 yet; star it in Admin > Events once it appears.
 - Search Console (domain property) and Bing Webmaster set up, sitemap submitted.
 - Booking: Cal.com event sufyanrauf/chat, custom booking pop-up on the site.
 
