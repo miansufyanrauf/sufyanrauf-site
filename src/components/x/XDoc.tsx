@@ -76,7 +76,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
                 <table>
                   <caption>{b.caption}</caption>
                   <thead>
-                    <tr>{b.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                    <tr>{b.head.map((h, j) => <th key={j} scope="col">{h || <span className="x-sr">Compared</span>}</th>)}</tr>
                   </thead>
                   <tbody>
                     {b.rows.map((r, n) => (

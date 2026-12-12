@@ -748,7 +748,7 @@ export const services: ServicePage[] = [
     name: "Growth & Systems Consulting",
     short: "A clear plan for your ads, website, CRM and follow-up, and an expert guiding your team while they put it in place.",
     serviceType: "Growth and marketing systems consulting",
-    title: "Growth & Systems Consulting | Marketing, CRM & AI Consultant | Mian Sufyan Rauf",
+    title: "Growth & Systems Consulting | Mian Sufyan Rauf",
     description:
       "Growth consultant for lead generation, CRM, automation and AI. Mian Sufyan Rauf works with businesses in the US, UK, Canada, Australia and the UAE.",
     h1: "Growth & Systems Consulting: know exactly what to fix next",
