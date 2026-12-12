@@ -30,3 +30,10 @@ Owner: Mian Sufyan Rauf. Keep answers short, no em dashes, do hands-on setup you
 
 ## Rule
 Only one chat works on this site at a time. Two Claude sessions deploying at once overwrote each other on 13 Dec.
+
+## CRM v2 (13 Dec, commit dd9fdc2)
+- /leads is now the full app: src/app/leads/CrmApp.tsx + crm.css (dark site theme, SR logo).
+- Tabs (kept in the URL hash): Dashboard, Leads, Pipeline (drag and drop), Bookings (week view), Website & Google (links + lead-source bars).
+- Times render in the viewer's browser time zone (the app draws client-side only).
+- On phones the sidebar becomes a bottom bar; opening a lead scrolls to its panel.
+- Not done yet: real GA4/Search Console charts inside the CRM (needs a Google read-only connection, user approval).
