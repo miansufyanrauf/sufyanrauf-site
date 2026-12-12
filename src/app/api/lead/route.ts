@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { put } from "@vercel/blob";
 
 // Receives the site's forms (the free audit request). Every request is saved as a private JSON file
-// in the site's own Vercel Blob store (BLOB_READ_WRITE_TOKEN, set by Vercel), and listed at /leads.
+// in the site's own Vercel Blob store (auth set by Vercel: OIDC or BLOB_READ_WRITE_TOKEN), and listed at /leads.
 // Optional: LEAD_WEBHOOK_URL also forwards it to a CRM or automation tool, if one is added later.
 // If nothing could store it, the form offers the visitor a pre-filled email instead.
 
@@ -40,7 +40,8 @@ export async function POST(req: Request) {
   };
 
   let saved = false;
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // Works with either Blob auth: the old BLOB_READ_WRITE_TOKEN or Vercel OIDC (no stored token).
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || process.env.VERCEL) {
     try {
       const id = `${at.toISOString().replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
       const ctl = new AbortController();
