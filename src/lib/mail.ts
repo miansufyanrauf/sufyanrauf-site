@@ -45,7 +45,8 @@ async function crmMeta(id: string): Promise<Meta> {
 export async function sendLeadMail(id: string, to: string, subject: string, text: string): Promise<{ mail: Mail; meta: Meta }> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("no_key");
-  const replyTo = INBOUND() ? `r-${id}@${INBOUND()}` : "hello@sufyanrauf.com";
+  // only route replies to the CRM once it can read them; until then they go to hello@ (Gmail) so nothing is lost
+  const replyTo = mailCanReceive() ? `r-${id}@${INBOUND()}` : "hello@sufyanrauf.com";
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
