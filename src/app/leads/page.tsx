@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIE, loadRows, sessionOk } from "@/lib/crm";
-import { Crm } from "./Crm";
+import { CrmApp } from "./CrmApp";
 import "./crm.css";
 
 // Private lead CRM. Server-side login (see src/lib/crm.ts). Never indexed, no analytics on this path.
@@ -20,7 +20,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
     return (
       <main className="crm crm-login">
         <form method="post" action="/leads/auth" className="crm-card">
-          <h1>Leads</h1>
+          <h1><svg className="crm-logo" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 15c2.2 2 9 2.4 9-1.8C11 9 2.5 11 2.5 6.4 2.5 2.6 8.6 2.3 10.6 4.2M15 18V2.5h5.2a4.2 4.2 0 0 1 0 8.4H15m5.2 0L26 18" /></svg> CRM</h1>
           {configured ? (
             <>
               <label htmlFor="pw">Password</label>
@@ -43,5 +43,5 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
   } catch {
     error = "Couldn't read the lead store. Check the Blob storage connection in Vercel.";
   }
-  return <Crm rows={rows} error={error} now={new Date().toISOString()} />;
+  return <CrmApp rows={rows} error={error} now={new Date().toISOString()} />;
 }

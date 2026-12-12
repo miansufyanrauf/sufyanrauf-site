@@ -1,0 +1,596 @@
+"use client";
+
+import { useEffect, useMemo, useState, useTransition } from "react";
+import { addLead, saveLead } from "./actions";
+
+type Status = "new" | "contacted" | "booked" | "proposal" | "won" | "lost";
+type LogEntry = { at: string; outcome: string; note: string };
+type Meta = { status: Status; notes: string; follow_up: string; updated: string; log: LogEntry[] };
+type Row = Record<string, string> & { id: string; meta: Meta };
+type Tab = "dashboard" | "leads" | "pipeline" | "bookings" | "website";
+
+const STATUSES: Status[] = ["new", "contacted", "booked", "proposal", "won", "lost"];
+const LABEL: Record<Status, string> = { new: "New", contacted: "Contacted", booked: "Call booked", proposal: "Proposal sent", won: "Won", lost: "Lost" };
+const OUTCOMES = ["No answer", "Left voicemail", "WhatsApp sent", "Email sent", "Talked: interested", "Talked: not now", "Talked: not interested", "Call booked", "Proposal sent", "Won", "Lost"];
+// Logging one of these moves the lead to that stage, so the pipeline keeps itself up to date.
+const OUTCOME_STATUS: Record<string, Status> = { "No answer": "contacted", "Left voicemail": "contacted", "WhatsApp sent": "contacted", "Email sent": "contacted", "Talked: interested": "contacted", "Talked: not now": "contacted", "Call booked": "booked", "Proposal sent": "proposal", Won: "won", Lost: "lost", "Talked: not interested": "lost" };
+const TABS: [Tab, string][] = [["dashboard", "Dashboard"], ["leads", "Leads"], ["pipeline", "Pipeline"], ["bookings", "Bookings"], ["website", "Website & Google"]];
+const CLARITY = "https://clarity.microsoft.com/projects/view/zqj62wo3zb";
+const GA4 = "https://analytics.google.com/analytics/web/#/a419469361p568420380/reports/intelligenthome";
+const GSC = "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Asufyanrauf.com";
+const CAL = "https://app.cal.com/bookings/upcoming";
+const LOGO_D = "M2 15c2.2 2 9 2.4 9-1.8C11 9 2.5 11 2.5 6.4 2.5 2.6 8.6 2.3 10.6 4.2M15 18V2.5h5.2a4.2 4.2 0 0 1 0 8.4H15m5.2 0L26 18";
+
+// Field order and labels for the detail view. Anything else in a lead file is shown after these, so nothing is hidden.
+const LABELS: [string, string][] = [
+  ["name", "Name"], ["email", "Email"], ["phone", "Phone"], ["business", "Business"], ["website", "Website"],
+  ["booking_start", "Call time"], ["booking_status", "Booking"], ["booked_via", "Booked via"], ["booking_tz", "Their time zone"],
+  ["wants", "Wants"], ["spend", "Ad spend"], ["message", "Message"], ["form", "Form"], ["page", "Sent from page"],
+  ["cta", "Button clicked"], ["utm_source", "Source"], ["utm_medium", "UTM medium"], ["utm_campaign", "Campaign"],
+  ["first_landing", "First visit page"], ["first_ref", "First visit came from"], ["first_utm", "First visit UTM"],
+  ["first_at", "First visit time"], ["trail", "Pages viewed"], ["city", "City"], ["country", "Country"], ["at", "Received"],
+];
+const KNOWN = new Set([...LABELS.map(([k]) => k), "id", "meta", "booking_uid"]);
+
+const host = (u: string) => {
+  try { return new URL(/^https?:\/\//.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return u; }
+};
+const NICE: Record<string, string> = { google: "Google search", "google.com": "Google search", bing: "Bing", "bing.com": "Bing", "cold-email": "Cold email", cold_email: "Cold email", email: "Email", linkedin: "LinkedIn", "linkedin.com": "LinkedIn", "lnkd.in": "LinkedIn", facebook: "Facebook", "facebook.com": "Facebook", "m.facebook.com": "Facebook", instagram: "Instagram", "instagram.com": "Instagram", "l.instagram.com": "Instagram", upwork: "Upwork", "upwork.com": "Upwork", chatgpt: "ChatGPT", "chatgpt.com": "ChatGPT" };
+const nice = (s: string) => NICE[s.toLowerCase()] || NICE[s.toLowerCase().replace(/^www\./, "")] || s;
+const sourceOf = (r: Row) =>
+  nice(r.utm_source || (r.form === "booking" && !r.first_ref ? "Cal.com" : "") || (r.first_ref && r.first_ref !== "direct" ? host(r.first_ref) : "") || (r.form === "manual" ? "Added by hand" : "Direct"));
+let regionNames: Intl.DisplayNames | null = null;
+const countryName = (c: string) => {
+  if (!c || !/^[A-Z]{2}$/.test(c)) return c;
+  try { regionNames ||= new Intl.DisplayNames(["en"], { type: "region" }); return regionNames.of(c) || c; } catch { return c; }
+};
+const when = (iso: string) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(+d) ? iso : d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+};
+const ago = (iso: string, now: number) => {
+  const m = Math.round((now - +new Date(iso)) / 60000);
+  if (!iso || isNaN(m)) return "";
+  if (m < 60) return `${Math.max(m, 1)}m ago`;
+  if (m < 1440) return `${Math.round(m / 60)}h ago`;
+  if (m < 2880) return "Yesterday";
+  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+};
+const webUrl = (w: string) => (/^https?:\/\//.test(w) ? w : `https://${w}`);
+const digits = (p: string) => p.replace(/[^\d]/g, "");
+const isDue = (r: Row, today: string) => !!r.meta.follow_up && r.meta.follow_up <= today && r.meta.status !== "won" && r.meta.status !== "lost";
+const isBooking = (r: Row) => r.form === "booking" && !!r.booking_start;
+
+function csv(rows: Row[]) {
+  const keys = [...LABELS.map(([k]) => k), "status", "follow_up", "notes"];
+  const q = (v: string) => `"${(v || "").replace(/"/g, '""')}"`;
+  const body = rows.map((r) => keys.map((k) => q(k === "status" || k === "follow_up" || k === "notes" ? r.meta[k] : r[k])).join(","));
+  const blob = new Blob([[keys.join(","), ...body].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `leads-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function top(rows: Row[], f: (r: Row) => string, n = 5) {
+  const m = new Map<string, number>();
+  rows.forEach((r) => { const k = f(r); if (k) m.set(k, (m.get(k) || 0) + 1); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
+function Logo() {
+  return (
+    <svg className="crm-logo" viewBox="0 0 28 20" aria-hidden="true">
+      <path className="crm-logo-ghost" d={LOGO_D} />
+      <path className="crm-logo-ink" d={LOGO_D} pathLength={1} />
+      <circle className="crm-logo-pen" r="1.6" style={{ offsetPath: `path("${LOGO_D}")` }} />
+    </svg>
+  );
+}
+
+export function CrmApp({ rows: initial, error, now }: { rows: Row[]; error: string; now: string }) {
+  const [rows, setRows] = useState(initial);
+  const [tab, setTab] = useState<Tab>("dashboard");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const nowMs = +new Date(now);
+  const today = now.slice(0, 10);
+
+  // Dates and times are shown in the viewer's own time zone, so the screen is drawn in the browser only.
+  const [ready, setReady] = useState(false);
+  // The tab lives in the address (#pipeline), so a refresh or a phone bookmark opens the same screen.
+  useEffect(() => {
+    const h = location.hash.slice(1) as Tab;
+    if (TABS.some(([t]) => t === h)) setTab(h);
+    setReady(true);
+  }, []);
+  const go = (t: Tab) => { setTab(t); history.replaceState(null, "", `#${t}`); window.scrollTo(0, 0); };
+  const openLead = (id: string) => { setOpenId(id); go("leads"); };
+  const update = (id: string, meta: Meta) => setRows((rs) => rs.map((r) => (r.id === id ? ({ ...r, meta } as Row) : r)));
+  const newCount = rows.filter((r) => r.meta.status === "new").length;
+  const upcoming = rows.filter((r) => isBooking(r) && r.booking_status !== "cancelled" && +new Date(r.booking_start) > nowMs).length;
+
+  if (!ready) return <div className="crm" aria-busy="true"><p className="crm-dim" style={{ margin: "auto", padding: 40 }}>Loading leads…</p></div>;
+  return (
+    <div className="crm" data-clarity-mask="true">
+      <nav className="crm-nav" aria-label="CRM">
+        <div className="crm-brand"><Logo /><span>Sufyan Rauf <em>CRM</em></span></div>
+        {TABS.map(([t, label]) => (
+          <button key={t} type="button" className="crm-navlink" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+            <span className="crm-full">{label}</span><span className="crm-short" aria-hidden="true">{t === "dashboard" ? "Home" : t === "website" ? "Website" : t === "bookings" ? "Calls" : label}</span>
+            {t === "leads" && newCount ? <span className="crm-count is-hot">{newCount} new</span> : null}
+            {t === "bookings" && upcoming ? <span className="crm-count">{upcoming}</span> : null}
+          </button>
+        ))}
+        <form method="post" action="/leads/auth" className="crm-signout"><input type="hidden" name="logout" value="1" /><button type="submit">Sign out</button></form>
+      </nav>
+
+      <main className="crm-main">
+        {error ? <p className="crm-err" role="alert">{error}</p> : null}
+        {adding ? <AddLead onClose={() => setAdding(false)} onAdded={(r) => { setRows((rs) => [r, ...rs]); setAdding(false); openLead(r.id); }} /> : null}
+        {tab === "dashboard" ? <Dashboard rows={rows} nowMs={nowMs} today={today} go={go} openLead={openLead} onAdd={() => setAdding(true)} /> : null}
+        {tab === "leads" ? <Leads rows={rows} nowMs={nowMs} today={today} openId={openId} setOpenId={setOpenId} onSaved={update} onAdd={() => setAdding(true)} /> : null}
+        {tab === "pipeline" ? <Pipeline rows={rows} nowMs={nowMs} today={today} openLead={openLead} onSaved={update} /> : null}
+        {tab === "bookings" ? <Bookings rows={rows} nowMs={nowMs} openLead={openLead} /> : null}
+        {tab === "website" ? <Website rows={rows} /> : null}
+      </main>
+    </div>
+  );
+}
+
+/* ---------------- Dashboard ---------------- */
+
+function Dashboard({ rows, nowMs, today, go, openLead, onAdd }: { rows: Row[]; nowMs: number; today: string; go: (t: Tab) => void; openLead: (id: string) => void; onAdd: () => void }) {
+  const [days, setDays] = useState(28);
+  const from = nowMs - days * 864e5;
+  const prevFrom = from - days * 864e5;
+  const inRange = rows.filter((r) => +new Date(r.at) >= from);
+  const prev = rows.filter((r) => +new Date(r.at) >= prevFrom && +new Date(r.at) < from).length;
+  const booked = inRange.filter((r) => isBooking(r)).length;
+  const cancelled = inRange.filter((r) => isBooking(r) && r.booking_status === "cancelled").length;
+  const won = rows.filter((r) => r.meta.status === "won").length;
+  const due = rows.filter((r) => isDue(r, today)).sort((a, b) => a.meta.follow_up.localeCompare(b.meta.follow_up));
+  const calls = rows.filter((r) => isBooking(r) && r.booking_status !== "cancelled" && +new Date(r.booking_start) > nowMs).sort((a, b) => a.booking_start.localeCompare(b.booking_start));
+  // greeting and date use the viewer's own clock, set after load so the server's time zone never shows
+  const [greet, setGreet] = useState("Hello");
+  const [dateLine, setDateLine] = useState("");
+  useEffect(() => {
+    const h = new Date().getHours();
+    setGreet(h < 5 ? "Good evening" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening");
+    setDateLine(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }));
+  }, []);
+
+  // leads per day for the chart
+  const n = days;
+  const perDay = Array.from({ length: n }, (_, i) => {
+    const d = new Date(nowMs - (n - 1 - i) * 864e5).toISOString().slice(0, 10);
+    return { d, c: rows.filter((r) => (r.at || "").slice(0, 10) === d).length };
+  });
+  const max = Math.max(1, ...perDay.map((p) => p.c));
+  const bw = 700 / n;
+
+  return (
+    <>
+      <header className="crm-head">
+        <div>
+          <p className="crm-eyebrow">{dateLine || "\u00a0"}</p>
+          <h1>{greet}, Sufyan. {calls.length ? <em>{calls.length} {calls.length === 1 ? "call" : "calls"}</em> : null}{calls.length ? " coming up." : null}</h1>
+        </div>
+        <div className="crm-row">
+          <div role="group" aria-label="Date range" className="crm-row">
+            {[7, 28, 90].map((d) => <button key={d} type="button" className="crm-chip" aria-pressed={days === d} onClick={() => setDays(d)}>{d} days</button>)}
+          </div>
+          <button type="button" className="crm-btn is-amber" onClick={onAdd}>+ Add lead</button>
+        </div>
+      </header>
+
+      <section className="crm-kpis" aria-label="Key numbers">
+        <Kpi label="New leads" value={inRange.length} note={`${inRange.length - prev >= 0 ? "+" : ""}${inRange.length - prev} vs previous ${days}d`} good={inRange.length >= prev} />
+        <Kpi label="Calls booked" value={booked} note={cancelled ? `${cancelled} cancelled` : "from your calendar"} />
+        <Kpi label="Follow-ups due" value={due.length} note={due.length ? "do these today" : "all clear"} hot={!!due.length} />
+        <Kpi label="Won" value={won} note={rows.length ? `${Math.round((won / rows.length) * 100)}% of all leads` : "no leads yet"} />
+        <button type="button" className="crm-kpi is-link" onClick={() => go("website")}><span>Website & Google</span><b>Open</b><small>visitors, searches, countries</small></button>
+      </section>
+
+      <section className="crm-grid2">
+        <div className="crm-panel">
+          <div className="crm-panelhead"><h2>Leads per day, last {days} days</h2><span className="crm-dim">{inRange.length} total</span></div>
+          <svg viewBox="0 0 700 180" role="img" aria-label={`Bar chart of leads per day. ${inRange.length} leads in the last ${days} days, at most ${max} in one day.`} className="crm-chart">
+            <line x1="0" y1="160" x2="700" y2="160" className="crm-axis" />
+            {perDay.map((p, i) => p.c ? <rect key={p.d} x={i * bw + bw * 0.18} y={160 - (p.c / max) * 140} width={bw * 0.64} height={(p.c / max) * 140} rx="3" className="crm-bar"><title>{`${p.d}: ${p.c}`}</title></rect> : null)}
+            <text x="0" y="176" className="crm-tick">{perDay[0].d.slice(5)}</text>
+            <text x="700" y="176" textAnchor="end" className="crm-tick">{perDay[n - 1].d.slice(5)}</text>
+            <text x="0" y="14" className="crm-tick">{max}</text>
+          </svg>
+        </div>
+        <div className="crm-panel">
+          <h2>Where leads come from</h2>
+          <Bars items={top(inRange, sourceOf)} />
+          <h2 style={{ marginTop: 18 }}>Where they are</h2>
+          <Bars items={top(inRange, (r) => countryName(r.country))} />
+        </div>
+      </section>
+
+      <section className="crm-grid3">
+        <div className="crm-panel">
+          <div className="crm-panelhead"><h2>Follow-ups due</h2><button type="button" className="crm-linkbtn" onClick={() => go("leads")}>All leads</button></div>
+          {due.length ? due.slice(0, 5).map((r) => (
+            <div key={r.id} className="crm-item is-hot">
+              <button type="button" className="crm-itemmain" onClick={() => openLead(r.id)}><b>{r.name}</b><span>{r.meta.follow_up < today ? "Overdue" : "Today"}{r.meta.log.length ? ` · ${r.meta.log[r.meta.log.length - 1].outcome}` : ""}</span></button>
+              {r.phone ? <a className="crm-btn is-amber is-sm" href={`tel:${r.phone}`}>Call</a> : <button type="button" className="crm-btn is-sm" onClick={() => openLead(r.id)}>Open</button>}
+            </div>
+          )) : <p className="crm-dim">Nothing due. Set a follow-up date on a lead and it shows here.</p>}
+        </div>
+        <div className="crm-panel">
+          <div className="crm-panelhead"><h2>Upcoming calls</h2><button type="button" className="crm-linkbtn" onClick={() => go("bookings")}>Bookings</button></div>
+          {calls.length ? calls.slice(0, 4).map((r) => <CallItem key={r.id} r={r} openLead={openLead} />) : <p className="crm-dim">No calls booked yet.</p>}
+        </div>
+        <div className="crm-panel">
+          <div className="crm-panelhead"><h2>Pipeline</h2><button type="button" className="crm-linkbtn" onClick={() => go("pipeline")}>Open board</button></div>
+          <ul className="crm-plain">
+            {STATUSES.map((s) => <li key={s} className={`t-${s}`}><span>{LABEL[s]}</span><b>{rows.filter((r) => r.meta.status === s).length}</b></li>)}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Kpi({ label, value, note, good, hot }: { label: string; value: number; note: string; good?: boolean; hot?: boolean }) {
+  return <div className={`crm-kpi${hot ? " is-hot" : ""}`}><span>{label}</span><b>{value}</b><small className={good ? "is-good" : ""}>{note}</small></div>;
+}
+
+function Bars({ items }: { items: [string, number][] }) {
+  const max = Math.max(1, ...items.map(([, n]) => n));
+  if (!items.length) return <p className="crm-dim">None yet</p>;
+  return (
+    <ul className="crm-bars">
+      {items.map(([k, n]) => <li key={k}><div><span title={k}>{k}</span><b>{n}</b></div><i style={{ width: `${(n / max) * 100}%` }} /></li>)}
+    </ul>
+  );
+}
+
+function CallItem({ r, openLead }: { r: Row; openLead: (id: string) => void }) {
+  const d = new Date(r.booking_start);
+  const cancelled = r.booking_status === "cancelled";
+  return (
+    <button type="button" className={`crm-item crm-call${cancelled ? " is-off" : ""}`} onClick={() => openLead(r.id)}>
+      <span className="crm-date"><small>{d.toLocaleDateString(undefined, { weekday: "short" })}</small>{d.getDate()}</span>
+      <span className="crm-itemmain"><b>{r.name} · {d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</b><span>{cancelled ? "Cancelled" : `Booked via ${r.booked_via || "Cal.com"}`}{r.booking_tz ? ` · they're in ${r.booking_tz}` : ""}</span></span>
+    </button>
+  );
+}
+
+/* ---------------- Leads ---------------- */
+
+function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd }: { rows: Row[]; nowMs: number; today: string; openId: string | null; setOpenId: (id: string | null) => void; onSaved: (id: string, m: Meta) => void; onAdd: () => void }) {
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState<"" | Status | "due">("");
+  const [form, setForm] = useState("");
+  const [source, setSource] = useState("");
+  const forms = useMemo(() => [...new Set(rows.map((r) => r.form || "lead"))].sort(), [rows]);
+  const sources = useMemo(() => top(rows, sourceOf, 50).map(([k]) => k), [rows]);
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: rows.length, due: 0 };
+    STATUSES.forEach((s) => (c[s] = 0));
+    rows.forEach((r) => { c[r.meta.status]++; if (isDue(r, today)) c.due++; });
+    return c;
+  }, [rows, today]);
+  const shown = useMemo(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return rows.filter((r) => {
+      if (status === "due" ? !isDue(r, today) : status && r.meta.status !== status) return false;
+      if (form && (r.form || "lead") !== form) return false;
+      if (source && sourceOf(r) !== source) return false;
+      if (words.length) {
+        const hay = Object.entries(r).map(([k, v]) => (k === "meta" ? `${r.meta.notes} ${r.meta.status}` : v)).join(" ").toLowerCase();
+        if (!words.every((w) => hay.includes(w))) return false;
+      }
+      return true;
+    });
+  }, [rows, q, status, form, source, today]);
+  const open = rows.find((r) => r.id === openId) || null;
+  const formName = (f: string) => (f === "free-audit" ? "Free audit" : f === "booking" ? "Booking" : f === "manual" ? "Added by hand" : f);
+
+  return (
+    <>
+      <header className="crm-head">
+        <h1>Leads <em>{rows.length}</em></h1>
+        <div className="crm-row">
+          <button type="button" className="crm-btn" onClick={() => csv(shown)}>Export CSV</button>
+          <button type="button" className="crm-btn is-amber" onClick={onAdd}>+ Add lead</button>
+        </div>
+      </header>
+      <div className="crm-row crm-wrap" role="group" aria-label="Stage">
+        {(["", ...STATUSES, "due"] as const).map((s) => (
+          <button key={s || "all"} type="button" className={`crm-chip${s === "due" ? " is-hot" : ""}`} aria-pressed={status === s} onClick={() => setStatus(s)}>
+            {s === "" ? "All" : s === "due" ? "Follow-up due" : LABEL[s]} {counts[s || "all"]}
+          </button>
+        ))}
+      </div>
+      <div className="crm-filters">
+        <input type="search" placeholder="Search name, business, message, notes" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search leads" />
+        <select value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source"><option value="">All sources</option>{sources.map((s) => <option key={s}>{s}</option>)}</select>
+        <select value={form} onChange={(e) => setForm(e.target.value)} aria-label="Form"><option value="">All forms</option>{forms.map((f) => <option key={f} value={f}>{formName(f)}</option>)}</select>
+      </div>
+      <div className="crm-body">
+        <div className="crm-tablewrap">
+          <table className="crm-table">
+            <thead><tr><th scope="col">Lead</th><th scope="col">Wants</th><th scope="col">Source</th><th scope="col">Stage</th><th scope="col">Received</th></tr></thead>
+            <tbody>
+              {shown.map((r) => (
+                <tr key={r.id} className={r.id === openId ? "is-open" : ""} onClick={() => setOpenId(r.id)}>
+                  <td><button type="button" className="crm-name" onClick={() => setOpenId(r.id)}>{r.name || "(no name)"}</button><div className="crm-dim">{[r.business, r.city].filter(Boolean).join(" · ") || r.email}</div></td>
+                  <td>{isBooking(r) ? <><span className={`crm-tag s-${r.booking_status === "cancelled" ? "lost" : "booked"}`}>{r.booking_status === "cancelled" ? "Cancelled" : "Call"}</span> {when(r.booking_start)}</> : r.wants}</td>
+                  <td>{sourceOf(r)}<div className="crm-dim">{r.utm_campaign || (r.first_landing && r.first_landing !== "/" ? r.first_landing : "")}</div></td>
+                  <td><span className={`crm-tag s-${r.meta.status}`}>{LABEL[r.meta.status]}</span>{isDue(r, today) ? <div className="crm-due">Follow-up due</div> : null}</td>
+                  <td className="crm-dim crm-mono">{ago(r.at, nowMs)}</td>
+                </tr>
+              ))}
+              {!shown.length ? <tr><td colSpan={5} className="crm-empty">{rows.length ? "No leads match these filters." : "No leads yet."}</td></tr> : null}
+            </tbody>
+          </table>
+        </div>
+        {open ? <Detail key={open.id + open.meta.updated} row={open} onClose={() => setOpenId(null)} onSaved={onSaved} /> : null}
+      </div>
+    </>
+  );
+}
+
+/* ---------------- Pipeline ---------------- */
+
+function Pipeline({ rows, nowMs, today, openLead, onSaved }: { rows: Row[]; nowMs: number; today: string; openLead: (id: string) => void; onSaved: (id: string, m: Meta) => void }) {
+  const [drag, setDrag] = useState<string | null>(null);
+  const [over, setOver] = useState<Status | null>(null);
+  const [msg, setMsg] = useState("");
+  const [, start] = useTransition();
+  const open = rows.filter((r) => r.meta.status !== "won" && r.meta.status !== "lost").length;
+  const won = rows.filter((r) => r.meta.status === "won").length;
+  const closed = won + rows.filter((r) => r.meta.status === "lost").length;
+
+  const move = (id: string, to: Status) => {
+    const r = rows.find((x) => x.id === id);
+    if (!r || r.meta.status === to) return;
+    const before = r.meta;
+    const log = [...(r.meta.log || []), { at: new Date().toISOString(), outcome: `Moved to ${LABEL[to]}`, note: "" }];
+    onSaved(id, { ...r.meta, status: to, log }); // show it straight away
+    start(async () => {
+      const res = await saveLead(id, { status: to, notes: r.meta.notes, follow_up: r.meta.follow_up, log });
+      if (res.ok) { onSaved(id, res.meta); setMsg(`${r.name} moved to ${LABEL[to]}`); }
+      else { onSaved(id, before); setMsg(res.error === "signed_out" ? "You were signed out. Reload and sign in again." : `Couldn't move ${r.name}. Try again.`); }
+    });
+  };
+
+  return (
+    <>
+      <header className="crm-head">
+        <div><h1>Pipeline</h1><p className="crm-dim">Drag a card to another stage, or use the stage menu on the card. Logging a call or a booking moves it for you.</p></div>
+        <div className="crm-row crm-stats"><span>Open <b>{open}</b></span><span>Win rate <b className="is-good">{closed ? Math.round((won / closed) * 100) : 0}%</b></span></div>
+      </header>
+      <p className="crm-dim" aria-live="polite">{msg}</p>
+      <div className="crm-board">
+        {STATUSES.map((s) => {
+          const items = rows.filter((r) => r.meta.status === s);
+          return (
+            <section key={s} aria-label={LABEL[s]} className={`crm-col${over === s ? " is-over" : ""}`}
+              onDragOver={(e) => { e.preventDefault(); setOver(s); }} onDragLeave={() => setOver(null)}
+              onDrop={(e) => { e.preventDefault(); setOver(null); const id = e.dataTransfer.getData("text/plain") || drag; if (id) move(id, s); setDrag(null); }}>
+              <h2 className={`t-${s}`}>{LABEL[s]} <span>{items.length}</span></h2>
+              {items.map((r) => (
+                <article key={r.id} className={`crm-card2${isDue(r, today) ? " is-hot" : ""}`} draggable
+                  onDragStart={(e) => { e.dataTransfer.setData("text/plain", r.id); setDrag(r.id); }} onDragEnd={() => setDrag(null)}>
+                  <button type="button" className="crm-cardopen" onClick={() => openLead(r.id)}>
+                    <b>{r.name || "(no name)"}</b>
+                    <span>{[r.business, r.city].filter(Boolean).join(" · ") || r.email}</span>
+                    {isBooking(r) && s === "booked" ? <span className="crm-mono t-booked">{when(r.booking_start)}</span> : null}
+                    {r.meta.log.length ? <span>Last: {r.meta.log[r.meta.log.length - 1].outcome}</span> : null}
+                    <span className="crm-mono crm-dim">{isDue(r, today) ? "FOLLOW-UP DUE" : `${sourceOf(r).toUpperCase()} · ${ago(r.at, nowMs)}`}</span>
+                  </button>
+                  <label className="crm-move"><span className="crm-sr">Move {r.name} to</span>
+                    <select value={s} onChange={(e) => move(r.id, e.target.value as Status)}>{STATUSES.map((t) => <option key={t} value={t}>{LABEL[t]}</option>)}</select>
+                  </label>
+                </article>
+              ))}
+              {!items.length ? <p className="crm-dim crm-colempty">Drop a lead here</p> : null}
+            </section>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/* ---------------- Bookings ---------------- */
+
+function Bookings({ rows, nowMs, openLead }: { rows: Row[]; nowMs: number; openLead: (id: string) => void }) {
+  const all = rows.filter(isBooking).sort((a, b) => b.booking_start.localeCompare(a.booking_start));
+  const next = all.filter((r) => +new Date(r.booking_start) > nowMs && r.booking_status !== "cancelled").reverse();
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(nowMs + i * 864e5);
+    const key = d.toDateString();
+    return { d, items: next.filter((r) => new Date(r.booking_start).toDateString() === key) };
+  });
+  return (
+    <>
+      <header className="crm-head">
+        <div><h1>Bookings</h1><p className="crm-dim">From your website calendar and Cal.com. Times are in your time zone.</p></div>
+        <a className="crm-btn" href={CAL} target="_blank" rel="noopener noreferrer">Open Cal.com</a>
+      </header>
+      <section className="crm-week" aria-label="Next 7 days">
+        {week.map(({ d, items }, i) => (
+          <div key={i} className={`crm-day${items.length ? " has" : ""}`}>
+            <small>{d.toLocaleDateString(undefined, { weekday: "short", day: "numeric" })}</small>
+            {items.map((r) => <button key={r.id} type="button" onClick={() => openLead(r.id)}><b>{new Date(r.booking_start).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</b>{r.name}</button>)}
+          </div>
+        ))}
+      </section>
+      <div className="crm-tablewrap">
+        <table className="crm-table">
+          <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Booked from</th><th scope="col">Status</th><th scope="col">Their note</th></tr></thead>
+          <tbody>
+            {all.map((r) => (
+              <tr key={r.id} onClick={() => openLead(r.id)}>
+                <td className="crm-mono">{when(r.booking_start)}{r.booking_tz ? <div className="crm-dim">{r.booking_tz}</div> : null}</td>
+                <td><button type="button" className="crm-name" onClick={() => openLead(r.id)}>{r.name}</button><div className="crm-dim">{r.email}</div></td>
+                <td>{r.booked_via || "Cal.com"}{r.first_landing ? <div className="crm-dim">first saw {r.first_landing}</div> : null}</td>
+                <td><span className={`crm-tag s-${r.booking_status === "cancelled" ? "lost" : "booked"}`}>{r.booking_status === "cancelled" ? "Cancelled" : r.booking_status === "rescheduled" ? "Moved" : +new Date(r.booking_start) < nowMs ? "Done" : "Confirmed"}</span></td>
+                <td className="crm-clip">{r.message}</td>
+              </tr>
+            ))}
+            {!all.length ? <tr><td colSpan={5} className="crm-empty">No bookings yet. Calls booked on your site or on Cal.com appear here.</td></tr> : null}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+/* ---------------- Website & Google ---------------- */
+
+function Website({ rows }: { rows: Row[] }) {
+  return (
+    <>
+      <header className="crm-head">
+        <div><h1>Website &amp; Google</h1><p className="crm-dim">Live visitor and Google search charts appear here once Google Analytics and Search Console are connected. Until then, the buttons open them directly.</p></div>
+      </header>
+      <section className="crm-kpis">
+        <a className="crm-kpi is-link" href={GA4} target="_blank" rel="noopener noreferrer"><span>Google Analytics</span><b>Visitors</b><small>countries, pages, devices</small></a>
+        <a className="crm-kpi is-link" href={GSC} target="_blank" rel="noopener noreferrer"><span>Search Console</span><b>Searches</b><small>clicks, impressions, position</small></a>
+        <a className="crm-kpi is-link" href={`${CLARITY}/impressions`} target="_blank" rel="noopener noreferrer"><span>Microsoft Clarity</span><b>Recordings</b><small>watch real visits</small></a>
+      </section>
+      <section className="crm-grid2">
+        <div className="crm-panel"><h2>Pages that brought leads</h2><Bars items={top(rows, (r) => r.first_landing || r.page, 8)} /></div>
+        <div className="crm-panel"><h2>Buttons that led to the form</h2><Bars items={top(rows, (r) => r.cta, 8)} /><h2 style={{ marginTop: 18 }}>Lead countries</h2><Bars items={top(rows, (r) => countryName(r.country), 8)} /></div>
+      </section>
+    </>
+  );
+}
+
+/* ---------------- Lead detail ---------------- */
+
+function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSaved: (id: string, m: Meta) => void }) {
+  const [status, setStatus] = useState<Status>(row.meta.status);
+  const [notes, setNotes] = useState(row.meta.notes);
+  const [follow, setFollow] = useState(row.meta.follow_up);
+  const [msg, setMsg] = useState("");
+  const [outcome, setOutcome] = useState(OUTCOMES[0]);
+  const [logNote, setLogNote] = useState("");
+  const [pending, start] = useTransition();
+  const log = row.meta.log || [];
+  const dirty = status !== row.meta.status || notes !== row.meta.notes || follow !== row.meta.follow_up;
+
+  const persist = (next: { status: Status; follow_up: string; log: LogEntry[] }, done: string) =>
+    start(async () => {
+      setMsg("");
+      const r = await saveLead(row.id, { status: next.status, notes, follow_up: next.follow_up, log: next.log });
+      if (r.ok) { onSaved(row.id, r.meta); setMsg(done); }
+      else setMsg(r.error === "signed_out" ? "You were signed out. Reload and sign in again." : "Couldn't save. Try again.");
+    });
+  const save = () => persist({ status, follow_up: follow, log }, "Saved");
+  const addLog = () => {
+    const next = OUTCOME_STATUS[outcome] || status;
+    persist({ status: next, follow_up: follow, log: [...log, { at: new Date().toISOString(), outcome, note: logNote.trim() }] }, "Logged");
+    setLogNote("");
+  };
+
+  // on a phone the panel sits under the list, so bring it into view when a lead opens
+  useEffect(() => {
+    if (window.innerWidth < 1180) document.getElementById("crm-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+  const extra = Object.keys(row).filter((k) => !KNOWN.has(k) && row[k]);
+  const fields = [...LABELS, ...extra.map((k) => [k, k] as [string, string])].filter(([k]) => row[k]);
+
+  return (
+    <aside id="crm-detail" className="crm-detail" aria-label={`Lead: ${row.name}`}>
+      <div className="crm-detail-head">
+        <div><h2>{row.name || "(no name)"}</h2><p className="crm-dim">{[row.business, row.website && host(row.website)].filter(Boolean).join(" · ")}</p></div>
+        <button type="button" onClick={onClose} aria-label="Close">×</button>
+      </div>
+      <div className="crm-actions">
+        {row.phone ? <a className="is-amber" href={`tel:${row.phone}`}>Call</a> : null}
+        {row.phone && digits(row.phone).length >= 8 ? <a href={`https://wa.me/${digits(row.phone)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a> : null}
+        {row.email ? <a className={row.phone ? "" : "is-amber"} href={`mailto:${row.email}?subject=${encodeURIComponent("Your free audit request")}`}>Email</a> : null}
+        {row.website ? <a href={webUrl(row.website)} target="_blank" rel="noopener noreferrer">Website</a> : null}
+      </div>
+      {isBooking(row) ? <p className={`crm-callbox${row.booking_status === "cancelled" ? " is-off" : ""}`}><b>{row.booking_status === "cancelled" ? "Cancelled call" : "Call"}: {when(row.booking_start)}</b>{row.booking_tz ? ` · they're in ${row.booking_tz}` : ""}</p> : null}
+
+      <div role="group" aria-label="Stage" className="crm-status">
+        {STATUSES.map((s) => <button key={s} type="button" aria-pressed={status === s} className={`crm-tag s-${s}`} onClick={() => setStatus(s)}>{LABEL[s]}</button>)}
+      </div>
+
+      <section className="crm-log" aria-label="Call and contact log">
+        <h3>Log a call or message</h3>
+        <div className="crm-logform">
+          <select value={outcome} onChange={(e) => setOutcome(e.target.value)} aria-label="Outcome">{OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select>
+          <input value={logNote} onChange={(e) => setLogNote(e.target.value)} placeholder="Short note" aria-label="Log note" />
+          <button type="button" onClick={addLog} disabled={pending}>Log</button>
+        </div>
+        {log.length ? (
+          <ol className="crm-loglist">{[...log].reverse().map((e, i) => <li key={i}><b>{e.outcome}</b> <span className="crm-dim">· {when(e.at)}</span>{e.note ? <div className="crm-dim">{e.note}</div> : null}</li>)}</ol>
+        ) : <p className="crm-dim">Nothing logged yet.</p>}
+      </section>
+
+      <div className="crm-edit">
+        <label>Follow up on <input type="date" value={follow} onChange={(e) => setFollow(e.target.value)} /></label>
+        <label>Notes<textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Call notes, quote sent, next step" /></label>
+        <div className="crm-save">
+          <button type="button" onClick={save} disabled={!dirty || pending}>{pending ? "Saving…" : "Save"}</button>
+          <span className="crm-dim" aria-live="polite">{msg || (row.meta.updated ? `Last saved ${when(row.meta.updated)}` : "")}</span>
+        </div>
+      </div>
+
+      {row.trail || row.first_landing ? (
+        <section className="crm-log">
+          <h3>How they found you</h3>
+          <div className="crm-trail">
+            {row.first_ref ? <span>{row.first_ref === "direct" ? "Direct" : host(row.first_ref)}</span> : null}
+            {(row.trail || row.first_landing).split(/\s*>\s*/).filter(Boolean).map((p, i) => <span key={i}>{p}</span>)}
+            <span className="is-amber">{row.form === "booking" ? "Booked a call" : "Sent the form"}</span>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="crm-log">
+        <h3>Everything they sent</h3>
+        <dl className="crm-fields">
+          {fields.map(([k, label]) => (
+            <div key={k}><dt>{label}</dt><dd>
+              {k === "email" ? <a href={`mailto:${row[k]}`}>{row[k]}</a>
+                : k === "website" ? <a href={webUrl(row[k])} target="_blank" rel="noopener noreferrer">{row[k]}</a>
+                : k === "at" || k === "first_at" || k === "booking_start" ? when(row[k])
+                : k === "country" ? countryName(row[k])
+                : row[k]}
+            </dd></div>
+          ))}
+        </dl>
+      </section>
+    </aside>
+  );
+}
+
+function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (r: Row) => void }) {
+  const [f, setF] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState("");
+  const [pending, start] = useTransition();
+  const set = (k: string) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const submit = () =>
+    start(async () => {
+      const r = await addLead(f);
+      if (r.ok) onAdded(r.row as Row);
+      else setMsg(r.error === "name_needed" ? "Add a name." : r.error === "signed_out" ? "You were signed out. Reload and sign in again." : "Couldn't save. Try again.");
+    });
+  const fld = (k: string, label: string, type = "text") => <label key={k}>{label}<input type={type} value={f[k] || ""} onChange={set(k)} /></label>;
+  return (
+    <section className="crm-panel crm-add" aria-label="Add a lead">
+      <div className="crm-detail-head"><h2>Add a lead</h2><button type="button" onClick={onClose} aria-label="Close">×</button></div>
+      <div className="crm-addgrid">
+        {fld("name", "Name *")}{fld("business", "Business")}{fld("email", "Email", "email")}{fld("phone", "Phone", "tel")}
+        {fld("website", "Website")}{fld("utm_source", "Source (cold email, referral, call)")}{fld("wants", "Wants")}
+      </div>
+      <label>Message or notes<textarea rows={3} value={f.message || ""} onChange={set("message")} /></label>
+      <div className="crm-save"><button type="button" onClick={submit} disabled={pending}>{pending ? "Saving…" : "Save lead"}</button>{msg ? <span className="crm-err" role="alert">{msg}</span> : null}</div>
+    </section>
+  );
+}
