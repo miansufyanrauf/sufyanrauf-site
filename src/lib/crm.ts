@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 
 // Private lead CRM at /leads.
 // - Password: CRM_PASSWORD, or LEADS_KEY when that is not set (so the existing key keeps working with no new setup).
@@ -187,4 +187,16 @@ export async function recordBooking(b: BookingInput) {
     meta.log.push({ at: now, outcome: "Booking rescheduled", note: `Moved on Cal.com${startTxt}` });
   }
   await saveMeta(id, meta);
+}
+
+// Deleting a lead moves it to trash/<id>.json (lead, CRM notes and the time it was deleted) and removes it
+// from the CRM. Nothing is gone for good, so a lead deleted by mistake can still be put back from the Blob store.
+export async function trashLead(id: string) {
+  if (!validId(id)) throw new Error("bad_id");
+  const [lead, meta] = await Promise.all([readJson<Record<string, string>>(`leads/${id}.json`), readJson<Partial<Meta>>(`crm/${id}.json`)]);
+  if (!lead && !meta) return;
+  await put(`trash/${id}.json`, JSON.stringify({ lead, meta, deleted_at: new Date().toISOString() }, null, 2), {
+    access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,
+  });
+  await del([`leads/${id}.json`, `crm/${id}.json`].filter((p) => (p.startsWith("leads/") ? lead : meta)));
 }

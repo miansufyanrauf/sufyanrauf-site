@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
-import { addLead, saveLead } from "./actions";
+import { addLead, deleteLeads, saveLead } from "./actions";
 import type { GoogleData, Point } from "@/lib/google";
 
 type Status = "new" | "contacted" | "booked" | "proposal" | "won" | "lost";
@@ -99,23 +99,49 @@ export function CrmApp({ rows: initial, error, now, google }: { rows: Row[]; err
   const nowMs = +new Date(now);
   const today = now.slice(0, 10);
 
+  // The website's smooth scrolling (Lenis) takes over the mouse wheel; the CRM scrolls natively.
+  useEffect(() => {
+    const w = window as Window & { lenis?: { stop: () => void; start: () => void }; __lenis?: { stop: () => void; start: () => void } };
+    const l = w.lenis || w.__lenis;
+    l?.stop();
+    return () => l?.start();
+  }, []);
   // Dates and times are shown in the viewer's own time zone, so the screen is drawn in the browser only.
   const [ready, setReady] = useState(false);
   // The tab lives in the address (#pipeline), so a refresh or a phone bookmark opens the same screen.
   useEffect(() => {
-    const h = location.hash.slice(1) as Tab;
-    if (TABS.some(([t]) => t === h)) setTab(h);
+    const read = () => { const h = location.hash.slice(1) as Tab; if (TABS.some(([t]) => t === h)) setTab(h); };
+    read();
     setReady(true);
+    addEventListener("hashchange", read);
+    return () => removeEventListener("hashchange", read);
   }, []);
   const go = (t: Tab) => { setTab(t); history.replaceState(null, "", `#${t}`); window.scrollTo(0, 0); };
-  const openLead = (id: string) => { setOpenId(id); go("leads"); };
+  const openLead = (id: string) => setOpenId(id);
   const update = (id: string, meta: Meta) => setRows((rs) => rs.map((r) => (r.id === id ? ({ ...r, meta } as Row) : r)));
+  const [toast, setToast] = useState<{ msg: string; bad?: boolean; n: number } | null>(null);
+  const notify = (msg: string, bad?: boolean) => setToast({ msg, bad, n: Date.now() });
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3200); return () => clearTimeout(t); }, [toast]);
+  const [confirmIds, setConfirmIds] = useState<string[] | null>(null);
+  const removed = (ids: string[]) => {
+    const gone = new Set(ids);
+    setRows((rs) => rs.filter((r) => !gone.has(r.id)));
+    if (openId && gone.has(openId)) setOpenId(null);
+    notify(ids.length === 1 ? "Lead deleted" : `${ids.length} leads deleted`);
+  };
+  const open = rows.find((r) => r.id === openId) || null;
+  // Escape closes the top layer: the delete popup first, then the lead drawer
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key !== "Escape") return; if (confirmIds) setConfirmIds(null); else if (openId) setOpenId(null); };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, [confirmIds, openId]);
   const newCount = rows.filter((r) => r.meta.status === "new").length;
   const upcoming = rows.filter((r) => isBooking(r) && r.booking_status !== "cancelled" && +new Date(r.booking_start) > nowMs).length;
 
-  if (!ready) return <div className="crm" aria-busy="true"><p className="crm-dim" style={{ margin: "auto", padding: 40 }}>Loading leads…</p></div>;
+  if (!ready) return <div className="crm" data-lenis-prevent aria-busy="true"><p className="crm-dim" style={{ margin: "auto", padding: 40 }}>Loading leads…</p></div>;
   return (
-    <div className="crm" data-clarity-mask="true">
+    <div className="crm" data-lenis-prevent data-clarity-mask="true">
       <nav className="crm-nav" aria-label="CRM">
         <div className="crm-brand"><Logo /><span>Sufyan Rauf <em>CRM</em></span></div>
         {TABS.map(([t, label]) => (
@@ -132,11 +158,19 @@ export function CrmApp({ rows: initial, error, now, google }: { rows: Row[]; err
         {error ? <p className="crm-err" role="alert">{error}</p> : null}
         {adding ? <AddLead onClose={() => setAdding(false)} onAdded={(r) => { setRows((rs) => [r, ...rs]); setAdding(false); openLead(r.id); }} /> : null}
         {tab === "dashboard" ? <Dashboard rows={rows} nowMs={nowMs} today={today} go={go} openLead={openLead} onAdd={() => setAdding(true)} google={google} /> : null}
-        {tab === "leads" ? <Leads rows={rows} nowMs={nowMs} today={today} openId={openId} setOpenId={setOpenId} onSaved={update} onAdd={() => setAdding(true)} /> : null}
+        {tab === "leads" ? <Leads rows={rows} nowMs={nowMs} today={today} openId={openId} setOpenId={setOpenId} onSaved={update} onAdd={() => setAdding(true)} onDelete={setConfirmIds} notify={notify} /> : null}
         {tab === "pipeline" ? <Pipeline rows={rows} nowMs={nowMs} today={today} openLead={openLead} onSaved={update} /> : null}
         {tab === "bookings" ? <Bookings rows={rows} nowMs={nowMs} openLead={openLead} /> : null}
         {tab === "website" ? <Website rows={rows} google={google} /> : null}
       </main>
+
+      {open ? (
+        <div className="crm-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpenId(null); }}>
+          <Detail key={open.id + open.meta.updated} row={open} onClose={() => setOpenId(null)} onSaved={(id, m) => { update(id, m); notify("Saved"); }} onDelete={() => setConfirmIds([open.id])} />
+        </div>
+      ) : null}
+      {confirmIds ? <ConfirmDelete ids={confirmIds} rows={rows} onClose={() => setConfirmIds(null)} onDone={(ids) => { setConfirmIds(null); removed(ids); }} onError={(m) => notify(m, true)} /> : null}
+      {toast ? <div key={toast.n} className={`crm-toast${toast.bad ? " is-bad" : ""}`} role="status">{toast.msg}</div> : null}
     </div>
   );
 }
@@ -270,7 +304,11 @@ function CallItem({ r, openLead }: { r: Row; openLead: (id: string) => void }) {
 
 /* ---------------- Leads ---------------- */
 
-function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd }: { rows: Row[]; nowMs: number; today: string; openId: string | null; setOpenId: (id: string | null) => void; onSaved: (id: string, m: Meta) => void; onAdd: () => void }) {
+type SortKey = "at" | "name" | "stage";
+function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd, onDelete, notify }: { rows: Row[]; nowMs: number; today: string; openId: string | null; setOpenId: (id: string | null) => void; onSaved: (id: string, m: Meta) => void; onAdd: () => void; onDelete: (ids: string[]) => void; notify: (m: string, bad?: boolean) => void }) {
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [sort, setSort] = useState<{ k: SortKey; asc: boolean }>({ k: "at", asc: false });
+  const [moving, startMove] = useTransition();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"" | Status | "due">("");
   const [form, setForm] = useState("");
@@ -294,9 +332,31 @@ function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd }: { rows
         if (!words.every((w) => hay.includes(w))) return false;
       }
       return true;
+    }).sort((a, b) => {
+      const v = sort.k === "name" ? (a.name || "").localeCompare(b.name || "") : sort.k === "stage" ? STATUSES.indexOf(a.meta.status) - STATUSES.indexOf(b.meta.status) : (a.at || "").localeCompare(b.at || "");
+      return sort.asc ? v : -v;
     });
-  }, [rows, q, status, form, source, today]);
-  const open = rows.find((r) => r.id === openId) || null;
+  }, [rows, q, status, form, source, today, sort]);
+  // forget picks for leads that are gone or filtered out
+  const visible = new Set(shown.map((r) => r.id));
+  const sel = [...picked].filter((id) => visible.has(id));
+  const allOn = !!shown.length && sel.length === shown.length;
+  const toggle = (id: string) => setPicked((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const sortBy = (k: SortKey) => setSort((s) => ({ k, asc: s.k === k ? !s.asc : k !== "at" }));
+  const arrow = (k: SortKey) => (sort.k === k ? (sort.asc ? " ↑" : " ↓") : "");
+  const ariaSort = (k: SortKey) => (sort.k === k ? (sort.asc ? "ascending" : "descending") : "none") as "ascending" | "descending" | "none";
+  const moveAll = (to: Status) =>
+    startMove(async () => {
+      let ok = 0;
+      for (const id of sel) {
+        const r = rows.find((x) => x.id === id);
+        if (!r || r.meta.status === to) continue;
+        const res = await saveLead(id, { status: to, notes: r.meta.notes, follow_up: r.meta.follow_up, log: [...r.meta.log, { at: new Date().toISOString(), outcome: `Moved to ${LABEL[to]}`, note: "" }] });
+        if (res.ok) { onSaved(id, res.meta); ok++; } else { notify(res.error === "signed_out" ? "You were signed out. Reload and sign in." : "Couldn't move every lead. Try again.", true); break; }
+      }
+      if (ok) notify(`${ok} lead${ok === 1 ? "" : "s"} moved to ${LABEL[to]}`);
+      setPicked(new Set());
+    });
   const formName = (f: string) => (f === "free-audit" ? "Free audit" : f === "booking" ? "Booking" : f === "manual" ? "Added by hand" : f);
 
   return (
@@ -320,13 +380,31 @@ function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd }: { rows
         <select value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source"><option value="">All sources</option>{sources.map((s) => <option key={s}>{s}</option>)}</select>
         <select value={form} onChange={(e) => setForm(e.target.value)} aria-label="Form"><option value="">All forms</option>{forms.map((f) => <option key={f} value={f}>{formName(f)}</option>)}</select>
       </div>
+      {sel.length ? (
+        <div className="crm-bulk" role="region" aria-label="Selected leads">
+          <b>{sel.length} selected</b>
+          <select value="" disabled={moving} onChange={(e) => e.target.value && moveAll(e.target.value as Status)} aria-label="Move selected leads to">
+            <option value="">{moving ? "Moving…" : "Move to…"}</option>
+            {STATUSES.map((s) => <option key={s} value={s}>{LABEL[s]}</option>)}
+          </select>
+          <button type="button" className="crm-btn is-danger" onClick={() => onDelete(sel)}>Delete</button>
+          <button type="button" className="crm-linkbtn" onClick={() => setPicked(new Set())}>Clear</button>
+        </div>
+      ) : null}
       <div className="crm-body">
         <div className="crm-tablewrap">
           <table className="crm-table">
-            <thead><tr><th scope="col">Lead</th><th scope="col">Wants</th><th scope="col">Source</th><th scope="col">Stage</th><th scope="col">Received</th></tr></thead>
+            <thead><tr>
+              <th scope="col" className="crm-check"><input type="checkbox" checked={allOn} onChange={() => setPicked(allOn ? new Set() : new Set(shown.map((r) => r.id)))} aria-label="Select all leads shown" /></th>
+              <th scope="col" aria-sort={ariaSort("name")}><button type="button" className="crm-sort" onClick={() => sortBy("name")}>Lead{arrow("name")}</button></th>
+              <th scope="col">Wants</th><th scope="col">Source</th>
+              <th scope="col" aria-sort={ariaSort("stage")}><button type="button" className="crm-sort" onClick={() => sortBy("stage")}>Stage{arrow("stage")}</button></th>
+              <th scope="col" aria-sort={ariaSort("at")}><button type="button" className="crm-sort" onClick={() => sortBy("at")}>Received{arrow("at")}</button></th>
+            </tr></thead>
             <tbody>
               {shown.map((r) => (
-                <tr key={r.id} className={r.id === openId ? "is-open" : ""} onClick={() => setOpenId(r.id)}>
+                <tr key={r.id} className={`${r.id === openId ? "is-open" : ""}${picked.has(r.id) ? " is-picked" : ""}`} onClick={() => setOpenId(r.id)}>
+                  <td className="crm-check" onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={picked.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Select ${r.name || "lead"}`} /></td>
                   <td><button type="button" className="crm-name" onClick={() => setOpenId(r.id)}>{r.name || "(no name)"}</button><div className="crm-dim">{[r.business, r.city].filter(Boolean).join(" · ") || r.email}</div></td>
                   <td>{isBooking(r) ? <><span className={`crm-tag s-${r.booking_status === "cancelled" ? "lost" : "booked"}`}>{r.booking_status === "cancelled" ? "Cancelled" : "Call"}</span> {when(r.booking_start)}</> : r.wants}</td>
                   <td>{sourceOf(r)}<div className="crm-dim">{r.utm_campaign || (r.first_landing && r.first_landing !== "/" ? r.first_landing : "")}</div></td>
@@ -334,11 +412,10 @@ function Leads({ rows, nowMs, today, openId, setOpenId, onSaved, onAdd }: { rows
                   <td className="crm-dim crm-mono">{ago(r.at, nowMs)}</td>
                 </tr>
               ))}
-              {!shown.length ? <tr><td colSpan={5} className="crm-empty">{rows.length ? "No leads match these filters." : "No leads yet."}</td></tr> : null}
+              {!shown.length ? <tr><td colSpan={6} className="crm-empty">{!rows.length ? "No leads yet. They appear here as soon as someone sends a form or books a call." : status === "due" ? "No follow-ups due. Open a lead and set a follow-up date to get a reminder here." : "No leads match these filters."}</td></tr> : null}
             </tbody>
           </table>
         </div>
-        {open ? <Detail key={open.id + open.meta.updated} row={open} onClose={() => setOpenId(null)} onSaved={onSaved} /> : null}
       </div>
     </>
   );
@@ -576,7 +653,7 @@ const countryName3 = (c: string) => (ISO3[c] ? countryName(ISO3[c]) : c);
 
 /* ---------------- Lead detail ---------------- */
 
-function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSaved: (id: string, m: Meta) => void }) {
+function Detail({ row, onClose, onSaved, onDelete }: { row: Row; onClose: () => void; onSaved: (id: string, m: Meta) => void; onDelete: () => void }) {
   const [status, setStatus] = useState<Status>(row.meta.status);
   const [notes, setNotes] = useState(row.meta.notes);
   const [follow, setFollow] = useState(row.meta.follow_up);
@@ -601,18 +678,19 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
     setLogNote("");
   };
 
-  // on a phone the panel sits under the list, so bring it into view when a lead opens
-  useEffect(() => {
-    if (window.innerWidth < 1180) document.getElementById("crm-detail")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
+  // keyboard users land in the drawer when it opens
+  useEffect(() => { document.getElementById("crm-detail")?.focus(); }, []);
   const extra = Object.keys(row).filter((k) => !KNOWN.has(k) && row[k]);
   const fields = [...LABELS, ...extra.map((k) => [k, k] as [string, string])].filter(([k]) => row[k]);
 
   return (
-    <aside id="crm-detail" className="crm-detail" aria-label={`Lead: ${row.name}`}>
+    <aside id="crm-detail" className="crm-detail" role="dialog" aria-modal="true" tabIndex={-1} aria-label={`Lead: ${row.name}`}>
       <div className="crm-detail-head">
         <div><h2>{row.name || "(no name)"}</h2><p className="crm-dim">{[row.business, row.website && host(row.website)].filter(Boolean).join(" · ")}</p></div>
-        <button type="button" onClick={onClose} aria-label="Close">×</button>
+        <div className="crm-row">
+          <button type="button" className="crm-iconbtn is-danger" onClick={onDelete} aria-label="Delete this lead" title="Delete lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13" /></svg></button>
+          <button type="button" className="crm-iconbtn" onClick={onClose} aria-label="Close">×</button>
+        </div>
       </div>
       <div className="crm-actions">
         {row.phone ? <a className="is-amber" href={`tel:${row.phone}`}>Call</a> : null}
@@ -698,5 +776,39 @@ function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (r: Row) 
       <label>Message or notes<textarea rows={3} value={f.message || ""} onChange={set("message")} /></label>
       <div className="crm-save"><button type="button" onClick={submit} disabled={pending}>{pending ? "Saving…" : "Save lead"}</button>{msg ? <span className="crm-err" role="alert">{msg}</span> : null}</div>
     </section>
+  );
+}
+
+/* ---------------- Delete, with a typed confirmation ---------------- */
+
+function ConfirmDelete({ ids, rows, onClose, onDone, onError }: { ids: string[]; rows: Row[]; onClose: () => void; onDone: (ids: string[]) => void; onError: (m: string) => void }) {
+  const [typed, setTyped] = useState("");
+  const [pending, start] = useTransition();
+  const names = ids.map((id) => rows.find((r) => r.id === id)?.name || "(no name)");
+  const ok = typed.trim().toUpperCase() === "DELETE";
+  const go = () =>
+    start(async () => {
+      const r = await deleteLeads(ids);
+      if (r.ok) onDone(r.deleted);
+      else {
+        if (r.deleted?.length) onDone(r.deleted);
+        onError(r.error === "signed_out" ? "You were signed out. Reload and sign in again." : "Couldn't delete. Try again.");
+      }
+    });
+  return (
+    <div className="crm-layer is-center" onMouseDown={(e) => { if (e.target === e.currentTarget && !pending) onClose(); }}>
+      <form className="crm-modal" role="alertdialog" aria-modal="true" aria-labelledby="del-h" aria-describedby="del-d" onSubmit={(e) => { e.preventDefault(); if (ok && !pending) go(); }}>
+        <h2 id="del-h">Delete {ids.length === 1 ? "this lead" : `${ids.length} leads`}?</h2>
+        <p id="del-d" className="crm-dim">
+          {ids.length === 1 ? <b className="crm-fg">{names[0]}</b> : <b className="crm-fg">{names.slice(0, 3).join(", ")}{names.length > 3 ? ` and ${names.length - 3} more` : ""}</b>} will be removed from the CRM, with its notes and call log.
+        </p>
+        <label htmlFor="del-in">Type <b className="crm-fg">DELETE</b> to confirm</label>
+        <input id="del-in" value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus autoComplete="off" spellCheck={false} placeholder="DELETE" />
+        <div className="crm-row crm-end">
+          <button type="button" className="crm-btn" onClick={onClose} disabled={pending}>Cancel</button>
+          <button type="submit" className="crm-btn is-danger" disabled={!ok || pending}>{pending ? "Deleting…" : ids.length === 1 ? "Delete lead" : `Delete ${ids.length} leads`}</button>
+        </div>
+      </form>
+    </div>
   );
 }

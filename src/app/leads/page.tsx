@@ -19,7 +19,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
   if (!sessionOk(jar.get(COOKIE)?.value)) {
     const configured = !!(process.env.CRM_PASSWORD || process.env.LEADS_KEY);
     return (
-      <main className="crm crm-login">
+      <main className="crm crm-login" data-lenis-prevent>
         <form method="post" action="/leads/auth" className="crm-card">
           <h1><svg className="crm-logo" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 15c2.2 2 9 2.4 9-1.8C11 9 2.5 11 2.5 6.4 2.5 2.6 8.6 2.3 10.6 4.2M15 18V2.5h5.2a4.2 4.2 0 0 1 0 8.4H15m5.2 0L26 18" /></svg> CRM</h1>
           {configured ? (
