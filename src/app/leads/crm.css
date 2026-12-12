@@ -203,3 +203,14 @@
 .crm-day button { padding: 10px; border-radius: 10px; background: rgba(56,152,255,.16); font-size: 13px; text-align: left; display: flex; flex-direction: column; }
 
 @media (prefers-reduced-motion: reduce) { .crm-logo-ink, .crm-logo-pen { animation: none; } .crm-logo-ink { stroke-dasharray: none; } .crm-logo-pen { display: none; } .crm-col { transition: none; } }
+
+/* Google line charts */
+.crm-area { fill: currentColor; opacity: .12; }
+.crm-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.crm-hit { fill: transparent; }
+.crm-hit:hover { fill: currentColor; }
+.crm-chart .is-amber, .crm-key.is-amber { color: var(--amber); }
+.crm-chart .is-blue, .crm-key.is-blue { color: var(--blue); }
+.crm-key { display: inline-block; width: 10px; height: 3px; border-radius: 2px; background: currentColor; vertical-align: middle; margin: 0 4px 0 10px; }
+.crm-small { font-size: 12px; margin-top: 8px; }
+.crm-tablewrap { overflow-x: auto; }

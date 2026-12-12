@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { COOKIE, loadRows, sessionOk } from "@/lib/crm";
+import { loadGoogle } from "@/lib/google";
 import { CrmApp } from "./CrmApp";
 import "./crm.css";
 
@@ -38,10 +39,12 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
 
   let rows: Awaited<ReturnType<typeof loadRows>> = [];
   let error = "";
+  const googleP = loadGoogle(28);
   try {
     rows = await loadRows();
   } catch {
     error = "Couldn't read the lead store. Check the Blob storage connection in Vercel.";
   }
-  return <CrmApp rows={rows} error={error} now={new Date().toISOString()} />;
+  const google = await googleP;
+  return <CrmApp rows={rows} error={error} now={new Date().toISOString()} google={google} />;
 }

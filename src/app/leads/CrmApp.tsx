@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { addLead, saveLead } from "./actions";
+import type { GoogleData, Point } from "@/lib/google";
 
 type Status = "new" | "contacted" | "booked" | "proposal" | "won" | "lost";
 type LogEntry = { at: string; outcome: string; note: string };
@@ -90,7 +91,7 @@ function Logo() {
   );
 }
 
-export function CrmApp({ rows: initial, error, now }: { rows: Row[]; error: string; now: string }) {
+export function CrmApp({ rows: initial, error, now, google }: { rows: Row[]; error: string; now: string; google: GoogleData }) {
   const [rows, setRows] = useState(initial);
   const [tab, setTab] = useState<Tab>("dashboard");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -130,11 +131,11 @@ export function CrmApp({ rows: initial, error, now }: { rows: Row[]; error: stri
       <main className="crm-main">
         {error ? <p className="crm-err" role="alert">{error}</p> : null}
         {adding ? <AddLead onClose={() => setAdding(false)} onAdded={(r) => { setRows((rs) => [r, ...rs]); setAdding(false); openLead(r.id); }} /> : null}
-        {tab === "dashboard" ? <Dashboard rows={rows} nowMs={nowMs} today={today} go={go} openLead={openLead} onAdd={() => setAdding(true)} /> : null}
+        {tab === "dashboard" ? <Dashboard rows={rows} nowMs={nowMs} today={today} go={go} openLead={openLead} onAdd={() => setAdding(true)} google={google} /> : null}
         {tab === "leads" ? <Leads rows={rows} nowMs={nowMs} today={today} openId={openId} setOpenId={setOpenId} onSaved={update} onAdd={() => setAdding(true)} /> : null}
         {tab === "pipeline" ? <Pipeline rows={rows} nowMs={nowMs} today={today} openLead={openLead} onSaved={update} /> : null}
         {tab === "bookings" ? <Bookings rows={rows} nowMs={nowMs} openLead={openLead} /> : null}
-        {tab === "website" ? <Website rows={rows} /> : null}
+        {tab === "website" ? <Website rows={rows} google={google} /> : null}
       </main>
     </div>
   );
@@ -142,7 +143,7 @@ export function CrmApp({ rows: initial, error, now }: { rows: Row[]; error: stri
 
 /* ---------------- Dashboard ---------------- */
 
-function Dashboard({ rows, nowMs, today, go, openLead, onAdd }: { rows: Row[]; nowMs: number; today: string; go: (t: Tab) => void; openLead: (id: string) => void; onAdd: () => void }) {
+function Dashboard({ rows, nowMs, today, go, openLead, onAdd, google }: { rows: Row[]; nowMs: number; today: string; go: (t: Tab) => void; openLead: (id: string) => void; onAdd: () => void; google: GoogleData }) {
   const [days, setDays] = useState(28);
   const from = nowMs - days * 864e5;
   const prevFrom = from - days * 864e5;
@@ -191,7 +192,11 @@ function Dashboard({ rows, nowMs, today, go, openLead, onAdd }: { rows: Row[]; n
         <Kpi label="Calls booked" value={booked} note={cancelled ? `${cancelled} cancelled` : "from your calendar"} />
         <Kpi label="Follow-ups due" value={due.length} note={due.length ? "do these today" : "all clear"} hot={!!due.length} />
         <Kpi label="Won" value={won} note={rows.length ? `${Math.round((won / rows.length) * 100)}% of all leads` : "no leads yet"} />
-        <button type="button" className="crm-kpi is-link" onClick={() => go("website")}><span>Website & Google</span><b>Open</b><small>visitors, searches, countries</small></button>
+        {google.ok && google.ga ? (
+          <button type="button" className="crm-kpi is-link" onClick={() => go("website")}><span>Website visitors, 28d</span><b>{fmt(google.ga.users)}</b><small>{google.gsc ? `${fmt(google.gsc.impressions)} Google impressions` : "open Website & Google"}</small></button>
+        ) : (
+          <button type="button" className="crm-kpi is-link" onClick={() => go("website")}><span>Website & Google</span><b>Open</b><small>visitors, searches, countries</small></button>
+        )}
       </section>
 
       <section className="crm-grid2">
@@ -449,15 +454,112 @@ function Bookings({ rows, nowMs, openLead }: { rows: Row[]; nowMs: number; openL
 
 /* ---------------- Website & Google ---------------- */
 
-function Website({ rows }: { rows: Row[] }) {
+const fmt = (n: number) => (n >= 10000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}k` : Math.round(n).toLocaleString("en-US"));
+const pct = (now: number, before: number) => (before ? `${now >= before ? "+" : ""}${Math.round(((now - before) / before) * 100)}% vs previous 28d` : "first 28 days of data");
+const CHANNEL: Record<string, string> = { Direct: "Direct (typed or bookmarked)", "Organic Search": "Google and other search", Unassigned: "Unknown", Referral: "Other websites", "Organic Social": "Social media", Email: "Email", "Paid Search": "Google Ads", "Paid Social": "Meta and other ads" };
+
+function LineChart({ series, label }: { series: { name: string; pts: Point[]; cls: string }[]; label: string }) {
+  const pts = series[0]?.pts || [];
+  if (!pts.length) return <p className="crm-dim">No data for this period yet.</p>;
+  const W = 700, H = 160, n = pts.length;
+  const x = (i: number) => (n === 1 ? W / 2 : (i / (n - 1)) * W);
+  return (
+    <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={label} className="crm-chart">
+      <line x1="0" y1={H} x2={W} y2={H} className="crm-axis" />
+      {series.map((s) => {
+        const max = Math.max(1, ...s.pts.map((p) => p.v));
+        const y = (v: number) => H - 6 - (v / max) * (H - 24);
+        const line = s.pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+        return (
+          <g key={s.name} className={s.cls}>
+            <path d={`${line}L${W},${H}L0,${H}Z`} className="crm-area" />
+            <path d={line} className="crm-line" />
+            {s.pts.map((p, i) => <circle key={p.d} cx={x(i)} cy={y(p.v)} r="7" className="crm-hit"><title>{`${p.d}: ${p.v} ${s.name}`}</title></circle>)}
+          </g>
+        );
+      })}
+      <text x="0" y={H + 15} className="crm-tick">{pts[0].d.slice(5)}</text>
+      <text x={W} y={H + 15} textAnchor="end" className="crm-tick">{pts[n - 1].d.slice(5)}</text>
+    </svg>
+  );
+}
+
+function Website({ rows, google }: { rows: Row[]; google: GoogleData }) {
+  const ga = google.ok ? google.ga : null;
+  const gsc = google.ok ? google.gsc : null;
+  const note = !google.ok
+    ? google.reason === "not_connected"
+      ? "Google isn't connected yet. Until it is, the buttons below open Analytics, Search Console and Clarity directly."
+      : `Couldn't reach Google just now (${google.detail || "unknown error"}). Try again in a few minutes.`
+    : `Last 28 days. Updated ${new Date(google.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}; refreshes every 30 minutes.`;
   return (
     <>
       <header className="crm-head">
-        <div><h1>Website &amp; Google</h1><p className="crm-dim">Live visitor and Google search charts appear here once Google Analytics and Search Console are connected. Until then, the buttons open them directly.</p></div>
+        <div><h1>Website &amp; Google</h1><p className="crm-dim">{note}</p>{google.ok && google.problems.length ? <p className="crm-err">{google.problems.join(" · ")}</p> : null}</div>
       </header>
+
+      {ga ? (
+        <>
+          <section className="crm-kpis">
+            <div className="crm-kpi"><span>Visitors</span><b>{fmt(ga.users)}</b><small className={ga.users >= ga.prevUsers ? "is-good" : ""}>{pct(ga.users, ga.prevUsers)}</small></div>
+            <div className="crm-kpi"><span>Visits</span><b>{fmt(ga.sessions)}</b><small>sessions</small></div>
+            <div className="crm-kpi"><span>Page views</span><b>{fmt(ga.views)}</b><small>{ga.sessions ? `${(ga.views / ga.sessions).toFixed(1)} per visit` : ""}</small></div>
+            {gsc ? <div className="crm-kpi"><span>Seen on Google</span><b>{fmt(gsc.impressions)}</b><small>impressions</small></div> : null}
+            {gsc ? <div className="crm-kpi"><span>Clicks from Google</span><b>{fmt(gsc.clicks)}</b><small>{(gsc.ctr * 100).toFixed(1)}% click rate · position {gsc.position ? gsc.position.toFixed(1) : "-"}</small></div> : null}
+          </section>
+          <section className="crm-grid2">
+            <div className="crm-panel">
+              <div className="crm-panelhead"><h2>Visitors per day</h2><span className="crm-dim">Google Analytics</span></div>
+              <LineChart series={[{ name: "visitors", pts: ga.daily, cls: "is-amber" }]} label={`Line chart of daily visitors, ${ga.users} in total over 28 days.`} />
+              <p className="crm-dim crm-small">Part of this traffic is bots from US data centres; real visitors are usually fewer.</p>
+            </div>
+            <div className="crm-panel">
+              <h2>How they arrive</h2>
+              <Bars items={ga.channels.map(([k, v]) => [CHANNEL[k] || k, v])} />
+              <h2 style={{ marginTop: 18 }}>Devices</h2>
+              <Bars items={ga.devices.map(([k, v]) => [k[0].toUpperCase() + k.slice(1), v])} />
+            </div>
+          </section>
+          <section className="crm-grid2">
+            <div className="crm-panel"><h2>Most viewed pages</h2><Bars items={ga.pages} /></div>
+            <div className="crm-panel"><h2>Visitor countries</h2><Bars items={ga.countries} /></div>
+          </section>
+        </>
+      ) : null}
+
+      {gsc ? (
+        <>
+          <section className="crm-grid2">
+            <div className="crm-panel">
+              <div className="crm-panelhead"><h2>Google search, per day</h2><span className="crm-dim"><i className="crm-key is-blue" /> impressions <i className="crm-key is-amber" /> clicks</span></div>
+              <LineChart
+                series={[
+                  { name: "impressions", pts: gsc.daily.map((d) => ({ d: d.d, v: d.impressions })), cls: "is-blue" },
+                  { name: "clicks", pts: gsc.daily.map((d) => ({ d: d.d, v: d.clicks })), cls: "is-amber" },
+                ]}
+                label={`Line chart of Google impressions and clicks per day: ${gsc.impressions} impressions and ${gsc.clicks} clicks.`}
+              />
+              <p className="crm-dim crm-small">Each line has its own scale. Search Console runs about two days behind.</p>
+            </div>
+            <div className="crm-panel"><h2>Pages shown on Google</h2><Bars items={gsc.pages} /><h2 style={{ marginTop: 18 }}>Searchers&apos; countries</h2><Bars items={gsc.countries.map(([k, v]) => [countryName3(k), v])} /></div>
+          </section>
+          <section className="crm-panel">
+            <div className="crm-panelhead"><h2>What people searched</h2><span className="crm-dim">top 15 by impressions</span></div>
+            {gsc.queries.length ? (
+              <div className="crm-tablewrap">
+                <table className="crm-table">
+                  <thead><tr><th>Search</th><th>Seen</th><th>Clicks</th><th>Position</th></tr></thead>
+                  <tbody>{[...gsc.queries].sort((a, b) => b.impressions - a.impressions).map((r) => <tr key={r.q}><td>{r.q}</td><td>{fmt(r.impressions)}</td><td>{r.clicks}</td><td>{r.position.toFixed(1)}</td></tr>)}</tbody>
+                </table>
+              </div>
+            ) : <p className="crm-dim">No searches yet. New sites usually take a few weeks to show up.</p>}
+          </section>
+        </>
+      ) : null}
+
       <section className="crm-kpis">
-        <a className="crm-kpi is-link" href={GA4} target="_blank" rel="noopener noreferrer"><span>Google Analytics</span><b>Visitors</b><small>countries, pages, devices</small></a>
-        <a className="crm-kpi is-link" href={GSC} target="_blank" rel="noopener noreferrer"><span>Search Console</span><b>Searches</b><small>clicks, impressions, position</small></a>
+        <a className="crm-kpi is-link" href={GA4} target="_blank" rel="noopener noreferrer"><span>Google Analytics</span><b>Open</b><small>full reports</small></a>
+        <a className="crm-kpi is-link" href={GSC} target="_blank" rel="noopener noreferrer"><span>Search Console</span><b>Open</b><small>indexing, sitemaps</small></a>
         <a className="crm-kpi is-link" href={`${CLARITY}/impressions`} target="_blank" rel="noopener noreferrer"><span>Microsoft Clarity</span><b>Recordings</b><small>watch real visits</small></a>
       </section>
       <section className="crm-grid2">
@@ -467,6 +569,10 @@ function Website({ rows }: { rows: Row[] }) {
     </>
   );
 }
+
+// Search Console gives three-letter country codes (USA, PAK)
+const ISO3: Record<string, string> = { USA: "US", PAK: "PK", GBR: "GB", CAN: "CA", AUS: "AU", ARE: "AE", NLD: "NL", IND: "IN", DEU: "DE", FRA: "FR", SAU: "SA", NZL: "NZ", IRL: "IE" };
+const countryName3 = (c: string) => (ISO3[c] ? countryName(ISO3[c]) : c);
 
 /* ---------------- Lead detail ---------------- */
 

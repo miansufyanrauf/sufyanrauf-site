@@ -180,6 +180,8 @@ export async function recordBooking(b: BookingInput) {
     if (last?.outcome === "Call booked" && last.note.endsWith(startTxt)) return;
     meta.log.push({ at: now, outcome: "Call booked", note: `Booked via ${rec.booked_via}${startTxt}` });
   } else if (b.status === "cancelled") {
+    // a cancelled call is no longer booked: put it back with leads to chase
+    if (meta.status === "booked") meta.status = "contacted";
     meta.log.push({ at: now, outcome: "Booking cancelled", note: `Cancelled on Cal.com${startTxt}` });
   } else {
     meta.log.push({ at: now, outcome: "Booking rescheduled", note: `Moved on Cal.com${startTxt}` });
