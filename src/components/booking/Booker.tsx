@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/content";
 import { track } from "@/lib/track";
+import { readTouch } from "@/components/Touch";
 
 // The site's own booking calendar. Slots come from Cal.com through /api/booking/slots and
 // bookings go through /api/booking, so the visitor's browser never has to reach cal.com.
@@ -189,6 +190,8 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
         email: String(f.get("email") || ""),
         notes: String(f.get("notes") || ""),
         company: String(f.get("company") || ""),
+        page: location.pathname,
+        ...readTouch(),
       };
       setSending(true);
       setMsg("");

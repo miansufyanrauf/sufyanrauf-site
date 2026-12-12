@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { recordBooking } from "@/lib/crm";
 import { CAL_API, CAL_EVENT, CAL_USER, calHeaders, validTimeZone } from "@/lib/cal";
 
 // Books a slot on the Cal.com event. Cal.com sends the Google Meet invite and the
@@ -43,6 +44,22 @@ export async function POST(req: Request) {
       console.error("booking", r.status, JSON.stringify(j).slice(0, 400));
       // 400 from Cal.com almost always means the slot was just taken.
       return NextResponse.json({ ok: false, error: r.status === 400 || r.status === 409 ? "taken" : "failed" }, { status: 502 });
+    }
+    // Keep the booking in the /leads CRM. Runs after the answer, so a storage problem never blocks the visitor.
+    const uid = j.data.uid;
+    if (uid) {
+      const extra: Record<string, string> = {};
+      for (const k of ["page", "first_landing", "first_ref", "first_utm", "first_at", "cta", "trail"]) {
+        const v = str(b[k], k === "trail" ? 600 : 200);
+        if (v) extra[k] = v;
+      }
+      extra.country = req.headers.get("x-vercel-ip-country") || "";
+      extra.city = decodeURIComponent(req.headers.get("x-vercel-ip-city") || "");
+      after(() =>
+        recordBooking({ uid, status: "booked", start: j.data!.start || when.toISOString(), tz, name, email, notes, via: "website calendar", extra }).catch((e) =>
+          console.error("booking to crm", e),
+        ),
+      );
     }
     return NextResponse.json({ ok: true, uid: j.data.uid, start: j.data.start || when.toISOString() });
   } catch (e) {

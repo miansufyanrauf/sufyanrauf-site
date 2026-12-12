@@ -19,12 +19,13 @@ const GA4 = "https://analytics.google.com/analytics/web/";
 // Field order and labels for the detail view. Anything else in a lead file is shown after these, so nothing is hidden.
 const LABELS: [string, string][] = [
   ["name", "Name"], ["email", "Email"], ["phone", "Phone"], ["business", "Business"], ["website", "Website"],
+  ["booking_start", "Call time"], ["booking_status", "Booking"], ["booked_via", "Booked via"], ["booking_tz", "Their time zone"],
   ["wants", "Wants"], ["spend", "Ad spend"], ["message", "Message"], ["form", "Form"], ["page", "Sent from page"],
   ["cta", "Button clicked"], ["utm_source", "UTM source"], ["utm_medium", "UTM medium"], ["utm_campaign", "UTM campaign"],
   ["first_landing", "First visit page"], ["first_ref", "First visit came from"], ["first_utm", "First visit UTM"],
   ["first_at", "First visit time"], ["trail", "Pages viewed"], ["city", "City"], ["country", "Country"], ["at", "Received"],
 ];
-const KNOWN = new Set([...LABELS.map(([k]) => k), "id", "meta"]);
+const KNOWN = new Set([...LABELS.map(([k]) => k), "id", "meta", "booking_uid"]);
 
 const host = (u: string) => {
   try { return new URL(/^https?:\/\//.test(u) ? u : `https://${u}`).hostname.replace(/^www\./, ""); } catch { return u; }
@@ -161,7 +162,7 @@ export function Crm({ rows: initial, error, now }: { rows: Row[]; error: string;
                   <td className="crm-dim">{when(r.at)}</td>
                   <td><button type="button" className="crm-name" onClick={() => setOpenId(r.id)}>{r.name || "(no name)"}</button>{r.business ? <div className="crm-dim">{r.business}</div> : null}</td>
                   <td>{r.email}{r.phone ? <div className="crm-dim">{r.phone}</div> : null}</td>
-                  <td className="crm-clip">{r.wants}</td>
+                  <td className="crm-clip">{r.form === "booking" && r.booking_start ? <><span className={`crm-tag s-${r.booking_status === "cancelled" ? "lost" : "booked"}`}>{r.booking_status === "cancelled" ? "Cancelled" : "Call"}</span> {when(r.booking_start)}</> : r.wants}</td>
                   <td className="crm-dim">{sourceOf(r)}{r.country ? <div>{[r.city, r.country].filter(Boolean).join(", ")}</div> : null}</td>
                   <td><span className={`crm-tag s-${r.meta.status}`}>{LABEL[r.meta.status] || r.meta.status}</span>{r.meta.log?.length ? <div className="crm-dim">{r.meta.log[r.meta.log.length - 1].outcome}</div> : null}</td>
                   <td className={r.meta.follow_up && r.meta.follow_up <= today && r.meta.status !== "won" && r.meta.status !== "lost" ? "crm-due" : "crm-dim"}>{r.meta.follow_up}</td>
@@ -266,7 +267,7 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
             <dd>
               {k === "email" ? <a href={`mailto:${row[k]}`}>{row[k]}</a>
                 : k === "website" ? <a href={webUrl(row[k])} target="_blank" rel="noopener noreferrer">{row[k]}</a>
-                : k === "at" || k === "first_at" ? when(row[k])
+                : k === "at" || k === "first_at" || k === "booking_start" ? when(row[k])
                 : k === "trail" ? row[k].split(/\s*>\s*/).filter(Boolean).map((p, i) => <span key={i} className="crm-step">{p}</span>)
                 : row[k]}
             </dd>

@@ -135,3 +135,54 @@ export async function saveMeta(id: string, m: Partial<Meta>) {
   });
   return meta;
 }
+
+// Calls booked on Cal.com (through the site's calendar or on cal.com itself) are kept as leads too, with form "booking",
+// in leads/booking-<uid>.json. A new booking moves the lead to "Call booked"; a cancellation is noted in its log.
+export type BookingInput = {
+  uid: string; status: "booked" | "cancelled" | "rescheduled"; start?: string; tz?: string;
+  name?: string; email?: string; phone?: string; notes?: string; via: string; extra?: Record<string, string>;
+};
+
+const cut = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+
+export async function recordBooking(b: BookingInput) {
+  const uid = cut(b.uid, 100).replace(/[^A-Za-z0-9_-]/g, "");
+  if (!uid) return;
+  const id = `booking-${uid}`;
+  const path = `leads/${id}.json`;
+  const old = (await readJson<Record<string, string>>(path)) || {};
+  const now = new Date().toISOString();
+  const rec: Record<string, string> = {
+    ...old,
+    form: "booking",
+    at: old.at || now,
+    name: cut(b.name, 120) || old.name || "",
+    email: cut(b.email, 200) || old.email || "",
+    phone: cut(b.phone, 60) || old.phone || "",
+    message: cut(b.notes, 1500) || old.message || "",
+    booking_uid: uid,
+    booking_start: cut(b.start, 40) || old.booking_start || "",
+    booking_tz: cut(b.tz, 64) || old.booking_tz || "",
+    booking_status: b.status,
+    booked_via: old.booked_via || cut(b.via, 60),
+    wants: old.wants || "15-minute call",
+  };
+  for (const [k, v] of Object.entries(b.extra || {})) if (!rec[k] && typeof v === "string" && v) rec[k] = v.slice(0, 600);
+  await put(path, JSON.stringify(rec, null, 2), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+
+  const metaPath = `crm/${id}.json`;
+  const meta = cleanMeta(await readJson<Partial<Meta>>(metaPath));
+  const startTxt = rec.booking_start ? ` for ${rec.booking_start.replace("T", " ").slice(0, 16)} UTC` : "";
+  if (b.status === "booked") {
+    if (meta.status === "new" || meta.status === "contacted") meta.status = "booked";
+    // the site calendar and Cal.com's webhook both report the same new booking; log it once
+    const last = meta.log[meta.log.length - 1];
+    if (last?.outcome === "Call booked" && last.note.endsWith(startTxt)) return;
+    meta.log.push({ at: now, outcome: "Call booked", note: `Booked via ${rec.booked_via}${startTxt}` });
+  } else if (b.status === "cancelled") {
+    meta.log.push({ at: now, outcome: "Booking cancelled", note: `Cancelled on Cal.com${startTxt}` });
+  } else {
+    meta.log.push({ at: now, outcome: "Booking rescheduled", note: `Moved on Cal.com${startTxt}` });
+  }
+  await saveMeta(id, meta);
+}
