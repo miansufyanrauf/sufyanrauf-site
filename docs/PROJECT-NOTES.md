@@ -10,6 +10,7 @@ Owner: Mian Sufyan Rauf. Keep answers short, no em dashes, do hands-on setup you
 ## Leads
 - Free audit form (homepage and /free-audit) -> saved to Vercel Blob store sufyanrauf-leads (OIDC auth since 13 Dec 2026; old read-write token revoked) -> emailed via Resend to hello@sufyanrauf.com, from leads@sufyanrauf.com.
 - CRM at /leads: password login (CRM_PASSWORD, falls back to LEADS_KEY). Stages New, Contacted, Call booked, Proposal sent, Won, Lost; contact log; follow-ups; notes; Add lead; CSV export.
+- Bookings: site calendar (/api/booking) saves each booking to the CRM; Cal.com webhook -> /api/cal-webhook (created, cancelled, rescheduled). No webhook secret set: it only accepts this site's own Cal.com user and event. Optional CAL_WEBHOOK_SECRET enables signature checks. Tested 13 Dec 2026.
 - hello@ = Spaceship free email forwarding (catch-all) -> miansufyanrauf@gmail.com. Gmail filter: to:(sufyanrauf.com) never spam.
 - Resend: sufyanrauf.com verified 12 Dec 2026. DNS: TXT resend._domainkey, CNAME rsend, CNAME send, TXT _dmarc (p=none). Key RESEND_API_KEY in Vercel (Prod + Preview), sending access only for sufyanrauf.com. Free plan: 3,000/month, 100/day.
 - ntfy push alerts were removed.
@@ -21,7 +22,6 @@ Owner: Mian Sufyan Rauf. Keep answers short, no em dashes, do hands-on setup you
 - Booking: Cal.com event sufyanrauf/chat, custom booking pop-up on the site.
 
 ## Open items
-- Cal.com bookings into the CRM (webhook) not built yet.
 - Video testimonials from clients (scripts written), add to site when they arrive.
 - Possible later: GA4 and Search Console numbers inside the CRM.
 - No packages or prices on the site (owner's decision).
