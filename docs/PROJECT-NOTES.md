@@ -48,3 +48,9 @@ Only one chat works on this site at a time. Two Claude sessions deploying at onc
 - Google charts: keyless. Vercel OIDC (team issuer https://oidc.vercel.com/sufyan-rauf, audience https://vercel.com/sufyan-rauf) -> GCP project sufyanrauf-crm (number 32808195868), WIF pool/provider "vercel", condition limited to this project, impersonation only for environment:production -> service account crm-reader@sufyanrauf-crm.iam.gserviceaccount.com (no keys). Vercel env: GCP_PROJECT_NUMBER, GCP_WIF_POOL, GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT. Chain verified live (Google answered 403 = needs access).
 - PENDING: add crm-reader as Viewer in GA4 and Restricted in Search Console. Blocked by Google's known bug ("email not found" for service accounts created since April 2026); retry, usually works after a few hours.
 - Chrome's Resend login is the client's (smogking) account. Don't touch it; Sufyan's own Resend needs his sign-in.
+
+## 13 Dec, later
+- Email replies: LIVE. Resend domain in.sufyanrauf.com (receiving only; MX in -> receive-apne1.forge.rmta.net, TXT resend._domainkey.in), webhook https://sufyanrauf.com/api/mail-in (email.received), Vercel MAIL_INBOUND_DOMAIN + RESEND_READ_KEY (full-access key, made by Sufyan). Tested end to end: reply saved on the lead + copy to hello@.
+- Claude: LIVE (ANTHROPIC_API_KEY set by Sufyan; endpoint /leads/ai). Tested on real data.
+- Website & Google tab rebuilt: Search Console-style metric tiles + chart + queries/pages/countries/devices tables, GA4 visitors chart, countries with flags, channel/device rings, top pages, sources, cities; 7/28/90 days via getGoogle action; dashboard strip. Shows a "pending" state until Google access works.
+- All 7 test leads are Lost.
