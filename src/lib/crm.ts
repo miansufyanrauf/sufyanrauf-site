@@ -10,11 +10,13 @@ import { get, list, put } from "@vercel/blob";
 
 export const COOKIE = "sr_crm";
 export const SESSION_DAYS = 30;
-export const STATUSES = ["new", "contacted", "won", "lost"] as const;
+// Pipeline order. Older records with only new/contacted/won/lost stay valid.
+export const STATUSES = ["new", "contacted", "booked", "proposal", "won", "lost"] as const;
 export type Status = (typeof STATUSES)[number];
 
 export type Lead = Record<string, string> & { id: string };
-export type Meta = { status: Status; notes: string; follow_up: string; updated: string };
+export type LogEntry = { at: string; outcome: string; note: string };
+export type Meta = { status: Status; notes: string; follow_up: string; updated: string; log: LogEntry[] };
 export type Row = Lead & { meta: Meta };
 
 const password = () => process.env.CRM_PASSWORD || process.env.LEADS_KEY || "";
@@ -104,7 +106,22 @@ export function cleanMeta(m: Partial<Meta> | null | undefined): Meta {
     notes: typeof m?.notes === "string" ? m.notes.slice(0, 10000) : "",
     follow_up: typeof m?.follow_up === "string" && /^\d{4}-\d{2}-\d{2}$/.test(m.follow_up) ? m.follow_up : "",
     updated: typeof m?.updated === "string" ? m.updated : "",
+    log: Array.isArray(m?.log)
+      ? m!.log
+          .filter((e) => e && typeof e.at === "string" && typeof e.outcome === "string")
+          .slice(-200)
+          .map((e) => ({ at: e.at.slice(0, 40), outcome: e.outcome.slice(0, 60), note: typeof e.note === "string" ? e.note.slice(0, 2000) : "" }))
+      : [],
   };
+}
+
+// A lead added by hand in the CRM (a phone call, a cold-email reply, a referral). Stored like a form lead.
+export async function addManualLead(l: Record<string, string>) {
+  const at = new Date();
+  const id = `${at.toISOString().replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
+  const record = { ...l, form: "manual", at: at.toISOString() };
+  await put(`leads/${id}.json`, JSON.stringify(record, null, 2), { access: "private", contentType: "application/json", addRandomSuffix: false });
+  return { ...record, id, meta: cleanMeta(null) } as unknown as Row;
 }
 
 export async function saveMeta(id: string, m: Partial<Meta>) {

@@ -1,13 +1,18 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { saveLead } from "./actions";
+import { addLead, saveLead } from "./actions";
 
-type Status = "new" | "contacted" | "won" | "lost";
-type Meta = { status: Status; notes: string; follow_up: string; updated: string };
+type Status = "new" | "contacted" | "booked" | "proposal" | "won" | "lost";
+type LogEntry = { at: string; outcome: string; note: string };
+type Meta = { status: Status; notes: string; follow_up: string; updated: string; log: LogEntry[] };
 type Row = Record<string, string> & { id: string; meta: Meta };
 
-const STATUSES: Status[] = ["new", "contacted", "won", "lost"];
+const STATUSES: Status[] = ["new", "contacted", "booked", "proposal", "won", "lost"];
+const LABEL: Record<Status, string> = { new: "New", contacted: "Contacted", booked: "Call booked", proposal: "Proposal sent", won: "Won", lost: "Lost" };
+const OUTCOMES = ["No answer", "Left voicemail", "WhatsApp sent", "Email sent", "Talked: interested", "Talked: not now", "Talked: not interested", "Call booked", "Proposal sent", "Won", "Lost"];
+// Logging one of these moves the lead to that stage, so the pipeline keeps itself up to date.
+const OUTCOME_STATUS: Record<string, Status> = { "No answer": "contacted", "Left voicemail": "contacted", "WhatsApp sent": "contacted", "Email sent": "contacted", "Talked: interested": "contacted", "Talked: not now": "contacted", "Call booked": "booked", "Proposal sent": "proposal", Won: "won", Lost: "lost", "Talked: not interested": "lost" };
 const CLARITY = "https://clarity.microsoft.com/projects/view/zqj62wo3zb";
 const GA4 = "https://analytics.google.com/analytics/web/";
 
@@ -59,6 +64,7 @@ export function Crm({ rows: initial, error, now }: { rows: Row[]; error: string;
   const [source, setSource] = useState("");
   const [range, setRange] = useState("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const today = now.slice(0, 10);
   const forms = useMemo(() => [...new Set(rows.map((r) => r.form || "lead"))].sort(), [rows]);
@@ -101,17 +107,19 @@ export function Crm({ rows: initial, error, now }: { rows: Row[]; error: string;
           <a href={`${CLARITY}/dashboard`} target="_blank" rel="noopener noreferrer">Clarity dashboard</a>
           <a href={`${CLARITY}/impressions`} target="_blank" rel="noopener noreferrer">Clarity recordings</a>
           <a href={GA4} target="_blank" rel="noopener noreferrer">Google Analytics</a>
+          <button type="button" onClick={() => setAdding(true)}>Add lead</button>
           <button type="button" onClick={() => csv(shown)}>Export CSV ({shown.length})</button>
           <form method="post" action="/leads/auth"><input type="hidden" name="logout" value="1" /><button type="submit">Sign out</button></form>
         </nav>
       </header>
 
       {error ? <p className="crm-err" role="alert">{error}</p> : null}
+      {adding ? <AddLead onClose={() => setAdding(false)} onAdded={(r) => { setRows((rs) => [r, ...rs]); setAdding(false); setOpenId(r.id); }} /> : null}
 
       <div className="crm-pills" role="group" aria-label="Filter by status">
         {(["", ...STATUSES, "due"] as const).map((s) => (
           <button key={s || "all"} type="button" aria-pressed={status === s} className={`crm-pill s-${s || "all"}`} onClick={() => setStatus(s)}>
-            {s === "" ? "All" : s === "due" ? "Follow-up due" : s[0].toUpperCase() + s.slice(1)} <b>{counts[s || "all"]}</b>
+            {s === "" ? "All" : s === "due" ? "Follow-up due" : LABEL[s]} <b>{counts[s || "all"]}</b>
           </button>
         ))}
       </div>
@@ -155,7 +163,7 @@ export function Crm({ rows: initial, error, now }: { rows: Row[]; error: string;
                   <td>{r.email}{r.phone ? <div className="crm-dim">{r.phone}</div> : null}</td>
                   <td className="crm-clip">{r.wants}</td>
                   <td className="crm-dim">{sourceOf(r)}{r.country ? <div>{[r.city, r.country].filter(Boolean).join(", ")}</div> : null}</td>
-                  <td><span className={`crm-tag s-${r.meta.status}`}>{r.meta.status}</span></td>
+                  <td><span className={`crm-tag s-${r.meta.status}`}>{LABEL[r.meta.status] || r.meta.status}</span>{r.meta.log?.length ? <div className="crm-dim">{r.meta.log[r.meta.log.length - 1].outcome}</div> : null}</td>
                   <td className={r.meta.follow_up && r.meta.follow_up <= today && r.meta.status !== "won" && r.meta.status !== "lost" ? "crm-due" : "crm-dim"}>{r.meta.follow_up}</td>
                 </tr>
               ))}
@@ -183,16 +191,25 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
   const [notes, setNotes] = useState(row.meta.notes);
   const [follow, setFollow] = useState(row.meta.follow_up);
   const [msg, setMsg] = useState("");
+  const [outcome, setOutcome] = useState(OUTCOMES[0]);
+  const [logNote, setLogNote] = useState("");
   const [pending, start] = useTransition();
+  const log = row.meta.log || [];
   const dirty = status !== row.meta.status || notes !== row.meta.notes || follow !== row.meta.follow_up;
 
-  const save = () =>
+  const persist = (next: { status: Status; follow_up: string; log: LogEntry[] }, done: string) =>
     start(async () => {
       setMsg("");
-      const r = await saveLead(row.id, { status, notes, follow_up: follow });
-      if (r.ok) { onSaved(row.id, r.meta); setMsg("Saved"); }
+      const r = await saveLead(row.id, { status: next.status, notes, follow_up: next.follow_up, log: next.log });
+      if (r.ok) { onSaved(row.id, r.meta); setStatus(r.meta.status); setMsg(done); }
       else setMsg(r.error === "signed_out" ? "You were signed out. Reload and sign in again." : "Couldn't save. Try again.");
     });
+  const save = () => persist({ status, follow_up: follow, log }, "Saved");
+  const addLog = () => {
+    const next = OUTCOME_STATUS[outcome] || status;
+    persist({ status: next, follow_up: follow, log: [...log, { at: new Date().toISOString(), outcome, note: logNote.trim() }] }, "Logged");
+    setLogNote("");
+  };
 
   const extra = Object.keys(row).filter((k) => !KNOWN.has(k) && row[k]);
   const fields = [...LABELS, ...extra.map((k) => [k, k] as [string, string])].filter(([k]) => row[k]);
@@ -213,7 +230,7 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
       <div className="crm-edit">
         <div role="group" aria-label="Status" className="crm-status">
           {STATUSES.map((s) => (
-            <button key={s} type="button" aria-pressed={status === s} className={`crm-tag s-${s}`} onClick={() => setStatus(s)}>{s}</button>
+            <button key={s} type="button" aria-pressed={status === s} className={`crm-tag s-${s}`} onClick={() => setStatus(s)}>{LABEL[s]}</button>
           ))}
         </div>
         <label>Follow up on <input type="date" value={follow} onChange={(e) => setFollow(e.target.value)} /></label>
@@ -223,6 +240,24 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
           <span className="crm-dim" aria-live="polite">{msg || (row.meta.updated ? `Last saved ${when(row.meta.updated)}` : "")}</span>
         </div>
       </div>
+
+      <section className="crm-log" aria-label="Call and contact log">
+        <h3>Contact log</h3>
+        <div className="crm-logform">
+          <select value={outcome} onChange={(e) => setOutcome(e.target.value)} aria-label="Outcome">
+            {OUTCOMES.map((o) => <option key={o}>{o}</option>)}
+          </select>
+          <input value={logNote} onChange={(e) => setLogNote(e.target.value)} placeholder="Short note (optional)" aria-label="Log note" />
+          <button type="button" onClick={addLog} disabled={pending}>Log it</button>
+        </div>
+        {log.length ? (
+          <ol className="crm-loglist">
+            {[...log].reverse().map((e, i) => (
+              <li key={i}><b>{e.outcome}</b> <span className="crm-dim">{when(e.at)}</span>{e.note ? <div>{e.note}</div> : null}</li>
+            ))}
+          </ol>
+        ) : <p className="crm-dim">Nothing logged yet. Log each call, message or email here.</p>}
+      </section>
 
       <dl className="crm-fields">
         {fields.map(([k, label]) => (
@@ -240,5 +275,32 @@ function Detail({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
       </dl>
       <p className="crm-dim crm-id">File: leads/{row.id}.json</p>
     </aside>
+  );
+}
+
+function AddLead({ onClose, onAdded }: { onClose: () => void; onAdded: (r: Row) => void }) {
+  const [f, setF] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState("");
+  const [pending, start] = useTransition();
+  const set = (k: string) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const submit = () =>
+    start(async () => {
+      const r = await addLead(f);
+      if (r.ok) onAdded(r.row as Row);
+      else setMsg(r.error === "name_needed" ? "Add a name." : r.error === "signed_out" ? "You were signed out. Reload and sign in again." : "Couldn't save. Try again.");
+    });
+  const fld = (k: string, label: string, type = "text") => (
+    <label key={k}>{label}<input type={type} value={f[k] || ""} onChange={set(k)} /></label>
+  );
+  return (
+    <section className="crm-add" aria-label="Add a lead">
+      <div className="crm-detail-head"><h2>Add a lead</h2><button type="button" onClick={onClose} aria-label="Close">×</button></div>
+      <div className="crm-addgrid">
+        {fld("name", "Name *")}{fld("business", "Business")}{fld("email", "Email", "email")}{fld("phone", "Phone", "tel")}
+        {fld("website", "Website")}{fld("utm_source", "Source (cold email, referral, call…)")}{fld("wants", "Wants")}
+      </div>
+      <label>Message or notes<textarea rows={3} value={f.message || ""} onChange={set("message")} /></label>
+      <div className="crm-save"><button type="button" onClick={submit} disabled={pending}>{pending ? "Saving…" : "Save lead"}</button><span className="crm-err" role="alert">{msg}</span></div>
+    </section>
   );
 }

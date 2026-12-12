@@ -86,3 +86,16 @@
 .crm-fields dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .crm-step { display: inline-block; margin: 0 4px 4px 0; padding: 1px 6px; background: #f2f2f0; border-radius: 4px; font-size: 12px; }
 .crm-id { font-size: 12px; margin-top: 14px; }
+.crm-tag.s-booked { background: #e6f4ff; color: #075985; }
+.crm-tag.s-proposal { background: #f3e8ff; color: #6b21a8; }
+.crm-log { margin: 18px 0; border-top: 1px solid #e5e5e5; padding-top: 14px; }
+.crm-log h3 { font-size: 14px; margin: 0 0 8px; }
+.crm-logform { display: flex; gap: 6px; flex-wrap: wrap; }
+.crm-logform select, .crm-logform input { flex: 1 1 140px; min-width: 0; padding: 8px; border: 1px solid #d6d6d3; border-radius: 8px; font: inherit; }
+.crm-logform button, .crm-add .crm-save button { padding: 8px 14px; border-radius: 8px; border: 0; background: #111; color: #fff; font: inherit; cursor: pointer; }
+.crm-loglist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.crm-loglist li { padding: 8px 10px; background: #f6f6f4; border-radius: 8px; }
+.crm-add { margin: 0 0 18px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; }
+.crm-add label { display: grid; gap: 4px; font-size: 13px; color: #444; }
+.crm-add input, .crm-add textarea { padding: 8px; border: 1px solid #d6d6d3; border-radius: 8px; font: inherit; }
+.crm-addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }

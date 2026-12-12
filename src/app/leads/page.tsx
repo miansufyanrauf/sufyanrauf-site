@@ -41,7 +41,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
   try {
     rows = await loadRows();
   } catch {
-    error = "Couldn't read the lead store. Check BLOB_READ_WRITE_TOKEN in Vercel.";
+    error = "Couldn't read the lead store. Check the Blob storage connection in Vercel.";
   }
   return <Crm rows={rows} error={error} now={new Date().toISOString()} />;
 }
