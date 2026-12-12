@@ -1,6 +1,7 @@
 "use server";
 
 import { loadMail, mailCanReceive, sendLeadMail, type Mail } from "@/lib/mail";
+import { loadGoogle, type GoogleData } from "@/lib/google";
 
 import { cookies } from "next/headers";
 import { addManualLead, bookCallForLead, COOKIE, saveMeta, sessionOk, trashLead, STATUSES, validId, type LogEntry, type Meta, type Row, type Status } from "@/lib/crm";
@@ -84,4 +85,11 @@ export async function sendMail(id: string, to: string, subject: string, text: st
     console.error("crm send", e);
     return { ok: false, error: "send_failed" };
   }
+}
+
+export async function getGoogle(days: number): Promise<{ ok: true; google: GoogleData } | { ok: false; error: string }> {
+  const jar = await cookies();
+  if (!sessionOk(jar.get(COOKIE)?.value)) return { ok: false, error: "signed_out" };
+  const d = [7, 28, 90].includes(Number(days)) ? Number(days) : 28;
+  return { ok: true, google: await loadGoogle(d) };
 }

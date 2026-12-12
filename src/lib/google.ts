@@ -11,14 +11,22 @@ import { getVercelOidcToken } from "@vercel/oidc";
  */
 
 export type Point = { d: string; v: number };
+export type Row4 = { key: string; clicks: number; impressions: number; ctr: number; position: number };
+export type GaData = {
+  users: number; newUsers: number; sessions: number; views: number; engagedRate: number; avgSeconds: number;
+  prevUsers: number; prevSessions: number;
+  daily: { d: string; users: number; sessions: number; views: number }[];
+  countries: { code: string; name: string; users: number }[];
+  channels: [string, number][]; pages: { path: string; title: string; views: number; users: number }[];
+  devices: [string, number][]; sources: [string, number][]; cities: [string, number][];
+};
+export type GscData = {
+  clicks: number; impressions: number; ctr: number; position: number;
+  daily: { d: string; clicks: number; impressions: number; ctr: number; position: number }[];
+  queries: Row4[]; pages: Row4[]; countries: Row4[]; devices: Row4[];
+};
 export type GoogleData =
-  | {
-      ok: true;
-      at: string;
-      ga: { users: number; sessions: number; views: number; prevUsers: number; daily: Point[]; countries: [string, number][]; channels: [string, number][]; pages: [string, number][]; devices: [string, number][] } | null;
-      gsc: { clicks: number; impressions: number; ctr: number; position: number; daily: { d: string; clicks: number; impressions: number }[]; queries: { q: string; clicks: number; impressions: number; position: number }[]; pages: [string, number][]; countries: [string, number][] } | null;
-      problems: string[];
-    }
+  | { ok: true; at: string; days: number; ga: GaData | null; gsc: GscData | null; problems: string[] }
   | { ok: false; reason: "not_connected" | "error"; detail?: string };
 
 const env = (k: string) => (process.env[k] || "").trim();
@@ -72,69 +80,76 @@ async function post(url: string, token: string, body: unknown) {
 
 type GaRow = { dimensionValues?: { value: string }[]; metricValues?: { value: string }[] };
 const num = (s?: string) => Number(s || 0) || 0;
-const pairs = (rows: GaRow[] | undefined): [string, number][] =>
-  (rows || []).map((r) => [r.dimensionValues?.[0]?.value || "(not set)", num(r.metricValues?.[0]?.value)] as [string, number]).filter(([k]) => k !== "(not set)");
+const dim = (r: GaRow, i = 0) => r.dimensionValues?.[i]?.value || "";
+const met = (r: GaRow, i = 0) => num(r.metricValues?.[i]?.value);
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
+const notSet = (v: string) => !v || v === "(not set)" || v === "(other)";
 
-async function ga(token: string, days: number) {
+async function ga(token: string, days: number): Promise<GaData> {
   const prop = env("GA4_PROPERTY") || "568420380";
   const url = `https://analyticsdata.googleapis.com/v1beta/properties/${prop}:batchRunReports`;
-  const range = { startDate: `${days}daysAgo`, endDate: "today" };
-  const prev = { startDate: `${days * 2}daysAgo`, endDate: `${days + 1}daysAgo` };
-  const top = (dim: string, metric = "activeUsers") => ({
-    dateRanges: [range], dimensions: [{ name: dim }], metrics: [{ name: metric }],
-    orderBys: [{ metric: { metricName: metric }, desc: true }], limit: 8,
+  const range = { startDate: `${days - 1}daysAgo`, endDate: "today" };
+  const prev = { startDate: `${days * 2 - 1}daysAgo`, endDate: `${days}daysAgo` };
+  const top = (dims: string[], metrics: string[], limit = 10) => ({
+    dateRanges: [range], dimensions: dims.map((name) => ({ name })), metrics: metrics.map((name) => ({ name })),
+    orderBys: [{ metric: { metricName: metrics[0] }, desc: true }], limit,
   });
-  const res = await post(url, token, {
-    requests: [
-      { dateRanges: [range, prev], metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }] },
-      { dateRanges: [range], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }], orderBys: [{ dimension: { dimensionName: "date" } }], limit: 400 },
-      top("country"),
-      top("sessionDefaultChannelGroup", "sessions"),
-      top("pagePath", "screenPageViews"),
-      top("deviceCategory"),
-    ],
-  });
-  const [tot, daily, countries, channels, pages, devices] = res.reports as { rows?: GaRow[] }[];
-  // with two date ranges, each row carries a dateRange dimension: date_range_0 is the current one
-  const totRows = tot.rows || [];
-  const cur = totRows.find((r) => r.dimensionValues?.[0]?.value === "date_range_0") || totRows[0];
-  const old = totRows.find((r) => r.dimensionValues?.[0]?.value === "date_range_1");
-  const byDay = new Map((daily.rows || []).map((r) => [r.dimensionValues![0].value, num(r.metricValues?.[0]?.value)]));
-  const pts: Point[] = [];
+  // batchRunReports takes at most 5 requests, so two batches
+  const [r1, r2] = await Promise.all([
+    post(url, token, { requests: [
+      { dateRanges: [range, prev], metrics: ["activeUsers", "sessions", "screenPageViews", "newUsers", "engagementRate", "averageSessionDuration"].map((name) => ({ name })) },
+      { dateRanges: [range], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }], orderBys: [{ dimension: { dimensionName: "date" } }], limit: 400 },
+      top(["countryId", "country"], ["activeUsers"], 12),
+      top(["sessionDefaultChannelGroup"], ["sessions"], 8),
+      top(["pagePath", "pageTitle"], ["screenPageViews", "activeUsers"], 12),
+    ] }),
+    post(url, token, { requests: [
+      top(["deviceCategory"], ["activeUsers"], 5),
+      top(["sessionSource"], ["sessions"], 8),
+      top(["city"], ["activeUsers"], 8),
+    ] }),
+  ]);
+  const [tot, daily, countries, channels, pages] = r1.reports as { rows?: GaRow[] }[];
+  const [devices, sources, cities] = r2.reports as { rows?: GaRow[] }[];
+  const rows = tot.rows || [];
+  const cur = rows.find((r) => dim(r) === "date_range_0") || rows[0] || {};
+  const old = rows.find((r) => dim(r) === "date_range_1") || {};
+  const byDay = new Map((daily.rows || []).map((r) => [dim(r), r]));
+  const out: GaData["daily"] = [];
   for (let i = days - 1; i >= 0; i--) {
     const d = ymd(new Date(Date.now() - i * 864e5));
-    pts.push({ d, v: byDay.get(d.replaceAll("-", "")) || 0 });
+    const r = byDay.get(d.replaceAll("-", ""));
+    out.push({ d, users: r ? met(r, 0) : 0, sessions: r ? met(r, 1) : 0, views: r ? met(r, 2) : 0 });
   }
+  const pairs = (rs?: GaRow[]) => (rs || []).filter((r) => !notSet(dim(r))).map((r) => [dim(r), met(r)] as [string, number]);
   return {
-    users: num(cur?.metricValues?.[0]?.value),
-    sessions: num(cur?.metricValues?.[1]?.value),
-    views: num(cur?.metricValues?.[2]?.value),
-    prevUsers: num(old?.metricValues?.[0]?.value),
-    daily: pts,
-    countries: pairs(countries.rows),
+    users: met(cur, 0), sessions: met(cur, 1), views: met(cur, 2), newUsers: met(cur, 3), engagedRate: met(cur, 4), avgSeconds: met(cur, 5),
+    prevUsers: met(old, 0), prevSessions: met(old, 1),
+    daily: out,
+    countries: (countries.rows || []).filter((r) => !notSet(dim(r, 1))).map((r) => ({ code: dim(r, 0), name: dim(r, 1), users: met(r) })),
     channels: pairs(channels.rows),
-    pages: pairs(pages.rows),
-    devices: pairs(devices.rows),
+    pages: (pages.rows || []).map((r) => ({ path: dim(r, 0), title: dim(r, 1), views: met(r, 0), users: met(r, 1) })),
+    devices: pairs(devices.rows), sources: pairs(sources.rows), cities: pairs(cities.rows),
   };
 }
 
 type GscRow = { keys?: string[]; clicks: number; impressions: number; ctr: number; position: number };
-async function gsc(token: string, days: number) {
+async function gsc(token: string, days: number): Promise<GscData> {
   const site = env("GSC_SITE") || "sc-domain:sufyanrauf.com";
   const url = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`;
   // Search Console data lags about two days
   const endDate = ymd(new Date(Date.now() - 2 * 864e5));
   const startDate = ymd(new Date(Date.now() - (days + 1) * 864e5));
-  const q = (dimensions: string[], rowLimit = 10) => post(url, token, { startDate, endDate, dimensions, rowLimit });
-  const [tot, daily, queries, pages, countries] = await Promise.all([q([], 1), q(["date"], 500), q(["query"], 15), q(["page"], 8), q(["country"], 8)]);
+  const q = (dimensions: string[], rowLimit = 25) => post(url, token, { startDate, endDate, dimensions, rowLimit, dataState: "all" });
+  const [tot, daily, queries, pages, countries, devices] = await Promise.all([q([], 1), q(["date"], 500), q(["query"], 50), q(["page"], 25), q(["country"], 25), q(["device"], 5)]);
   const t: GscRow = tot.rows?.[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+  const map = (rows: GscRow[] | undefined, f: (k: string) => string = (k) => k): Row4[] =>
+    (rows || []).map((r) => ({ key: f(r.keys![0]), clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position }));
   return {
     clicks: t.clicks, impressions: t.impressions, ctr: t.ctr, position: t.position,
-    daily: ((daily.rows || []) as GscRow[]).map((r) => ({ d: r.keys![0], clicks: r.clicks, impressions: r.impressions })),
-    queries: ((queries.rows || []) as GscRow[]).map((r) => ({ q: r.keys![0], clicks: r.clicks, impressions: r.impressions, position: r.position })),
-    pages: ((pages.rows || []) as GscRow[]).map((r) => [r.keys![0].replace(/^https?:\/\/[^/]+/, "") || "/", r.impressions] as [string, number]),
-    countries: ((countries.rows || []) as GscRow[]).map((r) => [r.keys![0].toUpperCase(), r.impressions] as [string, number]),
+    daily: ((daily.rows || []) as GscRow[]).map((r) => ({ d: r.keys![0], clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position })),
+    queries: map(queries.rows), pages: map(pages.rows, (k) => k.replace(/^https?:\/\/[^/]+/, "") || "/"),
+    countries: map(countries.rows, (k) => k.toUpperCase()), devices: map(devices.rows, (k) => k.toLowerCase()),
   };
 }
 
@@ -153,7 +168,7 @@ async function load(days: number): Promise<GoogleData> {
     ]);
     // nothing worked: don't cache it, so the charts show up as soon as access is fixed
     if (!g && !s) throw new Error(problems.join(" · "));
-    return { ok: true, at: new Date().toISOString(), ga: g, gsc: s, problems };
+    return { ok: true, at: new Date().toISOString(), days, ga: g, gsc: s, problems };
   } catch (e) {
     // thrown, not returned, so a failure is never cached
     throw new Error(String((e as Error).message || e).slice(0, 300));
@@ -161,7 +176,7 @@ async function load(days: number): Promise<GoogleData> {
 }
 
 // Google numbers change slowly: fetch at most every 30 minutes
-const cached = unstable_cache(load, ["crm-google-v1"], { revalidate: 1800 });
+const cached = unstable_cache(load, ["crm-google-v2"], { revalidate: 1800 });
 
 export async function loadGoogle(days = 28): Promise<GoogleData> {
   if (!googleConfigured()) return { ok: false, reason: "not_connected" };
