@@ -16,7 +16,8 @@ export type Status = (typeof STATUSES)[number];
 
 export type Lead = Record<string, string> & { id: string };
 export type LogEntry = { at: string; outcome: string; note: string };
-export type Meta = { status: Status; notes: string; follow_up: string; updated: string; log: LogEntry[] };
+export type CallInfo = { uid: string; start: string; tz: string; status: "booked" | "cancelled" | "rescheduled" };
+export type Meta = { status: Status; notes: string; follow_up: string; updated: string; log: LogEntry[]; call?: CallInfo };
 export type Row = Lead & { meta: Meta };
 
 const password = () => process.env.CRM_PASSWORD || process.env.LEADS_KEY || "";
@@ -112,6 +113,9 @@ export function cleanMeta(m: Partial<Meta> | null | undefined): Meta {
           .slice(-200)
           .map((e) => ({ at: e.at.slice(0, 40), outcome: e.outcome.slice(0, 60), note: typeof e.note === "string" ? e.note.slice(0, 2000) : "" }))
       : [],
+    ...(m?.call && typeof m.call.uid === "string" && typeof m.call.start === "string"
+      ? { call: { uid: m.call.uid.slice(0, 100), start: m.call.start.slice(0, 40), tz: String(m.call.tz || "").slice(0, 64), status: (["booked", "cancelled", "rescheduled"].includes(m.call.status) ? m.call.status : "booked") as CallInfo["status"] } }
+      : {}),
   };
 }
 
@@ -148,6 +152,9 @@ const cut = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0
 export async function recordBooking(b: BookingInput) {
   const uid = cut(b.uid, 100).replace(/[^A-Za-z0-9_-]/g, "");
   if (!uid) return;
+  // A call you booked for an existing lead from the CRM stays on that lead (bookmap/<uid>.json points to it)
+  const link = await readJson<{ lead: string }>(`bookmap/${uid}.json`);
+  if (link?.lead && validId(link.lead)) return updateLinkedCall(link.lead, uid, b);
   const id = `booking-${uid}`;
   const path = `leads/${id}.json`;
   const old = (await readJson<Record<string, string>>(path)) || {};
@@ -199,4 +206,48 @@ export async function trashLead(id: string) {
     access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,
   });
   await del([`leads/${id}.json`, `crm/${id}.json`].filter((p) => (p.startsWith("leads/") ? lead : meta)));
+}
+
+async function updateLinkedCall(id: string, uid: string, b: BookingInput) {
+  const meta = cleanMeta(await readJson<Partial<Meta>>(`crm/${id}.json`));
+  const start = cut(b.start, 40) || meta.call?.start || "";
+  const startTxt = start ? ` for ${start.replace("T", " ").slice(0, 16)} UTC` : "";
+  const now = new Date().toISOString();
+  const last = meta.log[meta.log.length - 1];
+  if (b.status === "booked") {
+    if (meta.call?.uid === uid && meta.call.status === "booked") return; // the CRM already logged it
+    meta.status = meta.status === "won" ? "won" : "booked";
+    meta.log.push({ at: now, outcome: "Call booked", note: `Booked${startTxt}` });
+  } else if (b.status === "cancelled") {
+    if (meta.status === "booked") meta.status = "contacted";
+    if (last?.outcome !== "Booking cancelled") meta.log.push({ at: now, outcome: "Booking cancelled", note: `Cancelled on Cal.com${startTxt}` });
+  } else meta.log.push({ at: now, outcome: "Booking rescheduled", note: `Moved on Cal.com${startTxt}` });
+  meta.call = { uid, start, tz: cut(b.tz, 64) || meta.call?.tz || "", status: b.status };
+  await saveMeta(id, meta);
+}
+
+// Book a Cal.com call for a lead from the CRM (for example while you are on the phone with them).
+export async function bookCallForLead(id: string, a: { start: string; tz: string; name: string; email: string; notes: string }) {
+  const { CAL_API, CAL_EVENT, CAL_USER, calHeaders } = await import("./cal");
+  const r = await fetch(`${CAL_API}/bookings`, {
+    method: "POST",
+    headers: calHeaders("2024-08-13"),
+    body: JSON.stringify({
+      start: new Date(a.start).toISOString(), eventTypeSlug: CAL_EVENT, username: CAL_USER,
+      attendee: { name: a.name, email: a.email, timeZone: a.tz, language: "en" },
+      ...(a.notes ? { bookingFieldsResponses: { notes: a.notes } } : {}),
+      metadata: { source: "crm", lead: id },
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const j = (await r.json().catch(() => ({}))) as { data?: { uid?: string; start?: string } };
+  if (!r.ok || !j.data?.uid) throw new Error(r.status === 400 || r.status === 409 ? "taken" : "failed");
+  const uid = j.data.uid.replace(/[^A-Za-z0-9_-]/g, "");
+  await put(`bookmap/${uid}.json`, JSON.stringify({ lead: id }), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+  const meta = cleanMeta(await readJson<Partial<Meta>>(`crm/${id}.json`));
+  const start = j.data.start || new Date(a.start).toISOString();
+  if (meta.status !== "won") meta.status = "booked";
+  meta.call = { uid, start, tz: a.tz, status: "booked" };
+  meta.log.push({ at: new Date().toISOString(), outcome: "Call booked", note: `You booked it in the CRM for ${start.replace("T", " ").slice(0, 16)} UTC` });
+  return saveMeta(id, meta);
 }
