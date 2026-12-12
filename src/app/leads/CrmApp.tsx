@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { addLead, bookForLead, deleteLeads, getMail, saveLead, sendMail } from "./actions";
 import type { GoogleData, Point } from "@/lib/google";
 
@@ -174,6 +174,7 @@ export function CrmApp({ rows: initial, error, now, google }: { rows: Row[]; err
         </div>
       ) : null}
       {confirmIds ? <ConfirmDelete ids={confirmIds} rows={rows} onClose={() => setConfirmIds(null)} onDone={(ids) => { setConfirmIds(null); removed(ids); }} onError={(m) => notify(m, true)} /> : null}
+      <AiDock rows={rows} openId={openId} onSaved={(id, m, msg) => { update(id, m); notify(msg); }} openLead={openLead} />
       {toast ? <div key={toast.n} className={`crm-toast${toast.bad ? " is-bad" : ""}`} role="status">{toast.msg}</div> : null}
     </div>
   );
@@ -706,7 +707,6 @@ function Detail({ row, onClose, onSaved, onDelete }: { row: Row; onClose: () => 
         {row.website ? <a href={webUrl(row.website)} target="_blank" rel="noopener noreferrer">Website</a> : null}
         <button type="button" className={booking ? "is-on" : ""} aria-expanded={booking} onClick={() => setBooking((b) => !b)}>Book a call</button>
       </div>
-      {row.email ? <Conversation row={row} onSent={(m) => onSaved(row.id, m, "Email sent")} /> : null}
       {booking ? <BookCall row={row} onBooked={(m) => { setBooking(false); onSaved(row.id, m, "Call booked. They'll get the invite by email."); }} onCancel={() => setBooking(false)} /> : null}
       {isBooking(row) ? <p className={`crm-callbox${row.booking_status === "cancelled" ? " is-off" : ""}`}><b>{row.booking_status === "cancelled" ? "Cancelled call" : "Call"}: {when(row.booking_start)}</b>{row.booking_tz ? ` · they're in ${row.booking_tz}` : ""}</p> : null}
 
@@ -735,6 +735,7 @@ function Detail({ row, onClose, onSaved, onDelete }: { row: Row; onClose: () => 
         </div>
       </div>
 
+      {row.email ? <Conversation row={row} onSent={(m) => onSaved(row.id, m, "Email sent")} /> : null}
       {row.trail || row.first_landing ? (
         <section className="crm-log">
           <h3>How they found you</h3>
@@ -1048,5 +1049,167 @@ function Conversation({ row, onSent }: { row: Row; onSent: (m: Meta) => void }) 
         {!receives ? <p className="crm-dim crm-small">Replies go to hello@ (your Gmail) until reply tracking is switched on.</p> : null}
       </div>
     </section>
+  );
+}
+
+/* ---------------- Claude, inside the CRM ---------------- */
+
+type Proposal =
+  | { kind: "email"; lead: string; name: string; to: string; subject: string; text: string }
+  | { kind: "book"; lead: string; name: string; email: string; start: string; tz: string; note: string }
+  | { kind: "stage"; lead: string; name: string; status: Status; note: string }
+  | { kind: "follow_up"; lead: string; name: string; date: string; note: string };
+type Chat = { role: "user" | "assistant"; text: string; proposals?: Proposal[] };
+type SR = { continuous: boolean; interimResults: boolean; lang: string; start: () => void; stop: () => void; onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
+
+function AiDock({ rows, openId, onSaved, openLead }: { rows: Row[]; openId: string | null; onSaved: (id: string, m: Meta, msg: string) => void; openLead: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [chat, setChat] = useState<Chat[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [mode, setMode] = useState<"chat" | "consent" | "listening">("chat");
+  const [heard, setHeard] = useState("");
+  const [live, setLive] = useState("");
+  const rec = useRef<SR | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const lead = rows.find((r) => r.id === openId) || null;
+  useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }); }, [chat, busy, live, heard, mode]);
+
+  const ask = async (text: string) => {
+    if (!text.trim() || busy) return;
+    const next = [...chat, { role: "user" as const, text }];
+    setChat(next); setInput(""); setBusy(true); setErr("");
+    try {
+      const r = await fetch("/api/crm-ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: next.map((m) => ({ role: m.role, text: m.text })), lead: openId || "", tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok) setChat((c) => [...c, { role: "assistant", text: j.reply || "Done.", proposals: j.proposals || [] }]);
+      else setErr(j.error === "no_key" ? "Claude isn't connected yet: it needs a Claude API key in Vercel (ANTHROPIC_API_KEY)." : j.error === "bad_key" ? "The Claude API key was refused. Check ANTHROPIC_API_KEY in Vercel." : j.error === "busy" ? "Claude is busy or out of credits. Try again in a minute." : j.error === "signed_out" ? "You were signed out. Reload and sign in." : "Claude couldn't answer. Try again.");
+    } catch { setErr("Couldn't reach Claude. Check your connection."); }
+    setBusy(false);
+  };
+
+  const speech = typeof window !== "undefined" ? ((window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }).SpeechRecognition || (window as unknown as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition) : undefined;
+  const startListening = () => {
+    if (!speech) { setErr("Live notes need Chrome or Edge on a computer or Android."); setMode("chat"); return; }
+    const r = new speech();
+    r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-US";
+    r.onresult = (e) => {
+      let fin = "", tmp = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + " "; else tmp += t; }
+      if (fin) setHeard((h) => h + fin);
+      setLive(tmp);
+    };
+    r.onerror = (e) => { if (e.error === "not-allowed") { setErr("Microphone access was blocked. Allow it in the browser to take call notes."); setMode("chat"); } };
+    // the browser stops listening after a pause; keep going until you press stop
+    r.onend = () => { if (rec.current === r) { try { r.start(); } catch {} } };
+    rec.current = r; setHeard(""); setLive(""); setMode("listening");
+    try { r.start(); } catch {}
+  };
+  const stopListening = (thenAsk: boolean) => {
+    const r = rec.current; rec.current = null; r?.stop();
+    setMode("chat"); setLive("");
+    const t = (heard + " " + live).trim();
+    if (thenAsk && t) ask(`Here is the transcript of my call${lead ? ` with ${lead.name}` : ""} (my laptop mic, so mostly my side unless they were on speaker):\n\n${t}\n\nSummarise it, tell me the next steps, and propose the actions that fit (booking, follow-up, stage, email).`);
+  };
+  useEffect(() => () => { const r = rec.current; rec.current = null; r?.stop(); }, []);
+
+  const quick = lead
+    ? [`Summarise ${first(lead.name)} and tell me the next step`, `Draft a reply to ${first(lead.name)}`, `Find a call time for ${first(lead.name)} this week`]
+    : ["Who should I follow up with today?", "Draft replies to my new audit leads", "Which leads are going cold?"];
+
+  return (
+    <>
+      <button type="button" className={`crm-aifab${open ? " is-open" : ""}${openId ? " is-beside" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="crm-ai">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" /></svg>
+        <span>{open ? "Close" : "Ask Claude"}</span>
+      </button>
+      {open ? (
+        <section id="crm-ai" className={`crm-ai${openId ? " is-beside" : ""}`} aria-label="Claude assistant">
+          <header><b>Claude</b><span className="crm-dim crm-small">{lead ? `Looking at ${lead.name}` : "Your whole CRM"}</span>{chat.length ? <button type="button" className="crm-linkbtn" onClick={() => { setChat([]); setErr(""); }}>New chat</button> : null}</header>
+          <div className="crm-aimsgs" ref={listRef} aria-live="polite">
+            {!chat.length && mode === "chat" ? (
+              <div className="crm-aiempty">
+                <p className="crm-dim">Ask about your leads, draft replies, find call times, or turn on call notes. Claude only suggests; you press the button to send, book or move anything.</p>
+                {quick.map((q) => <button key={q} type="button" className="crm-chip is-sm" onClick={() => ask(q)}>{q}</button>)}
+              </div>
+            ) : null}
+            {chat.map((m, i) => (
+              <div key={i} className={`crm-aimsg is-${m.role}`}>
+                {m.role === "user" && m.text.length > 600 ? <p>{m.text.slice(0, 280)}… <span className="crm-dim">(call transcript)</span></p> : <p>{m.text}</p>}
+                {m.proposals?.map((p, k) => <ProposalCard key={k} p={p} rows={rows} onSaved={onSaved} openLead={openLead} />)}
+              </div>
+            ))}
+            {busy ? <div className="crm-aimsg is-assistant"><p className="crm-dim crm-typing">Thinking</p></div> : null}
+            {mode === "consent" ? (
+              <div className="crm-aicall">
+                <b>Before you start</b>
+                <p>Tell the other person you're taking notes and get their OK. In many places, such as California, everyone on a call has to agree. This uses your computer's microphone, so it hears the other side only if the call is on speaker or on this computer. Nothing is recorded; only the text goes to Claude when you stop.</p>
+                <div className="crm-row crm-end"><button type="button" className="crm-btn" onClick={() => setMode("chat")}>Cancel</button><button type="button" className="crm-btn is-amber" onClick={startListening}>They agreed, start notes</button></div>
+              </div>
+            ) : null}
+            {mode === "listening" ? (
+              <div className="crm-aicall is-live">
+                <b><i className="crm-rec" aria-hidden="true" /> Taking notes{lead ? ` · ${lead.name}` : ""}</b>
+                <p>{heard}<span className="crm-dim">{live}</span>{!heard && !live ? <span className="crm-dim">Listening…</span> : null}</p>
+                <div className="crm-row crm-end"><button type="button" className="crm-btn" onClick={() => stopListening(false)}>Discard</button><button type="button" className="crm-btn is-amber" onClick={() => stopListening(true)}>Stop and get insights</button></div>
+              </div>
+            ) : null}
+          </div>
+          {err ? <p className="crm-err" role="alert">{err}</p> : null}
+          <form className="crm-aiinput" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
+            <button type="button" className="crm-iconbtn" title="Call notes" aria-label="Take call notes" disabled={mode !== "chat"} onClick={() => setMode("consent")}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm7 9a7 7 0 0 1-14 0m7 7v3" /></svg>
+            </button>
+            <textarea rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }} placeholder="Ask Claude…" aria-label="Message to Claude" />
+            <button type="submit" className="crm-btn is-amber is-sm" disabled={busy || !input.trim()}>Send</button>
+          </form>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+function ProposalCard({ p, rows, onSaved, openLead }: { p: Proposal; rows: Row[]; onSaved: (id: string, m: Meta, msg: string) => void; openLead: (id: string) => void }) {
+  const [state, setState] = useState<"" | "done" | "err">("");
+  const [msg, setMsg] = useState("");
+  const [subject, setSubject] = useState(p.kind === "email" ? p.subject : "");
+  const [text, setText] = useState(p.kind === "email" ? p.text : "");
+  const [pending, start] = useTransition();
+  const run = () =>
+    start(async () => {
+      setMsg("");
+      let r: { ok: true; meta: Meta } | { ok: false; error: string };
+      if (p.kind === "email") r = await sendMail(p.lead, p.to, subject, text);
+      else if (p.kind === "book") r = await bookForLead(p.lead, { start: p.start, tz: p.tz, name: p.name, email: p.email, notes: p.note });
+      else {
+        // stage and follow-up keep everything else on the lead as it is
+        const row = rows.find((x) => x.id === p.lead);
+        if (!row) { setState("err"); setMsg("That lead is gone."); return; }
+        const at = new Date().toISOString();
+        r = p.kind === "stage"
+          ? await saveLead(p.lead, { status: p.status, notes: row.meta.notes, follow_up: row.meta.follow_up, log: [...row.meta.log, { at, outcome: `Moved to ${LABEL[p.status]}`, note: p.note.slice(0, 200) }] })
+          : await saveLead(p.lead, { status: row.meta.status, notes: row.meta.notes, follow_up: p.date, log: row.meta.log });
+      }
+      if (r.ok) { setState("done"); onSaved(p.lead, r.meta, p.kind === "email" ? "Email sent" : p.kind === "book" ? "Call booked" : "Saved"); }
+      else { setState("err"); setMsg(r.error === "taken" ? "That time was just taken. Ask Claude for another." : r.error === "signed_out" ? "Signed out. Reload and sign in." : "Didn't work. Try again."); }
+    });
+  const label = p.kind === "email" ? `Email to ${p.name}` : p.kind === "book" ? `Book a call with ${p.name}` : p.kind === "stage" ? `Move ${p.name} to ${LABEL[p.status]}` : `Follow up with ${p.name} on ${p.date}`;
+  return (
+    <div className={`crm-prop${state === "done" ? " is-done" : ""}`}>
+      <div className="crm-panelhead"><b>{label}</b><button type="button" className="crm-linkbtn" onClick={() => openLead(p.lead)}>Open lead</button></div>
+      {p.kind === "email" ? (
+        <>
+          <input value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Subject" disabled={state === "done"} />
+          <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} aria-label="Email text" disabled={state === "done"} />
+        </>
+      ) : null}
+      {p.kind === "book" ? <p>{new Date(p.start).toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: p.tz })} their time ({p.tz.replace("_", " ")}) · {new Date(p.start).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })} for you. Invite goes to {p.email}.</p> : null}
+      {p.kind !== "email" && p.note ? <p className="crm-dim">{p.note}</p> : null}
+      {msg ? <p className="crm-err">{msg}</p> : null}
+      {state === "done" ? <p className="is-good">Done</p> : (
+        <button type="button" className="crm-btn is-amber is-sm" disabled={pending} onClick={run}>{pending ? "Working…" : p.kind === "email" ? "Send email" : p.kind === "book" ? "Book it" : p.kind === "stage" ? "Move it" : "Set follow-up"}</button>
+      )}
+    </div>
   );
 }
