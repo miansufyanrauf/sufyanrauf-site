@@ -37,3 +37,14 @@ Only one chat works on this site at a time. Two Claude sessions deploying at onc
 - Times render in the viewer's browser time zone (the app draws client-side only).
 - On phones the sidebar becomes a bottom bar; opening a lead scrolls to its panel.
 - Not done yet: real GA4/Search Console charts inside the CRM (needs a Google read-only connection, user approval).
+
+## CRM v3 (13 Dec)
+- Scroll fix: the site's Lenis smooth scroll ate the mouse wheel on /leads. The CRM root has data-lenis-prevent and stops Lenis on mount.
+- Lead drawer (slide-over, Esc closes), delete with typed DELETE (moves to trash/<id>.json in Blob, recoverable), bulk move/delete, sortable columns, toasts.
+- Book a call for a lead: drawer > Book a call. Books on Cal.com, links the booking to the lead via bookmap/<uid>.json so the webhook updates that lead (no duplicate row). Stored in crm meta.call.
+- Contacts tab: one row per person (same email or phone = same person), CSV export.
+- Email: drawer > Emails. Sends via Resend from MAIL_FROM (default hello@sufyanrauf.com), saved in mail/<id>.json, logged. Replies come back only once MAIL_INBOUND_DOMAIN (subdomain with Resend receiving, MX on the subdomain only) and RESEND_READ_KEY (full-access Resend key) are set; webhook /api/mail-in (email.received). Copy of each reply goes to hello@.
+- Claude: floating "Ask Claude" panel, endpoint /leads/ai (must stay under /leads: the sign-in cookie is scoped there). Needs ANTHROPIC_API_KEY. Reads leads/emails/free times; sends, books, moves only via confirm buttons. Call notes use the browser's speech recognition (Chrome/Edge), with a consent step.
+- Google charts: keyless. Vercel OIDC (team issuer https://oidc.vercel.com/sufyan-rauf, audience https://vercel.com/sufyan-rauf) -> GCP project sufyanrauf-crm (number 32808195868), WIF pool/provider "vercel", condition limited to this project, impersonation only for environment:production -> service account crm-reader@sufyanrauf-crm.iam.gserviceaccount.com (no keys). Vercel env: GCP_PROJECT_NUMBER, GCP_WIF_POOL, GCP_WIF_PROVIDER, GCP_SERVICE_ACCOUNT. Chain verified live (Google answered 403 = needs access).
+- PENDING: add crm-reader as Viewer in GA4 and Restricted in Search Console. Blocked by Google's known bug ("email not found" for service accounts created since April 2026); retry, usually works after a few hours.
+- Chrome's Resend login is the client's (smogking) account. Don't touch it; Sufyan's own Resend needs his sign-in.
