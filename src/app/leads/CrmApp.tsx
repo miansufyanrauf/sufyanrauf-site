@@ -718,7 +718,7 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
             <div className="crm-metrics is-ga">
               {([["users", "Visitors", ga.users, ga.prevUsers], ["sessions", "Visits", ga.sessions, ga.prevSessions], ["views", "Page views", ga.views, 0]] as const).map(([k, label, v, before]) => (
                 <button key={k} type="button" aria-pressed={gaMetric === k} style={{ ["--m" as string]: "#ff9f2e" }} onClick={() => setGaMetric(k)}>
-                  <span>{label}</span><b>{fmt(v)}</b>{before ? <Delta now={v} before={before} /> : <small className="crm-dim">{ga.sessions ? `${(ga.views / ga.sessions).toFixed(1)} per visit` : ""}</small>}
+                  <span>{label}</span><b>{fmt(v)}</b>{before ? <Delta now={v} before={before} /> : <small className="crm-dim">{k === "views" ? (ga.sessions ? `${(ga.views / ga.sessions).toFixed(1)} per visit` : "") : "no earlier data to compare"}</small>}
                 </button>
               ))}
               <div className="crm-mini"><span>New visitors</span><b>{fmt(ga.newUsers)}</b><small className="crm-dim">{ga.users ? `${Math.round((ga.newUsers / ga.users) * 100)}% of visitors` : ""}</small></div>
@@ -752,7 +752,7 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
               <div className="crm-tablewrap is-flat">
                 <table className="crm-table">
                   <thead><tr><th scope="col">Page</th><th scope="col" className="is-num">Views</th><th scope="col" className="is-num">Visitors</th></tr></thead>
-                  <tbody>{ga.pages.map((p) => <tr key={p.path + p.title}><td><b className="crm-clip">{p.title.replace(/\s*[|·–-]\s*Sufyan Rauf.*$/i, "") || p.path}</b><div className="crm-dim crm-mono crm-clip">{p.path}</div></td><td className="is-num">{fmt(p.views)}</td><td className="is-num">{fmt(p.users)}</td></tr>)}</tbody>
+                  <tbody>{ga.pages.filter((p) => !p.path.startsWith("/leads") && !p.path.startsWith("/preview")).map((p) => <tr key={p.path + p.title}><td><b className="crm-clip">{p.title === "(not set)" ? "Untitled visit" : p.title.replace(/\s*[|·–-]\s*(Mian )?Sufyan Rauf.*$/i, "") || p.path}</b><div className="crm-dim crm-mono crm-clip">{p.path}</div></td><td className="is-num">{fmt(p.views)}</td><td className="is-num">{fmt(p.users)}</td></tr>)}</tbody>
                 </table>
               </div>
             </div>

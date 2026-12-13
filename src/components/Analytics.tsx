@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { ClarityInit } from "@/components/ClarityInit";
@@ -12,9 +13,15 @@ const GA_ID = "G-J4J000JY9Q";
 // Consent Mode v2: in these regions GA stores nothing until the visitor accepts (Google applies the region by IP).
 const EUROPE = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
 export function Analytics() {
-  // The private lead CRM (/leads) sends nothing to Google, Clarity or Meta.
-  if (usePathname()?.startsWith("/leads")) return null;
+  const path = usePathname() || "";
   const ga = process.env.NEXT_PUBLIC_GA_ID || GA_ID;
+  // If someone opens the CRM after browsing the site, GA is already loaded and would count CRM screens
+  // as page views; Google's own opt-out flag stops that while they're in /leads.
+  useEffect(() => {
+    (window as unknown as Record<string, boolean>)[`ga-disable-${ga}`] = path.startsWith("/leads");
+  }, [path, ga]);
+  // The private lead CRM (/leads) sends nothing to Google, Clarity or Meta.
+  if (path.startsWith("/leads")) return null;
   return (
     <>
       {ga && (
