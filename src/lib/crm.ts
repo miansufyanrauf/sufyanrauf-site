@@ -55,7 +55,7 @@ export const cookieOptions = {
   maxAge: SESSION_DAYS * 86400,
 };
 
-async function readJson<T>(pathname: string): Promise<T | null> {
+export async function readJson<T>(pathname: string): Promise<T | null> {
   try {
     const g = await get(pathname, { access: "private", useCache: false });
     if (!g || !g.stream) return null;

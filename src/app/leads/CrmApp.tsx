@@ -133,6 +133,15 @@ export function CrmApp({ rows: initial, error, now, google }: { rows: Row[]; err
     notify(ids.length === 1 ? "Lead deleted" : `${ids.length} leads deleted`);
   };
   const open = rows.find((r) => r.id === openId) || null;
+  // result of connecting Google comes back as ?google=...
+  useEffect(() => {
+    const g = new URLSearchParams(location.search).get("google");
+    if (!g) return;
+    const msg: Record<string, [string, boolean?]> = { connected: ["Google connected. Your charts are loading."], disconnected: ["Google disconnected."], cancelled: ["Google connection cancelled.", true], expired: ["That took too long. Try Connect Google again.", true], scopes: ["Please tick both Analytics and Search Console on Google's screen.", true], failed: ["Google didn't finish connecting. Try again.", true], not_ready: ["Google connection isn't set up yet.", true] };
+    const [m, bad] = msg[g] || ["", false];
+    if (m) notify(m, bad);
+    history.replaceState(null, "", `/leads${location.hash}`);
+  }, []);
   // Escape closes the top layer: the delete popup first, then the lead drawer
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key !== "Escape") return; if (confirmIds) setConfirmIds(null); else if (openId) setOpenId(null); };
@@ -659,8 +668,11 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
     <>
       <header className="crm-head">
         <div><h1>Website &amp; Google</h1><p className="crm-dim">{note}</p>{google.ok && google.problems.length ? <p className="crm-err">{google.problems.join(" · ")}</p> : null}</div>
-        <div className="crm-row" role="group" aria-label="Period">
-          {[7, 28, 90].map((d) => <button key={d} type="button" className="crm-chip" aria-pressed={days === d} disabled={loading} onClick={() => pick(d)}>{d} days</button>)}
+        <div className="crm-row crm-wrap">
+          <GoogleConn google={google} />
+          <div className="crm-row" role="group" aria-label="Period">
+            {[7, 28, 90].map((d) => <button key={d} type="button" className="crm-chip" aria-pressed={days === d} disabled={loading} onClick={() => pick(d)}>{d} days</button>)}
+          </div>
         </div>
       </header>
       {loading ? <p className="crm-dim">Loading {days} days…</p> : null}
@@ -696,7 +708,7 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
               </table>
             </div>
           </>
-        ) : <Pending what="Search Console" />}
+        ) : <Pending what="Search Console" canConnect={google.canConnect} />}
       </section>
 
       <section className="crm-panel">
@@ -715,7 +727,7 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
             <LineChart label={`${gaMetric} per day`} series={[{ name: gaMetric === "users" ? "Visitors" : gaMetric === "sessions" ? "Visits" : "Page views", color: "#ff9f2e", pts: ga.daily.map((d) => ({ d: d.d, v: d[gaMetric] })) }]} />
             <p className="crm-dim crm-small">Some visits are bots from US data centres (Ashburn, Council Bluffs, Boardman). Real visitors are usually fewer.</p>
           </>
-        ) : <Pending what="Google Analytics" />}
+        ) : <Pending what="Google Analytics" canConnect={google.canConnect} />}
       </section>
 
       {ga ? (
@@ -763,13 +775,31 @@ function Website({ rows, google: initial }: { rows: Row[]; google: GoogleData })
   );
 }
 
-function Pending({ what }: { what: string }) {
+function Pending({ what, canConnect }: { what: string; canConnect: boolean }) {
   return (
     <div className="crm-pending">
       <svg viewBox="0 0 760 120" aria-hidden="true"><path d="M0 100 C80 90 120 60 190 70 S320 30 380 50 520 20 600 35 700 10 760 18" /></svg>
-      <p><b>{what} charts appear here</b> as soon as Google lets the CRM's read-only account in. The connection itself is set up and working.</p>
+      {canConnect ? (
+        <div className="crm-row crm-wrap">
+          <p><b>Connect your Google account to see {what} here.</b> Read-only: the CRM can look at your numbers, never change anything.</p>
+          <a className="crm-btn is-amber crm-gbtn" href="/leads/google/connect"><span className="crm-gdot" /> Connect Google</a>
+        </div>
+      ) : <p><b>{what} charts appear here</b> once Google is connected.</p>}
     </div>
   );
+}
+
+function GoogleConn({ google }: { google: GoogleData }) {
+  if (google.ok && google.via === "account") {
+    return (
+      <form method="post" action="/leads/google/disconnect" className="crm-gconn">
+        <span className="crm-gdot" /><span className="crm-dim crm-small">Connected{google.email ? ` as ${google.email}` : ""}</span>
+        <button type="submit" className="crm-linkbtn">Disconnect</button>
+      </form>
+    );
+  }
+  if (!google.canConnect) return null;
+  return <a className="crm-btn is-amber crm-gbtn" href="/leads/google/connect"><span className="crm-gdot" /> Connect Google</a>;
 }
 
 /* ---------------- Lead detail ---------------- */
@@ -1335,9 +1365,15 @@ function WebStrip({ google, go }: { google: GoogleData; go: (t: Tab) => void }) 
   const ga = google.ok ? google.ga : null, gsc = google.ok ? google.gsc : null;
   if (!ga && !gsc) {
     return (
-      <button type="button" className="crm-strip is-pending" onClick={() => go("website")}>
-        <span className="crm-gdot" /> <b>Website & Google</b> <span className="crm-dim">Live visitor and search charts switch on as soon as Google grants the CRM's read-only access.</span>
-      </button>
+      google.canConnect ? (
+        <a className="crm-strip is-pending" href="/leads/google/connect">
+          <span className="crm-gdot" /> <b>Connect Google</b> <span className="crm-dim">to see your visitors, Google searches, countries and top pages here. Read-only, one click.</span>
+        </a>
+      ) : (
+        <button type="button" className="crm-strip is-pending" onClick={() => go("website")}>
+          <span className="crm-gdot" /> <b>Website & Google</b> <span className="crm-dim">Live visitor and search charts appear once Google is connected.</span>
+        </button>
+      )
     );
   }
   const spark = (vals: number[], color: string) => {

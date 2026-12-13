@@ -368,3 +368,7 @@
 @media (max-width: 1100px) { .crm-metrics, .crm-metrics.is-ga { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .crm-ring { grid-template-columns: 1fr; justify-items: center; } .crm-ring ul { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .crm-pending path { animation: none; } }
+
+.crm .crm-gbtn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; white-space: nowrap; }
+.crm-gconn { display: inline-flex; align-items: center; gap: 8px; }
+a.crm-strip.is-pending { text-decoration: none; color: inherit; }

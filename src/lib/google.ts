@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { getVercelOidcToken } from "@vercel/oidc";
+import { connection, oauthReady, oauthToken } from "./google-oauth";
 
 /*
  * Read-only Google Analytics 4 and Search Console numbers for the CRM.
@@ -26,8 +27,8 @@ export type GscData = {
   queries: Row4[]; pages: Row4[]; countries: Row4[]; devices: Row4[];
 };
 export type GoogleData =
-  | { ok: true; at: string; days: number; ga: GaData | null; gsc: GscData | null; problems: string[] }
-  | { ok: false; reason: "not_connected" | "error"; detail?: string };
+  | { ok: true; at: string; days: number; ga: GaData | null; gsc: GscData | null; problems: string[]; via: "account" | "service"; email?: string; canConnect: boolean }
+  | { ok: false; reason: "not_connected" | "error"; detail?: string; canConnect: boolean };
 
 const env = (k: string) => (process.env[k] || "").trim();
 export const googleConfigured = () =>
@@ -154,13 +155,18 @@ async function gsc(token: string, days: number): Promise<GscData> {
 }
 
 async function load(days: number): Promise<GoogleData> {
-  if (!googleConfigured()) return { ok: false, reason: "not_connected" };
+  const canConnect = oauthReady();
+  // your own connected Google account first; the keyless service account is the fallback
+  const viaAccount = canConnect ? await oauthToken() : null;
+  if (!viaAccount && !googleConfigured()) return { ok: false, reason: "not_connected", canConnect };
   try {
-    const token = await accessToken();
+    const token = viaAccount || (await accessToken());
+    const email = viaAccount ? (await connection())?.email : undefined;
     const problems: string[] = [];
     const say = (what: string, e: unknown) => {
       const m = String((e as Error)?.message || e);
-      return / 403 /.test(m) ? `${what}: the CRM's read-only account (${env("GCP_SERVICE_ACCOUNT")}) hasn't been given access yet.` : `${what}: ${m.slice(0, 160)}`;
+      if (/ 403 /.test(m)) return viaAccount ? `${what}: your connected Google account (${email || "?"}) can't see this property.` : `${what}: Google hasn't let the CRM's read-only account in yet.`;
+      return `${what}: ${m.slice(0, 160)}`;
     };
     const [g, s] = await Promise.all([
       ga(token, days).catch((e) => { problems.push(say("Google Analytics", e)); return null; }),
@@ -168,22 +174,24 @@ async function load(days: number): Promise<GoogleData> {
     ]);
     // nothing worked: don't cache it, so the charts show up as soon as access is fixed
     if (!g && !s) throw new Error(problems.join(" · "));
-    return { ok: true, at: new Date().toISOString(), days, ga: g, gsc: s, problems };
+    return { ok: true, at: new Date().toISOString(), days, ga: g, gsc: s, problems, via: viaAccount ? "account" : "service", email, canConnect };
   } catch (e) {
     // thrown, not returned, so a failure is never cached
     throw new Error(String((e as Error).message || e).slice(0, 300));
   }
 }
 
-// Google numbers change slowly: fetch at most every 30 minutes
-const cached = unstable_cache(load, ["crm-google-v2"], { revalidate: 1800 });
+// Google numbers change slowly: fetch at most every 30 minutes (connecting or disconnecting clears it)
+const cached = unstable_cache(load, ["crm-google-v3"], { revalidate: 1800, tags: ["crm-google"] });
 
 export async function loadGoogle(days = 28): Promise<GoogleData> {
-  if (!googleConfigured()) return { ok: false, reason: "not_connected" };
-  const timeout = new Promise<GoogleData>((r) => setTimeout(() => r({ ok: false, reason: "error", detail: "Google took too long to answer" }), 8000));
+  const canConnect = oauthReady();
+  if (!canConnect && !googleConfigured()) return { ok: false, reason: "not_connected", canConnect };
+  const timeout = new Promise<GoogleData>((r) => setTimeout(() => r({ ok: false, reason: "error", detail: "Google took too long to answer", canConnect }), 9000));
   try {
     return await Promise.race([cached(days), timeout]);
   } catch (e) {
-    return { ok: false, reason: "error", detail: String((e as Error).message || e) };
+    const m = String((e as Error).message || e);
+    return { ok: false, reason: m.includes("google_disconnected") ? "not_connected" : "error", detail: m, canConnect };
   }
 }
