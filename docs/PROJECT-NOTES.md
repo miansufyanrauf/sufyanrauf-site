@@ -54,3 +54,5 @@ Only one chat works on this site at a time. Two Claude sessions deploying at onc
 - Claude: LIVE (ANTHROPIC_API_KEY set by Sufyan; endpoint /leads/ai). Tested on real data.
 - Website & Google tab rebuilt: Search Console-style metric tiles + chart + queries/pages/countries/devices tables, GA4 visitors chart, countries with flags, channel/device rings, top pages, sources, cities; 7/28/90 days via getGoogle action; dashboard strip. Shows a "pending" state until Google access works.
 - All 7 test leads are Lost.
+- Google charts LIVE via "Connect Google" (OAuth on miansufyanrauf@gmail.com, read-only scopes analytics.readonly + webmasters.readonly). GCP project sufyanrauf-crm, OAuth app "Sufyan Rauf CRM" published (External, unverified), client 32808195868-oll0tj67d2efj9dbbjh2spkn00l1jq70.apps.googleusercontent.com, redirect https://sufyanrauf.com/leads/google/callback. Vercel GOOGLE_CLIENT_ID (config) + GOOGLE_CLIENT_SECRET (secret). Refresh token AES-GCM encrypted in Blob secure/google.json. Service-account path stays as fallback.
+- GA is switched off while on /leads (ga-disable flag), so CRM screens don't count as visits.
