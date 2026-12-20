@@ -23,6 +23,11 @@ export const guideSlugs = [
   "website-losing-enquiries",
   "hiring-a-gohighlevel-expert",
   "missed-call-text-back",
+  "missed-call-text-back-vs-answering-service",
+  "is-google-ads-worth-it-for-small-business",
+  "crm-for-small-service-business",
+  "meta-lead-form-vs-landing-page",
+  "ai-chatbot-for-small-business-website",
 ] as const;
 export const caseSlugs = [
   "excelerate-you",

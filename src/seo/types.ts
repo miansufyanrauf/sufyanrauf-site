@@ -51,6 +51,7 @@ export type LocationPage = Base & {
 export type GuidePage = Base & {
   name: string; // short name for cards and breadcrumbs
   updated: string; // ISO date
+  published?: string; // ISO date the guide first went live (defaults to the site launch)
   readMinutes: number;
   services: string[]; // service slugs linked from the guide (2+)
 };

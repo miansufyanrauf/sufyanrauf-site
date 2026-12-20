@@ -17,7 +17,7 @@ const PUBLISHED = "2026-12-10";
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug: key } = await params;
   const g = guides.find((x) => x.slug === key);
-  return g ? pageMeta(`/guides/${g.slug}`, g.title, g.description, { type: "article", published: PUBLISHED, modified: g.updated }) : {};
+  return g ? pageMeta(`/guides/${g.slug}`, g.title, g.description, { type: "article", published: g.published ?? PUBLISHED, modified: g.updated }) : {};
 }
 
 export default async function GuidePage({ params }: P) {
@@ -37,7 +37,7 @@ export default async function GuidePage({ params }: P) {
       url: `${U}${path}`,
       mainEntityOfPage: { "@id": `${U}${path}#webpage` },
       image: `${U}/og/home-bw.jpg`,
-      datePublished: PUBLISHED,
+      datePublished: g.published ?? PUBLISHED,
       dateModified: g.updated,
       author: { "@id": ID.person },
       publisher: { "@id": ID.person },
