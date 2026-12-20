@@ -7563,3 +7563,7 @@ html:not(.js) .x-map-cc li {
 .x-price-list { list-style: none; padding: 0; margin: 14px 0 16px; max-width: 520px; }
 .x-price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #eceae4; }
 .x-price-list li span:last-child { color: var(--amber); white-space: nowrap; }
+.x-price-card { max-width: 1240px; margin: 32px auto 8px; }
+.x-price-card h2 { color: #fff; margin: 10px 0 10px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.15; }
+.x-price-card .x-fa-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--amber); color: #111; text-decoration: none; background-image: none; font-weight: 500; transition: transform 0.25s, background 0.25s; }
+.x-price-card .x-fa-btn:hover { background: #fff; transform: translateY(-1px); }
