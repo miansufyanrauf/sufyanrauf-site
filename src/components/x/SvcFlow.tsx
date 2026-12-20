@@ -94,6 +94,10 @@ export function PriceList() {
     <aside className="x-fa-card x-price-card" aria-label="Prices">
       <p className="x-mono">Prices</p>
       <h2>Want this done for you?</h2>
+      <p>
+        I&apos;m Sufyan, and this is the work I do every week: 64+ companies across 7 countries over seven years, 100% Job Success on Upwork,
+        and Google Ads plus CRM systems that bring two contractor clients 90+ quote requests a month between them. One person builds your whole system, so nothing gets lost between agencies.
+      </p>
       <ul className="x-price-list">
         {priceList.map((p) => (
           <li key={p.name}><span>{p.name}</span><span>from ${p.from}</span></li>
