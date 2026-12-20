@@ -24,7 +24,7 @@ export const guidesC: GuidePage[] = [
         blocks: [
           {
             t: "p",
-            text: "Most people who ring a business they found online are ringing more than one. If nobody answers, they do not wait for a callback. They try the next number. So the real question is not how to record the missed call, it is how to stay in the conversation before the caller moves on.",
+            text: "Most people who ring a business they found online are ringing more than one. If nobody answers, they do not wait for a callback. They try the next number. So the real question is not how to record the missed call, it is how to stay in the conversation before the caller moves on. To see what your missed calls are costing, try the [missed call cost calculator](/tools/missed-call-calculator).",
           },
           {
             t: "p",

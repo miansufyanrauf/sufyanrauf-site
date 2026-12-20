@@ -3,6 +3,7 @@
 export const SITE_LAUNCH = "2026-12-10";
 export const lastmod: Record<string, string> = {
   "/guides": "2026-12-21",
+  "/tools/missed-call-calculator": "2026-12-21",
   "/guides/missed-call-text-back-vs-answering-service": "2026-12-21",
   "/guides/is-google-ads-worth-it-for-small-business": "2026-12-21",
   "/guides/crm-for-small-service-business": "2026-12-21",

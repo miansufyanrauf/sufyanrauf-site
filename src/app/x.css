@@ -7567,3 +7567,20 @@ html:not(.js) .x-map-cc li {
 .x-price-card h2 { color: #fff; margin: 10px 0 10px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.15; }
 .x-price-card .x-fa-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--amber); color: #111; text-decoration: none; background-image: none; font-weight: 500; transition: transform 0.25s, background 0.25s; }
 .x-price-card .x-fa-btn:hover { background: #fff; transform: translateY(-1px); }
+
+/* Missed call calculator */
+.x-calc { max-width: 1240px; margin: 32px auto 8px; padding: clamp(22px, 3vw, 36px); border-radius: 12px; background: #0b0b0c; color: #eceae4; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); }
+.x-calc-inputs { display: grid; gap: 26px; }
+.x-calc-field { display: grid; gap: 8px; }
+.x-calc-label { font-size: 17px; color: #fff; }
+.x-calc-row { display: flex; align-items: center; gap: 12px; }
+.x-calc-row input[type="range"] { flex: 1; accent-color: var(--amber); }
+.x-calc-row input[type="number"] { width: 96px; height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: #151517; color: #fff; font: inherit; }
+.x-calc-suffix { color: #8f8c86; min-width: 40px; font-size: 14px; }
+.x-calc-help { color: #8f8c86; font-size: 14px; line-height: 1.5; }
+.x-calc-out .x-mono { color: var(--amber); }
+.x-calc-big { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; color: #fff; margin: 8px 0 6px; font-weight: 500; }
+.x-calc-big span { font-size: 18px; color: #bdbab3; font-weight: 400; }
+.x-calc .x-fa-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--amber); color: #111; text-decoration: none; font-weight: 500; }
+.x-calc .x-fa-btn:hover { background: #fff; }
+@media (max-width: 860px) { .x-calc { grid-template-columns: 1fr; } }
