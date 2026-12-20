@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { guides, services } from "@/seo/content";
 import { AuthorBox, XDoc, fmtDate } from "@/components/x/XDoc";
 import { GuideRelated } from "@/seo/related";
+import { PriceList } from "@/components/x/SvcFlow";
 import { pageMeta } from "@/seo/meta";
 import { ID, U, breadcrumbs, faqPage, graph, webPage } from "@/seo/schema";
 
@@ -70,6 +71,7 @@ export default async function GuidePage({ params }: P) {
         book={`x_guide_${g.slug}`}
         after={
           <>
+            <PriceList />
             <AuthorBox updated={g.updated} />
             <GuideRelated slug={g.slug} svcs={g.services} />
           </>

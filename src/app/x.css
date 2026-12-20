@@ -7557,3 +7557,9 @@ html:not(.js) .x-map-cc li {
   color: #9a5000;
   filter: none;
 }
+
+/* Prices */
+.x-doc-article .x-price-card { margin: 32px 0 8px; }
+.x-price-list { list-style: none; padding: 0; margin: 14px 0 16px; max-width: 520px; }
+.x-price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #eceae4; }
+.x-price-list li span:last-child { color: var(--amber); white-space: nowrap; }

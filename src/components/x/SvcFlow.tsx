@@ -1,6 +1,7 @@
 /* Under the service hero: a short, service-specific path a lead takes, with an amber lead running through it.
    Each service has its own object (svc3d.js) and its own path; nothing is shared between pages. */
 import type { CSSProperties } from "react";
+import { QUOTE_HREF, priceList, servicePrices } from "@/seo/pricing";
 
 export const svcVisual: Record<string, string> = {
   "google-ads": "radar",
@@ -64,6 +65,42 @@ export function FreeAuditCard({ slug }: { slug: string }) {
       <h2>{f[1]}</h2>
       <p>{f[2]} You hear back within 24 hours.</p>
       <a href={`/free-audit?offer=${f[0]}#free-audit`} className="x-fa-btn">Get my free audit <span aria-hidden="true">→</span></a>
+    </aside>
+  );
+}
+
+
+// Starting price for one service, shown near the top of its page.
+export function PriceCard({ slug }: { slug: string }) {
+  const p = servicePrices[slug];
+  if (!p) return null;
+  const full = servicePrices["lead-generation"];
+  return (
+    <aside className="x-fa-card x-price-card" aria-label={`${p.name} price`}>
+      <p className="x-mono">Starting price</p>
+      <h2>{p.name}: from ${p.from}</h2>
+      <p>
+        {p.note ? `${p.note} ` : ""}One-off setup, fixed quote before any work starts.
+        {slug !== "lead-generation" ? ` Or get the full system (website, CRM, text-back and Google Ads) for $${full.from}.` : ""}
+      </p>
+      <a href={QUOTE_HREF} className="x-fa-btn">Get a fixed quote in 24 hours <span aria-hidden="true">→</span></a>
+    </aside>
+  );
+}
+
+// All starting prices, shown at the end of guides.
+export function PriceList() {
+  return (
+    <aside className="x-fa-card x-price-card" aria-label="Prices">
+      <p className="x-mono">Prices</p>
+      <h2>Want this done for you?</h2>
+      <ul className="x-price-list">
+        {priceList.map((p) => (
+          <li key={p.name}><span>{p.name}</span><span>from ${p.from}</span></li>
+        ))}
+      </ul>
+      <p>One-off setup fees in USD. Ad spend, if any, is paid by you to Google or Meta. You get a fixed quote before any work starts.</p>
+      <a href={QUOTE_HREF} className="x-fa-btn">Get a fixed quote in 24 hours <span aria-hidden="true">→</span></a>
     </aside>
   );
 }

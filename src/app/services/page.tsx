@@ -2,6 +2,7 @@ import Script from "next/script";
 import { services } from "@/seo/content";
 import { XIndex } from "@/components/x/XIndex";
 import { pageMeta } from "@/seo/meta";
+import { servicePrices } from "@/seo/pricing";
 import { ID, U, breadcrumbs, graph, webPage } from "@/seo/schema";
 
 const path = "/services";
@@ -26,8 +27,8 @@ export default function Services() {
         crumbs={crumbs}
         eyebrow="Services"
         h1="Lead generation services: ads, websites, CRM and follow-up"
-        lede="Eight services, one system. Each one works on its own, but they work best joined up: the ads bring the visitor, the page turns them into an enquiry, the CRM catches it and the automations reply in seconds. Not sure where to start? The [lead-leak audit guide](/guides/lead-leak-audit) explains what I check first."
-        items={services.map((s) => ({ href: `/services/${s.slug}`, title: s.name, text: s.short }))}
+        lede="Eight services, one system. Each one works on its own, but they work best joined up: the ads bring the visitor, the page turns them into an enquiry, the CRM catches it and the automations reply in seconds. The full system (website, CRM, missed-call text-back and Google Ads setup) is $497. Not sure where to start? The [lead-leak audit guide](/guides/lead-leak-audit) explains what I check first."
+        items={services.map((s) => ({ href: `/services/${s.slug}`, title: s.name, text: servicePrices[s.slug] ? `${s.short} From $${servicePrices[s.slug].from}.` : s.short }))}
         ld={ld}
       />
       <Script src="/motion/x.js" strategy="afterInteractive" />
