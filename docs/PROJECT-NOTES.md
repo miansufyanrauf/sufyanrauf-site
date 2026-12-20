@@ -25,7 +25,7 @@ Owner: Mian Sufyan Rauf. Keep answers short, no em dashes, do hands-on setup you
 ## Open items
 - Video testimonials from clients (scripts written), add to site when they arrive.
 - Possible later: GA4 and Search Console numbers inside the CRM.
-- No packages or prices on the site (owner's decision).
+- Prices: starting prices live since 21 Dec 2026 (src/seo/pricing.ts): full system $497, website $249, GHL $199, Google/Meta Ads $199, AI $199, automations and missed-call text-back $149, consulting $99. Shown on service pages, /services and the end of every guide.
 - Vercel Hobby is non-commercial; move only if Vercel complains.
 
 ## Rule
@@ -56,3 +56,6 @@ Only one chat works on this site at a time. Two Claude sessions deploying at onc
 - All 7 test leads are Lost.
 - Google charts LIVE via "Connect Google" (OAuth on miansufyanrauf@gmail.com, read-only scopes analytics.readonly + webmasters.readonly). GCP project sufyanrauf-crm, OAuth app "Sufyan Rauf CRM" published (External, unverified), client 32808195868-oll0tj67d2efj9dbbjh2spkn00l1jq70.apps.googleusercontent.com, redirect https://sufyanrauf.com/leads/google/callback. Vercel GOOGLE_CLIENT_ID (config) + GOOGLE_CLIENT_SECRET (secret). Refresh token AES-GCM encrypted in Blob secure/google.json. Service-account path stays as fallback.
 - GA is switched off while on /leads (ga-disable flag), so CRM screens don't count as visits.
+
+## Guides batch 21 Dec 2026
+- guides-c.ts: 5 new guides (text-back vs answering service, Google Ads worth it, CRM for service business, Meta lead forms vs landing pages, AI chat). Plan: about 5 new guides a day, not 100 (scaled content risk). Search Console: "missed call text back" is the top query.
