@@ -60,7 +60,8 @@ const sections: Section[] = [
           ["Typical price", "$20 to $150 per task", "Monthly fee, often $17 to $79", "From $149 one-off"],
           ["What you get", "One task, done as written", "Missed-call texts, nothing else", "The whole flow from ad to booked job"],
           ["Built around your process", "Rarely", "No", "Yes, mapped with you first"],
-          ["Help after launch", "Depends on the seller", "Support tickets", "Direct, same person who built it"],
+          ["Help after launch", "Depends on the seller", "Support tickets", "Free fixes for 14 days, then direct help"],
+          ["Time to go live", "Varies", "Same day, text-back only", "1 to 2 days for text-back, about 2 weeks for the full system"],
         ],
       },
       { t: "p", text: "If all you need is one quick text-back on a single number, an app is fine. If leads come from ads, forms, calls and DMs and need to end up as booked jobs, that's a system, and that's what I build." },
@@ -74,7 +75,7 @@ const sections: Section[] = [
         items: [
           { name: "Free call", body: "We look at where your leads come from and where they go cold." },
           { name: "Fixed quote", body: "You get a written scope and price. Nothing starts without your yes." },
-          { name: "Build", body: "A full lead system is live in about 2 weeks; smaller setups are quicker." },
+          { name: "Build", body: "Missed-call text-back is live in 1 to 2 days, a GoHighLevel CRM setup in 3 to 5 days, and a full lead system in about 2 weeks." },
           { name: "Test and hand over", body: "I test every path end to end, then hand over with a walkthrough recording." },
         ],
       },
@@ -87,7 +88,8 @@ const faq: Faq[] = [
   { q: "Do I need my own GoHighLevel account?", a: "Yes, you own the account and pay GoHighLevel directly. I build inside it, so nothing is locked to me if we stop working together." },
   { q: "Do you work with agencies?", a: "Yes. I take white-label and overflow GoHighLevel builds for agencies: sub-account setups, snapshots, workflows and A2P registration." },
   { q: "Which countries do you work with?", a: "Clients in the US, Canada, the UK, Australia, the Netherlands and the UAE. Calls are booked in your time zone." },
-    { q: "What if something breaks after launch?", a: "Message me directly. You deal with the same person who built it, not a support queue." },
+    { q: "How fast can you start?", a: "Usually within 2 working days of your yes. Text-back setups go live in 1 to 2 days." },
+  { q: "What if something breaks after launch?", a: "Anything in my build that breaks is fixed free for 14 days after handover. Message me directly: you deal with the same person who built it, not a support queue." },
 ];
 
 export const metadata = pageMeta(path, title, description);
@@ -120,7 +122,7 @@ export default function HireGhlExpert() {
         crumbs={crumbs}
         eyebrow="GoHighLevel expert for hire"
         h1="Hire a freelance GoHighLevel expert who builds the whole system"
-        lede="I set up GoHighLevel so every lead gets answered in seconds, followed up automatically and turned into a booked job. Fixed prices, from $149."
+        lede="I set up GoHighLevel so every lead gets answered in seconds, followed up automatically and turned into a booked job. Fixed prices from $149, text-back live in 1 to 2 days."
         sections={sections}
         faq={faq}
         faqTitle="Hiring me: questions"
