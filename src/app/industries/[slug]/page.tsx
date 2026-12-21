@@ -5,7 +5,7 @@ import { industries } from "@/seo/content";
 import { XDoc } from "@/components/x/XDoc";
 import { IndustryRelated } from "@/seo/related";
 import { pageMeta } from "@/seo/meta";
-import { ID, breadcrumbs, faqPage, graph, webPage } from "@/seo/schema";
+import { ID, U, breadcrumbs, faqPage, graph, webPage } from "@/seo/schema";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export default async function IndustryPage({ params }: P) {
   if (!s) notFound();
   const path = `/industries/${s.slug}`;
   const crumbs = [{ name: "Industries", path: "/industries" }, { name: s.name, path }];
-  const ld = graph(webPage(path, s.title, s.description, "WebPage", { author: { "@id": ID.person }, about: { "@type": "Thing", name: `Lead generation for ${s.name.toLowerCase()}` } }), faqPage(path, s.faq), breadcrumbs(crumbs));
+  const ld = graph(webPage(path, s.title, s.description, "WebPage", { author: { "@id": ID.person }, about: { "@type": "Thing", name: `Lead generation for ${s.name.toLowerCase()}` } }), faqPage(path, s.faq), { "@type": "Service", "@id": `${U}${path}#service`, name: `Lead generation and marketing automation for ${s.name.toLowerCase()}`, serviceType: "Lead generation, CRM and marketing automation", description: s.description, url: `${U}${path}`, provider: { "@id": ID.business }, areaServed: "Worldwide" }, breadcrumbs(crumbs));
   return (
     <>
       <XDoc crumbs={crumbs} eyebrow={s.eyebrow} h1={s.h1} lede={s.lede} sections={s.sections} faq={s.faq} faqTitle={`${s.name}: questions`} ld={ld} book={`x_ind_${s.slug}`} after={<IndustryRelated cases={s.cases} svcs={s.services} />} />

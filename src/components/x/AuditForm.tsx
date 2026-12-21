@@ -65,6 +65,7 @@ export function AuditForm({ id = "free-audit", tone = "dark" }: { id?: string; t
         setState("done");
         const w = window as unknown as { gtag?: (...a: unknown[]) => void };
         w.gtag?.("event", "generate_lead", { form: "free_audit", wants: picked });
+        (window as unknown as { rampify?: { trackConversion?: (e: { label: string }) => void } }).rampify?.trackConversion?.({ label: "contact_free_audit" });
         // Then the thank-you page: it says when to expect a reply, and its page view counts as the conversion.
         setTimeout(() => location.assign("/thanks"), 350);
         return;

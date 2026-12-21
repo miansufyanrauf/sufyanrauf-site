@@ -5,7 +5,7 @@ import { countries } from "@/seo/content";
 import { XDoc } from "@/components/x/XDoc";
 import { LocationRelated } from "@/seo/related";
 import { pageMeta } from "@/seo/meta";
-import { ID, breadcrumbs, countries as codes, faqPage, graph, webPage } from "@/seo/schema";
+import { ID, U, breadcrumbs, countries as codes, faqPage, graph, webPage } from "@/seo/schema";
 
 type P = { params: Promise<{ country: string }> };
 export const dynamicParams = false;
@@ -30,6 +30,7 @@ export default async function CountryPage({ params }: P) {
   const ld = graph(
     webPage(path, s.title, s.description, "WebPage", { author: { "@id": ID.person }, about: { "@id": ID.business }, contentLocation: { "@type": "Country", name: cname, ...(code ? { identifier: code } : {}) } }),
     faqPage(path, s.faq),
+    { "@type": "Service", "@id": `${U}${path}#service`, name: `Lead generation and marketing automation in ${cname}`, serviceType: "Lead generation, CRM and marketing automation", description: s.description, url: `${U}${path}`, provider: { "@id": ID.business }, areaServed: { "@type": "Country", name: cname } },
     breadcrumbs(crumbs),
   );
   return (

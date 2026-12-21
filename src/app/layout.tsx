@@ -87,6 +87,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteGraph()} />
         {children}
         <Script src="/motion/engine.js" strategy="afterInteractive" />
+        {/* Rampify: cookie-free visit and conversion tracking (no consent banner needed) */}
+        <Script src="https://www.rampify.dev/tracker.js" data-site-id="42b4ace1-7a3a-4405-895b-39968457a4d7" strategy="afterInteractive" />
         <Analytics />
         <TouchTracker />
         <CalBooking />

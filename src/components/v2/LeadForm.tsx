@@ -29,6 +29,7 @@ export function LeadForm() {
         setState("done");
         form.reset();
         track("generate_lead");
+        (window as unknown as { rampify?: { trackConversion?: (e: { label: string }) => void } }).rampify?.trackConversion?.({ label: "contact" });
         (window as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead");
         return;
       }

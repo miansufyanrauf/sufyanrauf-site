@@ -202,6 +202,7 @@ export function Booker({ variant = "inline", lazy = false }: { variant?: "inline
           setBooked({ start: j.start || slot, email: body.email, name: body.name.split(/\s+/)[0] });
           setStep("done");
           track("book_call_completed", { method: "site_calendar", page_path: location.pathname });
+          (window as unknown as { rampify?: { trackConversion?: (e: { label: string }) => void } }).rampify?.trackConversion?.({ label: "booking" });
           return;
         }
         if (j.error === "taken") {
