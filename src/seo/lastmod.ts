@@ -2,6 +2,7 @@
 // the sitemap and the IndexNow ping both read from here.
 export const SITE_LAUNCH = "2026-12-10";
 export const lastmod: Record<string, string> = {
+  "/hire-gohighlevel-expert": "2026-12-22",
   "/guides": "2026-12-22",
   "/guides/missed-call-text-back-message-examples": "2026-12-22",
   "/guides/gohighlevel-missed-call-text-back-setup": "2026-12-22",

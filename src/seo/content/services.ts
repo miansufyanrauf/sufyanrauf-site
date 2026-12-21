@@ -320,6 +320,7 @@ export const services: ServicePage[] = [
       {
         h2: "Why GoHighLevel accounts go wrong",
         blocks: [
+          { t: "note", text: "Want it done for you? See what it costs to [hire me as your GoHighLevel expert](/hire-gohighlevel-expert): fixed prices, from $149." },
           {
             t: "p",
             text: "GoHighLevel does a lot: pipelines, forms, calendars, SMS, email, funnels, websites and workflows. That breadth is the problem. Most accounts are set up in a hurry, then added to by different people over months. Nobody writes down what each workflow does. Two automations fire on the same trigger and a lead gets three texts in a minute. Another workflow was switched off during a test and never turned back on.",

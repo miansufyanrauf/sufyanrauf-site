@@ -442,6 +442,7 @@ export const guidesB: GuidePage[] = [
       {
         h2: "What does a GoHighLevel expert actually do?",
         blocks: [
+          { t: "note", text: "Want it done for you? See what it costs to [hire me as your GoHighLevel expert](/hire-gohighlevel-expert): fixed prices, from $149." },
           {
             t: "p",
             text: "GoHighLevel is a CRM with forms, calendars, funnels, phone, SMS, email and workflows in one place. That breadth is the reason to hire help: it is easy to switch on a lot of features and end up with a messy account that nobody trusts.",
