@@ -59,3 +59,5 @@ Only one chat works on this site at a time. Two Claude sessions deploying at onc
 
 ## Guides batch 21 Dec 2026
 - guides-c.ts: 5 new guides (text-back vs answering service, Google Ads worth it, CRM for service business, Meta lead forms vs landing pages, AI chat). Plan: about 5 new guides a day, not 100 (scaled content risk). Search Console: "missed call text back" is the top query.
+
+- 2026-12-22: guides batch D (guides-d.ts): text-back message examples, GHL text-back setup, is GHL worth it, Google reviews, A2P 10DLC. Sitemap resubmitted.
