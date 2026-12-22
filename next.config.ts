@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // the intro video can be pulled by profile sites (Contra) when uploading it as featured media
+        source: "/video/:file*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
